@@ -3,7 +3,7 @@
 # machine (PROVIDER=local) or on GCP (PROVIDER=gcp, the default):
 #
 #   scripts/deploy/llm_runs.sh setup       launch the machines (unless launched), build the config,
-#                                          ship every test set and Byzantine config
+#                                          ship the test sets and Byzantine configs
 #   scripts/deploy/llm_runs.sh <key> …     run those experiments, one after another, each with its
 #                                          per-epoch scores
 #   scripts/deploy/llm_runs.sh sweep       one run per rate (or in-flight cap) of SWEEP_KEY's test set,
@@ -31,6 +31,7 @@
 #   CONFIG    setup: base config (cluster_config/config.llm.n<NODES>.yaml); CHECKPOINT_INTERVAL /
 #             EPOCH_LAG are passed to gen_config.sh
 #   EXP_SETS  setup: experiments 1-6's test sets (paper_experiments/datasets/llm/benchmark_mix)
+#             if the default baseline is missing, setup can ship the sample baseline instead
 #   ZONE NODE_TYPE CLIENT_TYPE   gcp setup (us-east4-c, n4a-highcpu-4, n4a-highcpu-2)
 #   ZONES     gcpregion / gcpgeo setup, one zone per node (gcpregion: us-central1-a/b/c/f;
 #             gcpgeo: us-east4-c us-east1-b us-west1-b us-west4-b)
@@ -87,10 +88,11 @@ SETS=paper_experiments/datasets/llm/single_benchmark
 # Experiments 1-6's test sets (keys 1, 2.1-2.3, 3.x, 4.x, 5, 6.x): the benchmark-drawn sets (build_mix.py, seed 67;
 # rebuilt and checked by datasets/reproduce, see paper_experiments/README.md). Setup ships them; re-run setup after
 # changing it.
+EXP_SETS_OVERRIDE=${EXP_SETS:-}
 EXP_SETS=${EXP_SETS:-paper_experiments/datasets/llm/benchmark_mix}
 # Experiment 2 per benchmark: one key per test set exp2.x_<benchmark>_<split>_<count>.jsonl, 2.x.<benchmark>_<split>_<count>
 # (every such file in $SETS); 2.x.<benchmark> alone names a benchmark's only test set.
-BENCH_KEYS=$(for f in "$SETS"/exp2.[123]_*_*.jsonl; do b=${f##*/}; b=${b%.jsonl}; echo "${b:3:3}.${b:7}"; done)
+BENCH_KEYS=$(shopt -s nullglob; for f in "$SETS"/exp2.[123]_*_*.jsonl; do b=${f##*/}; b=${b%.jsonl}; echo "${b:3:3}.${b:7}"; done)
 ORDER="1 2.1 2.2 2.3 3.1 3.2 3.3 4.2 4.3 4.4 5 6.1c 6.1s 6.2e 6.3 $(echo $BENCH_KEYS)"
 
 # bench_set <key> — the basename of a 2.x.<name> key's test set: exp2.x_<name>.jsonl, else the one exp2.x_<name>_*.jsonl.
@@ -201,6 +203,23 @@ case ${1:-} in
     exit 0 ;;
   setup)
     [[ -f .env ]] || { echo "no .env (the model API keys, shipped to the nodes)" >&2; exit 1; }
+    testsets=(
+      "$EXP_SETS/exp1_default.jsonl" "$EXP_SETS/exp2.1_verification.jsonl" "$EXP_SETS/exp2.2_selection.jsonl"
+      "$EXP_SETS/exp2.3_ranking.jsonl" "$EXP_SETS/exp3.1_load_40-20-20-20.jsonl"
+      "$EXP_SETS/exp3.2_load_70-10-10-10.jsonl" "$EXP_SETS/exp3.3_load_100-0-0-0.jsonl"
+      "$EXP_SETS/exp4.2_n7.jsonl" "$EXP_SETS/exp4.3_n10.jsonl" "$EXP_SETS/exp4.4_n13.jsonl"
+    )
+    sample=paper_experiments/datasets/sample/exp1_default.jsonl
+    if [[ -z $EXP_SETS_OVERRIDE && ! -f ${testsets[0]} && -f $sample ]]; then
+      log "using sample baseline $sample"
+      testsets=("$sample")
+    fi
+    for k in $BENCH_KEYS; do
+      testsets+=("$SETS/$(bench_set "$k")")
+    done
+    for file in "${testsets[@]}"; do
+      [[ -f $file ]] || { echo "not a file: $file" >&2; exit 1; }
+    done
     if [[ -f $DEP/hosts.tsv ]]; then
       (( $(grep -c '^node' "$DEP/hosts.tsv") == NODES )) ||
         { echo "the $PROVIDER deployment has $(grep -c '^node' "$DEP/hosts.tsv") nodes, not NODES=$NODES — teardown first" >&2; exit 1; }
@@ -231,12 +250,7 @@ case ${1:-} in
         scripts/deploy/gcp/launch.sh
     fi
     scripts/deploy/gen_config.sh "$CONFIG"
-    SHIP_ENV=1 scripts/deploy/deploy.sh \
-      "$EXP_SETS/exp1_default.jsonl" "$EXP_SETS/exp2.1_verification.jsonl" "$EXP_SETS/exp2.2_selection.jsonl" \
-      "$EXP_SETS/exp2.3_ranking.jsonl" "$EXP_SETS/exp3.1_load_40-20-20-20.jsonl" \
-      "$EXP_SETS/exp3.2_load_70-10-10-10.jsonl" "$EXP_SETS/exp3.3_load_100-0-0-0.jsonl" \
-      "$EXP_SETS/exp4.2_n7.jsonl" "$EXP_SETS/exp4.3_n10.jsonl" "$EXP_SETS/exp4.4_n13.jsonl" \
-      $(for k in $BENCH_KEYS; do echo "$SETS/$(bench_set "$k")"; done) \
+    SHIP_ENV=1 scripts/deploy/deploy.sh "${testsets[@]}" \
       paper_experiments/configs/byz_node3_protocol.yaml paper_experiments/configs/byz_node3_solution_exact.yaml
     log "setup done ($PROVIDER, $(grep -E 'checkpoint_interval|epoch_lag' "$DEP/stage/config.yaml" | awk '{printf "%s %s ", $1, $2}')) — run: PROVIDER=$PROVIDER $0 <key> … | sweep"
     exit 0 ;;

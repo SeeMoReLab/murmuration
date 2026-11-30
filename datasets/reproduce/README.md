@@ -102,10 +102,9 @@ How the draws and labels work:
 `code/` holds frozen copies of the scripts that built the sets; `reproduce.py` copies each into the work
 directory at its original place (`build.py`, `build_benchmark_all.py` in `final_LLM_run_datasets/`,
 `build_p95.py` in `p95_filtered/`, `build_mix.py` and `build_long.py` in `benchmark_mix/`,
-`build_selection_set.py` in `LLM_api_check/`) and runs it there. `datasets/build_prompts.py` and
-`scripts/merge_datasets.py` are the live versions of `code/build_prompts.py` and `code/merge_datasets.py`; the
-other scripts exist only here. A later edit to a live script cannot change what this folder rebuilds. To rebuild
-with an edited script, copy it into `code/` and expect `expected.sha256` to report the files it changes.
+`build_selection_set.py` in `LLM_api_check/`) and runs it there. Reproduction uses `code/build_prompts.py`
+and `code/merge_datasets.py`. The repository also has `scripts/merge_datasets.py` for standalone use. To rebuild
+with an edited script, put it in `code/`. The checksum check reports any changed outputs.
 
 ## Pinned sources
 

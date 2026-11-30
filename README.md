@@ -82,10 +82,10 @@ Other tools:
 - `cmd/repsim -run <run dir>` replays a run's certified epochs under other reputation parameters
 
 ## Datasets
-- `datasets/benchmark_datasets/`: the nine benchmarks the paper uses (GSM8K-Platinum, SQuAD, MATH; BigO(Bench), COFFE, EffiBench, Mercury; MT-Bench-101, SODA-Eval), raw and merged, plus each category's `prompts.jsonl`
-- `datasets/unused_datasets/`: every other supported benchmark
-- `datasets/final_LLM_run_datasets/`: the test sets of the paper's LLM runs
-- `datasets/reproduce/`: rebuilds those test sets from the upstream sources and checks them against `expected.sha256` (`python3 -I datasets/reproduce/reproduce.py <work_dir>`)
+
+Rebuild the paper's LLM test sets with `python3 -I datasets/reproduce/reproduce.py <work_dir>`. The script
+downloads the nine benchmark sources, checks the generated files against `expected.sha256`, and writes
+the test sets to `<work_dir>/llmbft/datasets/final_LLM_run_datasets/`.
 
 ## Paper experiments
 [`paper_experiments/README.md`](paper_experiments/README.md) rebuilds every test set of the paper's evaluation and gives the commands to rerun every experiment on Google Cloud. `paper_experiments/configs/` holds the exact cluster configuration of each paper run.

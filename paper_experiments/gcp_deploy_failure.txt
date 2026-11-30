@@ -1,0 +1,58 @@
+
+(base) ehsanulkader@Kaders-MacBook-Air llmbft % GCP_ZONE=us-central1-b NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
+DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
+NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_PREFIX=scalability_ RUN_TAG=_exp4centralbm \
+  scripts/deploy/gcp_sizes.sh
+[10:34:11] formats optimistic, sizes 4:1000:7:500:5200, 1 runs each, 120 s between sizes; log /Users/ehsanulkader/Desktop/llmbft/experiments/runs/gcp/gcp_sizes_optimistic_20261130-1034.log
+[10:34:11] ##### n=4: I=1000 lag=7 grace=500ms rate=5200 (burst 104 every 20ms)
+WARNING: The following filter keys were not present in any resource : labels.llmbft-run
+About to launch in project multi-agent-consensus, zone us-central1-b, tag llmbft:
+  4 × n4a-highcpu-4 (arm64) nodes, 2 × n4a-highcpu-4 (arm64) client machines
+  placement: none; network default; ssh from 24.189.193.38 as llmbft
+These are billable until gcp/teardown.sh.
+Creating firewall...
+..Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/global/firewalls/llmbft-llmbft-internal].
+done.
+Creating firewall...
+..Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/global/firewalls/llmbft-llmbft-ssh].
+done.
+[10:34:32] firewall rules llmbft-llmbft-internal, llmbft-llmbft-ssh
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node0].
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node1].
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node2].
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node3].
+WARNING: Some requests generated warnings:
+ - Disk size: '30 GB' is larger than image size: '10 GB'. You might need to resize the root repartition manually if the operating system does not support automatic resizing. See https://cloud.google.com/compute/docs/disks/add-persistent-disk#resize_pd for details.
+ - You are creating a global DNS VM. VM instances using global DNS are vulnerable to cross-regional outages. To reduce the risk of widespread service disruption, use zonal DNS instead. Learn more at https://cloud.google.com/compute/docs/networking/zonal-dns?utm_id=vm-insert
+
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-client0].
+Created [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-client1].
+WARNING: Some requests generated warnings:
+ - Disk size: '30 GB' is larger than image size: '10 GB'. You might need to resize the root repartition manually if the operating system does not support automatic resizing. See https://cloud.google.com/compute/docs/disks/add-persistent-disk#resize_pd for details.
+ - You are creating a global DNS VM. VM instances using global DNS are vulnerable to cross-regional outages. To reduce the risk of widespread service disruption, use zonal DNS instead. Learn more at https://cloud.google.com/compute/docs/networking/zonal-dns?utm_id=vm-insert
+
+[10:35:00] launched 6 VMs
+[10:35:02] wrote /Users/ehsanulkader/Desktop/llmbft/deployrun/gcp/hosts.tsv
+[10:35:23] all hosts reachable — next: scripts/deploy/gen_config.sh, then deploy.sh
+[10:35:24] checkpoint_interval: 1000
+[10:35:24] epoch_lag: 7
+[10:35:24] checkpoint_report: optimistic
+[10:35:24] checkpoint_grace_ms: 500
+[10:35:24] config: /Users/ehsanulkader/Desktop/llmbft/cluster_config/config.n4.yaml → /Users/ehsanulkader/Desktop/llmbft/deployrun/gcp/stage/config.yaml
+        address: "10.128.0.29:50050"
+        address: "10.128.0.41:50050"
+        address: "10.128.0.34:50050"
+        address: "10.128.0.30:50050"
+2026/11/30 10:35:25 PKI at keys/ for 4 nodes and 4 clients: created 8, kept 0 key pairs (public keys in keys/public)
+ERROR: not a file: /Users/ehsanulkader/Desktop/llmbft/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes/n4_exp1.jsonl
+[10:35:25] n=4: config or deploy failed — skipping this size
+[10:35:25] tearing down
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-client0].
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-client1].
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node0].
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node1].
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node2].
+Deleted [https://www.googleapis.com/compute/v1/projects/multi-agent-consensus/zones/us-central1-b/instances/llmbft-llmbft-node3].
+[10:35:47] deleted 6 VMs (label llmbft-run=llmbft)
+[10:35:52] deleted firewall rule llmbft-llmbft-internal
+[10:35:56] deleted firewall rule llmbft-llmbft-ssh

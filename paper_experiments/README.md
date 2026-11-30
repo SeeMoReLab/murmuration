@@ -34,8 +34,8 @@ checksum (about 410 MB, about 4 minutes, written only inside the folder you give
 python3 -I datasets/reproduce/reproduce.py /path/to/empty/work_dir
 ```
 
-It ends with `OK: every file matches expected.sha256 …`. Then copy the 28 test sets the paper used into place
-(the same files are also kept in `datasets/final_LLM_run_datasets/`; set `W` to that to skip the rebuild):
+It ends with `OK: every file matches expected.sha256 …`. Then copy the 28 rebuilt test sets from your work
+directory into place:
 
 ```bash
 W=/path/to/empty/work_dir/llmbft/datasets/final_LLM_run_datasets
@@ -118,6 +118,9 @@ On a 10-core laptop all 20000 requests commit in about 13 s and every checkpoint
 each node had its own VM.
 
 ## 5. Google Cloud: one or two runs first
+
+Complete step 1 before either quick-start run. For the run without LLMs, also generate the N = 4 test set
+and its mock responses as described in step 3. You can run just the N = 4 iteration of that step.
 
 Each script below launches its VMs, which bill until torn down, and asks before launching (`YES=1` skips the
 question). The machines are torn down at the end, or with the `teardown` command shown.
