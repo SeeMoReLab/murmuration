@@ -1,0 +1,75 @@
+# n=7 f=2 quorum=5 — mock-LLM cluster of the paper's runs without LLMs (Tables 4 and 5): every node
+# on the mock LLM. scripts/deploy/gcp*_sizes.sh build it from cluster_config/config.n<N>.yaml
+# and their SIZES / FORMAT settings; the addresses are the paper's VMs.
+consensus:
+  checkpoint_report: optimistic
+  epoch_lag: 7
+  checkpoint_interval: 1000
+  total_nodes:   7
+  max_faults:    2
+  quorum:        5
+  # Per request type: node_sec bounds a proposer's whole round; client_sec is the client's
+  # timer t before it broadcasts.
+  timeouts:
+    verification: {node_sec: 25,  client_sec: 27}
+    selection:    {node_sec: 140, client_sec: 142}
+    ranking:      {node_sec: 45,  client_sec: 47}
+
+  # Grace periods (paper t_g / t_gp / t_gr, and t_gc): waits past a quorum so
+  # slower honest nodes still count.
+  vote_grace_ms:  1000        # t_g: after the REPLY, a late ACCEPTED still joins Q'_a
+  candidate_grace_ms:  1000   # t_gp: candidate collection, past the 2f floor
+  ranking_grace_ms:  1000     # t_gr: ranking collection, past the 2f floor
+  checkpoint_grace_ms: 250
+
+validator:
+  type: "scored"
+
+nodes:
+  - id: 0
+    address: "10.128.0.23:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-0"
+      mock_llm: false
+  - id: 1
+    address: "10.128.0.29:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-1"
+      mock_llm: false
+  - id: 2
+    address: "10.128.0.26:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-2"
+      mock_llm: false
+  - id: 3
+    address: "10.128.0.27:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-3"
+      mock_llm: false
+  - id: 4
+    address: "10.128.0.24:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-4"
+      mock_llm: false
+  - id: 5
+    address: "10.128.0.25:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-5"
+      mock_llm: false
+  - id: 6
+    address: "10.128.0.28:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-6"
+      mock_llm: false
+
+# PKI (paper §2): one client per node — client-i is paired with node i (§4.4).
+pki:
+  dir: keys
+  total_clients: 7

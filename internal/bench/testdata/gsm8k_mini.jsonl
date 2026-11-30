@@ -1,0 +1,4 @@
+{"question": "Tom has 3 apples. He buys 5 more apples. How many apples does Tom have now?", "answer": "Tom starts with 3 apples and buys 5 more.\n3 + 5 = 8\n#### 8"}
+{"question": "A book costs $7. How much do 4 books cost in total?", "answer": "Each book costs $7 and there are 4 books.\n7 * 4 = 28\n#### 28"}
+{"question": "Sarah had 20 candies and ate 6 of them. How many candies does she have left?", "answer": "Sarah had 20 candies and ate 6.\n20 - 6 = 14\n#### 14"}
+{"question": "There are 5 boxes and each box has 6 pencils. How many pencils are there in total?", "answer": "There are 5 boxes with 6 pencils each.\n5 * 6 = 30\n#### 30"}

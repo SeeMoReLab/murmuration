@@ -1,0 +1,963 @@
+{
+ "exp2.1_gsm8k_platinum_test_1000.jsonl": {
+  "from": "datasets/deterministic/gsm8k_platinum.jsonl, 1000, drawn at random (seed 67/gsm8k_platinum), of the rows with split test",
+  "tasks": 1000,
+  "splits": {
+   "test": 1000
+  },
+  "groups": {
+   "main/test": 1000
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [
+   {
+    "removed": "gsm8k_platinum-000584",
+    "reason": "flawed: Bill buys a towing package whose price is never given; the gold (43,500) leaves it out, the models answer 'cannot be determined' (Platinum status consensus; the same question failed in both gsm8k runs, task 487)",
+    "replacement": "gsm8k_platinum-000472"
+   },
+   {
+    "removed": "gsm8k_platinum-000950",
+    "reason": "ambiguous: Jim's college loans \u2014 'earn the money equivalent to the loans and the money lost' reads as total income ($300,000 at $75,000 a year: 4, the label, Platinum status verified) or the degree's extra income ($50,000 a year: 6, what gsm8k's own worked solution computes); the models split 4 / 6 (task 798; gsm8k task 789 in both earlier gsm8k runs)",
+    "replacement": "gsm8k_platinum-000577"
+   }
+  ],
+  "types": {
+   "verification": 1000
+  },
+  "datasets": {
+   "gsm8k": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.1_gsm8k_platinum_test_1209.jsonl": {
+  "from": "datasets/deterministic/gsm8k_platinum.jsonl, every row with split test",
+  "tasks": 1209,
+  "splits": {
+   "test": 1209
+  },
+  "groups": {
+   "main/test": 1209
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "verification": 1209
+  },
+  "datasets": {
+   "gsm8k": 1209
+  },
+  "clients": {
+   "client-0": 303,
+   "client-1": 302,
+   "client-2": 302,
+   "client-3": 302
+  }
+ },
+ "exp2.1_gsm8k_test_1000.jsonl": {
+  "from": "datasets/deterministic/gsm8k.jsonl, 1000, drawn at random (seed 67/gsm8k), of the rows with subset main; split test",
+  "tasks": 1000,
+  "splits": {
+   "test": 1000
+  },
+  "groups": {
+   "main/test": 1000
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [
+   "gsm8k-000000"
+  ],
+  "excluded": [],
+  "types": {
+   "verification": 1000
+  },
+  "datasets": {
+   "gsm8k": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.1_gsm8k_test_1319.jsonl": {
+  "from": "datasets/deterministic/gsm8k.jsonl, every row with subset main; split test",
+  "tasks": 1319,
+  "splits": {
+   "test": 1319
+  },
+  "groups": {
+   "main/test": 1319
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [
+   "gsm8k-000000"
+  ],
+  "excluded": [],
+  "types": {
+   "verification": 1319
+  },
+  "datasets": {
+   "gsm8k": 1319
+  },
+  "clients": {
+   "client-0": 330,
+   "client-1": 330,
+   "client-2": 330,
+   "client-3": 329
+  }
+ },
+ "exp2.1_math_level1-3_test_1000.jsonl": {
+  "from": "datasets/deterministic/math.jsonl, 1000, drawn at random (seed 67/math/<level\u00d7subset>; each level\u00d7subset keeps its share), of the rows with split test; level one of Level 1, Level 2, Level 3",
+  "tasks": 1000,
+  "splits": {
+   "test": 1000
+  },
+  "groups": {
+   "algebra/test": 243,
+   "counting_and_probability/test": 98,
+   "geometry/test": 89,
+   "intermediate_algebra/test": 152,
+   "number_theory/test": 99,
+   "prealgebra/test": 198,
+   "precalculus/test": 121
+  },
+  "not_buildable": {
+   "no \\boxed answer": 4
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "verification": 1000
+  },
+  "datasets": {
+   "math": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.1_math_test_1000.jsonl": {
+  "from": "datasets/deterministic/math.jsonl, 20%, drawn at random (seed 67/math/<subset>; each subset keeps its share), of the rows with split test",
+  "tasks": 1000,
+  "splits": {
+   "test": 1000
+  },
+  "groups": {
+   "algebra/test": 237,
+   "counting_and_probability/test": 95,
+   "geometry/test": 96,
+   "intermediate_algebra/test": 181,
+   "number_theory/test": 108,
+   "prealgebra/test": 174,
+   "precalculus/test": 109
+  },
+  "not_buildable": {
+   "no \\boxed answer": 4
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "verification": 1000
+  },
+  "datasets": {
+   "math": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.1_math_test_5000.jsonl": {
+  "from": "datasets/deterministic/math.jsonl, every row with split test",
+  "tasks": 5000,
+  "splits": {
+   "test": 5000
+  },
+  "groups": {
+   "algebra/test": 1187,
+   "counting_and_probability/test": 474,
+   "geometry/test": 479,
+   "intermediate_algebra/test": 903,
+   "number_theory/test": 540,
+   "prealgebra/test": 871,
+   "precalculus/test": 546
+  },
+  "not_buildable": {
+   "no \\boxed answer": 4
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "verification": 5000
+  },
+  "datasets": {
+   "math": 5000
+  },
+  "clients": {
+   "client-0": 1250,
+   "client-1": 1250,
+   "client-2": 1250,
+   "client-3": 1250
+  }
+ },
+ "exp2.1_squad_validation_1000.jsonl": {
+  "from": "datasets/deterministic/squad.jsonl, 1000, drawn at random (seed 67/squad), of the rows with split validation",
+  "tasks": 1000,
+  "splits": {
+   "validation": 1000
+  },
+  "groups": {
+   "validation": 1000
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "squad-src5726eb76f1498d1400e8efdb",
+    "split": "validation"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [
+   {
+    "removed": "squad-002231",
+    "reason": "flawed: 'What fueled Luther's concept of Christ and His Salvation?' \u2014 the passage says only that his railing against the sale of indulgences was based on that concept; the gold ('sale of indulgences') reverses it, and the models split between it and 'Luther's rediscovery of Christ and His salvation' (squad 1,000 task 206: failed over at 19 s, a non-gold commit at 40 s, never committed in the third run)",
+    "replacement": "squad-006729"
+   }
+  ],
+  "types": {
+   "verification": 1000
+  },
+  "datasets": {
+   "squad": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.1_squad_validation_1057.jsonl": {
+  "from": "datasets/deterministic/squad.jsonl, 10%, drawn at random (seed 67/squad), of the rows with split validation",
+  "tasks": 1057,
+  "splits": {
+   "validation": 1057
+  },
+  "groups": {
+   "validation": 1057
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "squad-src5726eb76f1498d1400e8efdb",
+    "split": "validation"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [
+   {
+    "removed": "squad-002231",
+    "reason": "flawed: 'What fueled Luther's concept of Christ and His Salvation?' \u2014 the passage says only that his railing against the sale of indulgences was based on that concept; the gold ('sale of indulgences') reverses it, and the models split between it and 'Luther's rediscovery of Christ and His salvation' (squad 1,000 task 206: failed over at 19 s, a non-gold commit at 40 s, never committed in the third run)",
+    "replacement": "squad-006729"
+   }
+  ],
+  "types": {
+   "verification": 1057
+  },
+  "datasets": {
+   "squad": 1057
+  },
+  "clients": {
+   "client-0": 265,
+   "client-1": 264,
+   "client-2": 264,
+   "client-3": 264
+  }
+ },
+ "exp2.1_squad_validation_10570.jsonl": {
+  "from": "datasets/deterministic/squad.jsonl, every row with split validation",
+  "tasks": 10570,
+  "splits": {
+   "validation": 10570
+  },
+  "groups": {
+   "validation": 10570
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "squad-src56bea9923aeaaa14008c91b9",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56bf10f43aeaaa14008c94fe",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56d20362e7d4791d009025eb",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56beb2153aeaaa14008c9227",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56d98fbfdc89441400fdb563",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56bf36b93aeaaa14008c9563",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56bf3a223aeaaa14008c9577",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56bf41013aeaaa14008c959d",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56bf6c3e3aeaaa14008c9615",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56d9a6b4dc89441400fdb6a2",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56d7145c0d65d2140019834f",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56e0b94b7aa994140058e6b8",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56e0bb9f7aa994140058e6cc",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src56e0d6cf231d4119001ac423",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5725c28a271a42140099d14f",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src57268b43dd62a815002e88f1",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5725c3a9ec44d21400f3d504",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726938af1498d1400e8e449",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726965ef1498d1400e8e488",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726356938643c19005ad2ff",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726356938643c19005ad300",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726472bdd62a815002e8045",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726ef73f1498d1400e8f05e",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726eb76f1498d1400e8efda",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726eb76f1498d1400e8efdb",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5726eb76f1498d1400e8efdc",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src572fe1d404bcaa1900d76e3b",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src572fe60fb2c2fd140056858b",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src572ffbaab2c2fd14005686cd",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src57300137b2c2fd140056871a",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src57300137b2c2fd140056871b",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5737958b1c456719005744c3",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5737958b1c456719005744c4",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5737958b1c456719005744c5",
+    "split": "validation"
+   },
+   {
+    "sample_id": "squad-src5737958b1c456719005744c6",
+    "split": "validation"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "verification": 10570
+  },
+  "datasets": {
+   "squad": 10570
+  },
+  "clients": {
+   "client-0": 2643,
+   "client-1": 2643,
+   "client-2": 2642,
+   "client-3": 2642
+  }
+ },
+ "exp2.2_bigobench_test_556.jsonl": {
+  "from": "datasets/efficiency/bigobench.jsonl, every row build_prompts.py builds",
+  "tasks": 556,
+  "splits": {
+   "test": 556
+  },
+  "groups": {
+   "time/test": 311,
+   "space/test": 245
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "bigobench-src661",
+    "problem_name": "1323_C. Unusual Competitions",
+    "subset": "time",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src2505",
+    "problem_name": "886_C. Petya and Catacombs",
+    "subset": "time",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src3034",
+    "problem_name": "1150_C. Prefix Sum Primes",
+    "subset": "time",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src2761",
+    "problem_name": "1206_C. Almost Equal",
+    "subset": "space",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src998",
+    "problem_name": "699_C. Vacations",
+    "subset": "space",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src720",
+    "problem_name": "1345_C. Hilbert's Hotel",
+    "subset": "space",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src2936",
+    "problem_name": "1293_C. NEKO's Maze Game",
+    "subset": "space",
+    "split": "test"
+   },
+   {
+    "sample_id": "bigobench-src527",
+    "problem_name": "122_C. Lucky Sum",
+    "subset": "space",
+    "split": "test"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 556
+  },
+  "datasets": {
+   "bigobench": 556
+  },
+  "clients": {
+   "client-0": 139,
+   "client-1": 139,
+   "client-2": 139,
+   "client-3": 139
+  }
+ },
+ "exp2.2_coffe_all_756.jsonl": {
+  "from": "datasets/efficiency/coffe.jsonl, every row build_prompts.py builds",
+  "tasks": 756,
+  "splits": {
+   "none": 756
+  },
+  "groups": {
+   "function_level": 398,
+   "file_level": 358
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 756
+  },
+  "datasets": {
+   "coffe": 756
+  },
+  "clients": {
+   "client-0": 189,
+   "client-1": 189,
+   "client-2": 189,
+   "client-3": 189
+  }
+ },
+ "exp2.2_effibench_train_1000.jsonl": {
+  "from": "datasets/efficiency/effibench.jsonl, every row build_prompts.py builds",
+  "tasks": 1000,
+  "splits": {
+   "train": 1000
+  },
+  "groups": {
+   "train": 1000
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 1000
+  },
+  "datasets": {
+   "effibench": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.2_mercury_easy_train-eval_534.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, every row with difficulty Easy",
+  "tasks": 534,
+  "splits": {
+   "train": 446,
+   "eval": 88
+  },
+  "groups": {
+   "eval": 88,
+   "train": 446
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 534
+  },
+  "datasets": {
+   "mercury": 534
+  },
+  "clients": {
+   "client-0": 134,
+   "client-1": 134,
+   "client-2": 133,
+   "client-3": 133
+  }
+ },
+ "exp2.2_mercury_hard_train-eval_306.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, every row with difficulty Hard",
+  "tasks": 306,
+  "splits": {
+   "train": 219,
+   "eval": 87
+  },
+  "groups": {
+   "eval": 87,
+   "train": 219
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 306
+  },
+  "datasets": {
+   "mercury": 306
+  },
+  "clients": {
+   "client-0": 77,
+   "client-1": 77,
+   "client-2": 76,
+   "client-3": 76
+  }
+ },
+ "exp2.2_mercury_medium_train-eval_1000.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, 1000, drawn at random (seed 67/mercury/<split>; each split keeps its share), of the rows with difficulty Medium",
+  "tasks": 1000,
+  "splits": {
+   "train": 923,
+   "eval": 77
+  },
+  "groups": {
+   "eval": 77,
+   "train": 923
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 1000
+  },
+  "datasets": {
+   "mercury": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.2_mercury_medium_train-eval_1047.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, every row with difficulty Medium",
+  "tasks": 1047,
+  "splits": {
+   "train": 966,
+   "eval": 81
+  },
+  "groups": {
+   "eval": 81,
+   "train": 966
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 1047
+  },
+  "datasets": {
+   "mercury": 1047
+  },
+  "clients": {
+   "client-0": 262,
+   "client-1": 262,
+   "client-2": 262,
+   "client-3": 261
+  }
+ },
+ "exp2.2_mercury_train-eval_1000.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, 1000, drawn at random (seed 67/mercury/<difficulty>; each difficulty keeps its share), of the rows build_prompts.py builds",
+  "tasks": 1000,
+  "splits": {
+   "train": 867,
+   "eval": 133
+  },
+  "groups": {
+   "eval": 133,
+   "train": 867
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 1000
+  },
+  "datasets": {
+   "mercury": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.2_mercury_train-eval_1887.jsonl": {
+  "from": "datasets/efficiency/mercury.jsonl, every row build_prompts.py builds",
+  "tasks": 1887,
+  "splits": {
+   "train": 1631,
+   "eval": 256
+  },
+  "groups": {
+   "eval": 256,
+   "train": 1631
+  },
+  "not_buildable": {
+   "no description": 2
+  },
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "selection": 1887
+  },
+  "datasets": {
+   "mercury": 1887
+  },
+  "clients": {
+   "client-0": 472,
+   "client-1": 472,
+   "client-2": 472,
+   "client-3": 471
+  }
+ },
+ "exp2.3_mt_bench_101_all_1000.jsonl": {
+  "from": "datasets/open_ended/mt_bench_101.jsonl, 1000, drawn at random (seed 67/mt_bench_101/<subset>; each subset keeps its share), of the rows build_prompts.py builds",
+  "tasks": 1000,
+  "splits": {
+   "none": 1000
+  },
+  "groups": {
+   "GR": 51,
+   "IC": 108,
+   "AR": 110,
+   "FR": 53,
+   "MR": 78,
+   "CC": 106,
+   "TS": 60,
+   "CR": 98,
+   "SA": 53,
+   "SI": 107,
+   "CM": 58,
+   "PI": 63,
+   "SC": 55
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "mt_bench_101-src1142",
+    "subset": "SI"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 1000
+  },
+  "datasets": {
+   "mtbench": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.3_mt_bench_101_all_1388.jsonl": {
+  "from": "datasets/open_ended/mt_bench_101.jsonl, every row build_prompts.py builds",
+  "tasks": 1388,
+  "splits": {
+   "none": 1388
+  },
+  "groups": {
+   "GR": 71,
+   "IC": 150,
+   "AR": 153,
+   "FR": 74,
+   "MR": 108,
+   "CC": 147,
+   "TS": 83,
+   "CR": 136,
+   "SA": 73,
+   "SI": 149,
+   "CM": 80,
+   "PI": 87,
+   "SC": 77
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [
+   {
+    "sample_id": "mt_bench_101-src1142",
+    "subset": "SI"
+   }
+  ],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 1388
+  },
+  "datasets": {
+   "mtbench": 1388
+  },
+  "clients": {
+   "client-0": 347,
+   "client-1": 347,
+   "client-2": 347,
+   "client-3": 347
+  }
+ },
+ "exp2.3_soda_eval_test_1000.jsonl": {
+  "from": "datasets/open_ended/soda_eval.jsonl, 1000, drawn at random (seed 67/soda_eval), of the rows with split test",
+  "tasks": 1000,
+  "splits": {
+   "test": 1000
+  },
+  "groups": {
+   "test": 1000
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 1000
+  },
+  "datasets": {
+   "soda": 1000
+  },
+  "clients": {
+   "client-0": 250,
+   "client-1": 250,
+   "client-2": 250,
+   "client-3": 250
+  }
+ },
+ "exp2.3_soda_eval_test_1224.jsonl": {
+  "from": "datasets/open_ended/soda_eval.jsonl, 10%, drawn at random (seed 67/soda_eval), of the rows with split test",
+  "tasks": 1224,
+  "splits": {
+   "test": 1224
+  },
+  "groups": {
+   "test": 1224
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 1224
+  },
+  "datasets": {
+   "soda": 1224
+  },
+  "clients": {
+   "client-0": 306,
+   "client-1": 306,
+   "client-2": 306,
+   "client-3": 306
+  }
+ },
+ "exp2.3_wildbench_test_1024.jsonl": {
+  "from": "datasets/open_ended/wildbench.jsonl, every row with split test",
+  "tasks": 1024,
+  "splits": {
+   "test": 1024
+  },
+  "groups": {
+   "v2/test": 1024
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 1024
+  },
+  "datasets": {
+   "mtbench": 1024
+  },
+  "clients": {
+   "client-0": 256,
+   "client-1": 256,
+   "client-2": 256,
+   "client-3": 256
+  }
+ },
+ "exp2.3_wildbench_test_634.jsonl": {
+  "from": "datasets/open_ended/wildbench.jsonl, every row with split test; primary_tag one of Advice seeking, Brainstorming, Creative Writing, Data Analysis, Editing, Information seeking, Planning, Role playing",
+  "tasks": 634,
+  "splits": {
+   "test": 634
+  },
+  "groups": {
+   "v2/test": 634
+  },
+  "not_buildable": {},
+  "kept_though_same_prompt": [],
+  "prompt_differs_from_source": [],
+  "excluded": [],
+  "types": {
+   "ranking": 634
+  },
+  "datasets": {
+   "mtbench": 634
+  },
+  "clients": {
+   "client-0": 159,
+   "client-1": 159,
+   "client-2": 158,
+   "client-3": 158
+  }
+ }
+}

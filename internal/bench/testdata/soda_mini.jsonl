@@ -1,0 +1,3 @@
+{"id": "soda-1", "context": ["Mia: Did you see the new bakery that opened on Pine Street?", "Jordan: Not yet — is it any good?", "Mia: Their sourdough is the best I've had in years. You should try the rosemary loaf."], "next": "Jordan"}
+{"id": "soda-2", "context": ["Sam: I'm thinking of picking up running again.", "Riley: Oh nice! What's pulling you back to it?"], "next": "Sam"}
+{"id": "soda-3", "context": ["Lena: My flight got delayed by four hours.", "Theo: Ugh, that's brutal. Are you stuck at the gate or did you head into the airport?", "Lena: Stuck at the gate — they keep saying it'll be soon."], "next": "Theo"}

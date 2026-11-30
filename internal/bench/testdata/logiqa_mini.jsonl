@@ -1,0 +1,3 @@
+{"context": "All cats are mammals. Tom is a cat.", "query": "Which of the following must be true?", "options": ["Tom is a mammal", "Tom is a dog", "Tom can fly", "Tom is a fish"], "correct_option": 0}
+{"context": "If it rains, the ground gets wet. The ground is not wet.", "query": "What can we conclude?", "options": ["It rained", "It did not rain", "It will rain tomorrow", "The ground is muddy"], "correct_option": 1}
+{"context": "Every student in the class passed the exam. John is a student in the class.", "query": "Which statement is correct?", "options": ["John failed the exam", "John passed the exam", "John did not take the exam", "It cannot be determined"], "correct_option": 1}

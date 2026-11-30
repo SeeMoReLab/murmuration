@@ -1,0 +1,3 @@
+{"question_id": 81, "category": "writing", "turns": ["Compose a single short paragraph (3-4 sentences) describing a sunset over the ocean. Use vivid imagery."]}
+{"question_id": 91, "category": "roleplay", "turns": ["You are a friendly career coach. Give me three short, specific tips for staying motivated when working from home."]}
+{"question_id": 121, "category": "extraction", "turns": ["From the sentence 'The Apollo 11 mission landed Neil Armstrong and Buzz Aldrin on the Moon on July 20, 1969.', extract only the date. Reply with the date and nothing else."]}

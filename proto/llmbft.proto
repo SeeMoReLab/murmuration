@@ -1,0 +1,939 @@
+syntax = "proto3";
+
+package pbft;
+
+option go_package = "bftsimple/internal/pb";
+
+// PBFTNode is the gRPC service exposed by every node.
+service PBFTNode {
+  // Client → any node (that node becomes the proposer for this request).
+  rpc Submit(ClientRequest) returns (ClientResponse);
+
+  // Client → every node, after its designated proposer timed out (paper
+  // §4.4). The node counts the broadcasts it has received for this request
+  // and forwards it (via Submit) to the next proposer on the client's
+  // preference list: broadcast #1 → order[0], #2 → order[1], …
+  // (internal/node/request_handler.go).
+  rpc Broadcast(ClientRequest) returns (ClientResponse);
+
+  // Proposer → peer nodes: ACCEPT phase (paper §4.1's single-shot accept, and
+  // §4.2's post-PREPARE accept — RankingProtocol does not use this RPC, see
+  // Rank below). A validator answers with its signed ACCEPTED when it accepts,
+  // and with a signed REJECT (REJECT/WRONG_ANSWER, REJECT/WRONG_SELECTION)
+  // when it refuses the solution itself; any other refusal sends neither (it
+  // returns an error). The proposer decides at 2f+1 ACCEPTED, at f+1 REJECT
+  // (quorum out of reach), or by timeout.
+  rpc Accept(AcceptRequest) returns (AcceptResponse);
+
+  // Proposer → peer validators: PREPARE phase — generate an independent answer
+  // (SelectionProtocol Phase 1, also RankingProtocol Phase 1). The reply is
+  // the validator's PREPARED as a self-contained Prepared, every signed field
+  // on the wire (paper ⟨PREPARED, p, n, e, d_m, s_r(t), r⟩σr).
+  rpc Prepare(PrepareRequest) returns (Prepared);
+
+  // Proposer → peer validators: RANK phase — rank a candidate set
+  // (RankingProtocol Phase 2). The finalized ranking set L itself is the
+  // quorum certificate for RankingProtocol (paper §4.3) — there is no
+  // separate Accept round for this protocol. The reply is the validator's
+  // RANKED as a self-contained Ranked, every signed field on the wire (paper
+  // ⟨RANKED, p, n, ES, d_m, D(C), π_r, r⟩σr).
+  rpc Rank(RankRequest) returns (Ranked);
+
+  // Proposer → replicas (COMMIT phase): the task has been resolved. Carries
+  // the accepted quorum Q_a so every node derives the SAME reputation update.
+  rpc Commit(CommitRequest) returns (CommitResponse);
+
+  // Replica → replica (evidence recovery, paper §5.1): returns the
+  // responder's stored proposer-signed messages and COMMIT for one instance
+  // (p, n) — never its own status. Asked by a replica that has a hole, or
+  // responded without receiving a COMMIT (internal/node/history.go); empty when the
+  // responder holds nothing for it. Every item is re-verified by the asker.
+  rpc GetInstance(GetInstanceRequest) returns (InstanceEvidence);
+
+  // Replica → proposer (evidence recovery): the proposer's own signed
+  // messages of one kind — PREPARE, ACCEPT, RANK or COMMIT — for one instance
+  // (p, n) it ran, of one attempt or of every attempt, with the client
+  // request m (only the first message carries it; the asker needs it to
+  // verify the others). Asked by a replica missing that message. Answered
+  // only by p itself; never its status. Every item is re-verified by the
+  // asker (internal/node/history.go: GetProposerMessage, fetchProposerMessage).
+  rpc GetProposerMessage(ProposerMessageRequest) returns (InstanceEvidence);
+
+  // Replica → every replica (resolving a sequence): whether the client
+  // request m — its (c, τc) — committed at the responder, at any instance.
+  // The reply carries the COMMIT applied there for it, with the client
+  // request its record holds and that instance's (p, n); empty if none. Asked
+  // by a node holding a sequence of m whose COMMIT it never saw anywhere, so
+  // it can't name the instance that committed. The asker re-verifies the
+  // COMMIT (internal/node/history.go: GetRequestCommit, resolveByRequest).
+  rpc GetRequestCommit(ClientRequest) returns (InstanceEvidence);
+
+  // Replica → every replica (paper §5.1): a signed checkpoint report CP_{p,r}
+  // for one interval of proposer p, multicast by its reporter. Every node
+  // stores the reports it receives; once one holds 2f+1 for the same
+  // (p, cp_p) the operation is eligible there — the epoch leader proposes it
+  // with the reports kept whole as the checkpoint quorum CQ, and every other
+  // replica starts its epoch progress timer (internal/node/checkpoint.go).
+  rpc SubmitCheckpoint(CheckpointReport) returns (CheckpointAck);
+
+  // Epoch agreement (paper §5.2, PBFT-style; internal/node/epoch.go): the
+  // leader's E-PRE-PREPARE carrying the epoch record ER_e, then every
+  // replica's E-PREPARE and E-COMMIT over its digest d_e.
+  rpc EpochPrePrepare(PrePrepare) returns (EpochAck);
+  rpc EpochPrepare(EpochVote) returns (EpochAck);
+  rpc EpochCommit(EpochVote) returns (EpochAck);
+
+  // View change (paper §5.3; internal/node/viewchange.go): a replica's
+  // VIEW-CHANGE, and the new leader's NEW-VIEW.
+  rpc EpochViewChange(ViewChange) returns (EpochAck);
+  rpc EpochNewView(NewView) returns (EpochAck);
+
+  // Replica → replica (catch-up, recovery): a stable epoch's certificate
+  // EC_e (which carries ER_e), or — for an epoch not stable at the responder
+  // — the E-PRE-PREPARE it holds for the asked digest. Every item is
+  // re-verified by the asker.
+  rpc GetEpochRecord(GetEpochRecordRequest) returns (EpochRecordReply);
+
+  // Replica → replica: the checkpoint reports an epoch record names by
+  // (reporter, D(report)) that the asker lacks, so it can fill the record's
+  // CQ in (internal/node/cqfill.go). Each returned report is checked against
+  // its ref's digest and verified by the asker.
+  rpc GetEpochReports(GetEpochReportsRequest) returns (EpochReports);
+
+  // Epoch leader → every node (optimistic reports; internal/node/rows.go): the
+  // signed PROOF-REQ naming the proposer messages of disputed instances the
+  // leader lacks. A node answers with the PROOF of those it holds, and
+  // extends its epoch progress timer by t_proof once per view.
+  rpc ProofRequest(ProofReq) returns (Proof);
+
+  // Node → node: proposer messages (or an instance's client request) by
+  // their digest d(msg), from the history or kept disputed evidence. Each
+  // returned item is checked against its digest by the asker.
+  rpc GetEvidence(EvidenceRequest) returns (Proof);
+
+  // Test/admin: change node's byzantine behavior at runtime. "" = honest.
+  rpc SetByzantine(SetByzantineRequest) returns (SetByzantineResponse);
+}
+
+// ── Message types ─────────────────────────────────────────────────────────────
+//
+// Every signed message carries a `msg_type` string of the form
+// "<KIND>/<protocol>" and signs it as the first payload field, so a signature
+// made for one kind of message (or one protocol) can never verify as another
+// — e.g. a PREPARE cannot be passed off as an ACCEPT. REQUEST and REPLY carry
+// the bare kind, as in the paper: REQUEST signs its protocol in `type`, and a
+// REPLY's is that of the request its signed (c, τc) names. The values
+// (internal/node/evidence.go is the single home of them):
+//
+//   REQUEST                                                      (ClientRequest)
+//   ACCEPT/verification   ACCEPT/selection                       (AcceptRequest)
+//   ACCEPTED/verification ACCEPTED/selection                     (Accepted)
+//   PREPARE/selection     PREPARE/ranking                        (PrepareRequest)
+//   PREPARED/selection    PREPARED/ranking                       (Prepared)
+//   RANK/ranking                                                 (RankRequest)
+//   RANKED/ranking                                               (Ranked)
+//   COMMIT/verification   COMMIT/selection   COMMIT/ranking      (CommitRequest)
+//   REPLY                                                        (ClientResponse)
+//   CHECKPOINT/checkpoint                                        (CheckpointReport, §5.1)
+//   EPOCH/checkpoint                                             (EpochRecord, §5.2)
+//   E-PRE-PREPARE/checkpoint E-PREPARE/checkpoint E-COMMIT/checkpoint (PrePrepare, EpochVote, §5.2)
+//   VIEW-CHANGE/checkpoint NEW-VIEW/checkpoint                   (ViewChange, NewView, §5.3)
+//
+// Verifiers rebuild each payload with the type they expect in context and
+// reject a message whose msg_type differs.
+
+// ── Epoch state (paper §4, before §4.1) ──────────────────────────────────────
+
+// EpochState is the paper's stable epoch state ES = ⟨e, GS_e⟩, with
+// GS_e = ⟨gs_e_1,…,gs_e_N⟩ and gs_e_i = ⟨cp_e_i, PR_e_i, {SQ_e_i,a}_{a∈A}⟩
+// (internal/node/epochstate.go). Nodes at the same e hold the same ES (epochs
+// are agreed, §5.2), so most messages carry e alone (`epoch`): Accept/Accepted,
+// Prepare/Prepared, Reject, and COMMIT, which a replica requires to equal the
+// e its evidence signs. Only RANK and RANKED carry the full ES — RANKED signs
+// the GS the ranking weights come from, so the client and every replica check
+// P_agg against the GS the rankings in L sign. REQUEST/REPLY carry neither.
+// The receiver of an Accept/Prepare/Rank stays silent unless the message's e
+// is its own; COMMIT is never gated on it — see internal/node/epochstate.go
+// and commit.go's validateCommit.
+//
+// Signed encoding (node.esFields): Int64(epoch), GS, where
+//   GS = MakePayload(MakePayload(Int32(node_id), Int64(cp), Float64(pr),
+//                                family, Float64(sq) … for each sq entry)
+//                    … for each gs entry)
+message EpochState {
+  uint64                  epoch = 1; // e
+  repeated NodeCheckpoint gs    = 2; // GS_e, one entry per node, sorted by node_id
+}
+
+// NodeCheckpoint is one node's gs_e_i = ⟨cp_e_i, PR_e_i, {SQ_e_i,a}⟩.
+// It has no d_e_i: the certified evidence is already bound by the chain of
+// epoch digests (d_e signs D(CQ), and each ER_e names d_{e−1}).
+message NodeCheckpoint {
+  int32             node_id = 1; // i
+  uint64            cp      = 2; // cp_e_i — highest n of proposer i covered by a certified checkpoint by epoch e
+  double            pr      = 4; // PR_e_i — global participation reliability
+  repeated FamilySQ sq      = 5; // {SQ_e_i,a}, one entry per application family, sorted by family
+}
+
+// FamilySQ is one SQ_e_i,a entry: node i's solution quality for family a.
+message FamilySQ {
+  string family = 1; // a — "verification" | "selection" | "ranking"
+  double sq     = 2; // SQ_e_i,a
+}
+
+// ── REQUEST phase ─────────────────────────────────────────────────────────────
+
+// ClientRequest is the paper's REQUEST m = ⟨REQUEST, t, type, τc, c⟩σc (§3.1),
+// sent by the client to its proposer.
+// Signed payload (node.BuildClientRequestPayload):
+//   MakePayload("REQUEST", prompt, type, Int64(timestamp), client_id)
+// `type` selects the protocol (verification|selection|ranking) per request —
+// required; the proposer rejects a request that omits it. There is no
+// config-level fallback: every caller (cmd/client, cmd/bench, tests) must
+// supply this explicitly for each request it builds.
+// There is no request id: (client_id, timestamp) = (c, τc) identifies a
+// request (paper §3.1), and d_m = D(m) binds it into every other message.
+message ClientRequest {
+  string prompt    = 1; // t
+  int64  timestamp = 2; // τc: the client's strictly increasing sequence number (not wall-clock time), ≥ 1; nodes process each (c, τc) at most once
+  string client_id = 3; // c: client-<i>; selects the public key the PKI registers for this client
+  bytes  signature = 4; // σc: Ed25519 sig by the key the PKI registers for client_id; required
+  string type      = 5; // required: "verification" | "selection" | "ranking"
+  string msg_type  = 6; // "REQUEST" — the paper's KIND; the protocol is signed once, in type
+}
+
+// ── REPLY phase ───────────────────────────────────────────────────────────────
+
+// ClientResponse is the paper's REPLY ⟨REPLY, p, n, c, τc, s, E⟩σp (§3.1),
+// returned to the client once the instance's decision is certified. E is
+// the protocol's evidence:
+//   verification: Q_a                      (§3.4)
+//   selection:    C, Q_a                   (§3.5)
+//   ranking:      C, L, P_agg              (§3.6)
+// Proposer signature payload (node.BuildReplyPayload):
+//   MakePayload("REPLY", Int32(proposer_id), Int64(seq_num), client_id, Int64(timestamp), answer,
+//               E…)   with E = D(Q_a) | D(C), D(Q_a) | D(C), D(L), P_agg
+// The layout is the protocol of the request (client_id, timestamp) names.
+// D(·) of a set is node.setDigest; P_agg is node.pAggField.
+message ClientResponse {
+  string answer       = 1; // s (s* on selection/ranking)
+  bool   success      = 2; // unsigned, not part of the REPLY tuple; the client checks the proof, not this
+  string error        = 3; // unsigned diagnostic on failure
+  // Proof of consensus fields (populated on success):
+  int64        seq_num      = 4; // n
+  bytes        proposer_sig = 5; // σp over the reply payload
+  repeated Accepted accepted = 6; // Q_a (verification/selection): the 2f signed ACCEPTED that, with the proposer, made the quorum
+  // C (selection, ranking) and L (ranking): every candidate and ranking is
+  // signed by its author, and the REPLY signs their set digests, so the
+  // client re-runs the selection (validator.Rank over C) or the aggregation
+  // (over C, L, P_agg) itself instead of trusting the announced winner.
+  repeated Prepared candidates = 7;
+  repeated Ranked   rankings   = 8;
+  // The proposer that produced this reply. Unsigned on its own, but
+  // proposer_sig binds proposer_id (BuildReplyPayload), so a relay that
+  // misstates it fails the client's proof check. Needed when the reply comes
+  // back through a Broadcast relay rather than from the node the client called.
+  int32  proposer_id = 9;
+  string msg_type    = 10; // "REPLY" — the paper's KIND, signed first; the layout is the protocol of the request (c, τc) names
+  string client_id   = 11; // c — the requesting client
+  int64  timestamp   = 12; // τc — the request's timestamp; with client_id it names the request
+  // RankingProtocol only: P_agg, the certified reputation R^e_{r,a} of every
+  // ranker r in L, read from the ES the rankings sign (node.rankerWeightsFromES),
+  // sorted by node_id. Signed; the client checks it against that ES.
+  repeated NodeWeight p_agg = 13;
+  // a — the attempt of instance (p, n) this REPLY comes from (1, 2, …). Signed
+  // right after n; every piece of evidence must carry the same attempt.
+  int32 attempt = 14;
+  // A replica's REPLY: set when node r, not the proposer, built this reply from
+  // the COMMIT it holds and signed it — ⟨REPLY, p, n, a, c, τc, s, E, r⟩σr, E
+  // and the attached evidence (accepted = Q'_a, candidates, rankings, p_agg)
+  // taken from that COMMIT. proposer_sig is then empty; proposer_id is still p,
+  // the proposer that committed, signed inside the payload.
+  optional int32 replier_id  = 15; // r
+  bytes          replier_sig = 16; // σr over the replica REPLY payload
+}
+
+// NodeWeight is one entry of P_agg: a ranker's reputation weight R^e_{r,a}.
+message NodeWeight {
+  int32  node_id = 1; // r
+  double weight  = 2; // R^e_{r,a} = PR^e_r + SQ^e_{r,a}
+}
+
+// ── ACCEPT phase (paper §4.1 ACCEPT/ACCEPTED, §4.2 post-PREPARE ACCEPT/ACCEPTED) ──
+
+// AcceptRequest is sent from the proposer to each validator: the paper's ACCEPT
+// (§4.1 single-shot proposal, or §4.2's accept following PREPARE/PREPARED).
+// Not used by RankingProtocol (§4.3) — see Rank below.
+// Proposer signature payload (node.BuildAcceptPayload):
+//   verification ⟨ACCEPT, p, n, e, d_m, d_s⟩σp:
+//     MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(epoch), d_m, d_s)
+//   selection    ⟨ACCEPT, p, n, e, d_m, d_s, D(C)⟩σp: the same, then D(C)
+// d_s = HashFields(proposed_answer) and D(C) = setDigest(candidates) are
+// recomputed by the validator from the attached answer and candidates; the
+// task itself is m.prompt (m bound by d_m) — attached on verification, from
+// the PREPARE on selection.
+message AcceptRequest {
+  string proposed_answer = 1; // s(t), bound by d_s
+  int32  proposer_id     = 2;
+  // Crypto fields:
+  int64  seq_num        = 3; // proposer's sequence number for this round
+  bytes  request_digest = 4; // d_m = D(client_request)
+  bytes  solution_hash  = 5; // d_s = D(proposed_answer)
+  bytes  proposer_sig   = 6; // proposer's Ed25519 signature over the ACCEPT payload
+  // SelectionProtocol: signed candidate answers attached for auditability.
+  repeated Prepared candidates = 7; // 2f+1 signed candidate answers
+  // VerificationProtocol only: the client's original signed REQUEST m,
+  // piggybacked so validators can check for themselves that an authorized
+  // client asked for this task — the paper's ⟨⟨ACCEPT, p, n, e, d_m, d_s⟩σp,
+  // m, s(t)⟩ (§4.1). Without it a validator only ever sees the task
+  // second-hand from the proposer, and a Byzantine proposer can fabricate work
+  // that no client ever submitted. Empty on ACCEPT/selection, as in the
+  // paper's ⟨⟨ACCEPT, …, D(C)⟩σp, s*(t), C⟩ (§4.2): its m came with the
+  // PREPARE, and a validator that missed that PREPARE fetches it from the
+  // proposer (GetInstance) — validators refuse an ACCEPT/selection carrying one.
+  ClientRequest client_request = 8;
+  uint64        epoch          = 13; // e — the paper §4 epoch gate; see EpochState above
+  string        msg_type       = 10; // "ACCEPT/verification" | "ACCEPT/selection"
+  int32         attempt        = 11; // a — the attempt of (p, n), signed right after n
+  // ACCEPT/verification of attempt a > 1 that the proposer started on its own:
+  // the f+1 signed REJECTs of attempt a−1, its proof that attempt a−1 could not
+  // reach 2f+1. Each REJECT is signed by its author; not part of the payload.
+  repeated Reject prev_rejects = 12;
+}
+
+// Accepted is the paper's ACCEPTED: a validator's signed acceptance of the
+// proposer's solution. It is both the Accept RPC's response and the evidence
+// carried in REPLY (Q_a) and COMMIT (Q'_a), and it carries every field its
+// signature covers, so it verifies on its own. It is only ever sent on
+// accept — a validator that does not accept sends none.
+// Validator signature payload (node.BuildAcceptedPayload):
+//   verification ⟨ACCEPTED, p, n, e, d_m, d_s, r⟩σr:
+//     MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(epoch), d_m, d_s,
+//                 Int32(node_id))
+//   selection    ⟨ACCEPTED, p, n, e, d_m, d_s, D(C), r⟩σr: D(C) before Int32(node_id)
+//
+// candidate_set_hash binds the acceptance to the exact candidate set the
+// validator saw (empty for VerificationProtocol; D(C) = setDigest of the
+// node_id-ordered signed candidates for SelectionProtocol). A byzantine proposer that
+// equivocates the candidate set across validators produces signatures over
+// different hashes, which the client rejects when checking that all
+// ACCEPTED messages agree on candidate_set_hash.
+message Accepted {
+  string     msg_type           = 1; // "ACCEPTED/verification" | "ACCEPTED/selection"
+  int32      node_id            = 2; // r — the validator
+  int32      proposer_id        = 3; // p
+  int64      seq_num            = 4; // n
+  bytes      request_digest     = 5; // d_m
+  bytes      solution_hash      = 6; // d_s
+  bytes      candidate_set_hash = 7; // D(C); empty for VerificationProtocol
+  uint64     epoch              = 11; // e the round is bound to
+  bytes      signature          = 9; // σr over the payload above
+  int32      attempt            = 10; // a — the attempt of (p, n), signed right after n
+}
+
+// AcceptResponse is the Accept RPC's reply: exactly one of the validator's
+// signed ACCEPTED or its signed REJECT.
+message AcceptResponse {
+  Accepted accepted = 1;
+  Reject   reject   = 2;
+}
+
+// Reject is a validator's signed refusal of the proposer's solution — a
+// deliberate addition to the paper, which has refusers stay silent. Its
+// msg_type names why, and with it the protocol:
+//   REJECT/WRONG_ANSWER       verification: its own answer ranks ahead of the proposer's
+//   REJECT/WRONG_SELECTION    selection: its re-rank of C picks another winner
+//   REJECT/WRONG_AGGREGATION  ranking: the COMMIT's aggregation is wrong (P_agg
+//                             misstating the GS, or d_s not the winner) — sent
+//                             as the Commit RPC's reply, ranking having no accept round
+// The proposer counts them: f+1 make 2f+1 ACCEPTED unreachable, so it ends the
+// attempt at once instead of waiting out the timeout.
+// Validator signature payload (node.BuildRejectPayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int32(attempt), Int64(epoch),
+//               d_m, d_s, [D(C),] Int32(node_id))      D(C) on WRONG_SELECTION and WRONG_AGGREGATION
+message Reject {
+  string     msg_type           = 1;  // "REJECT/WRONG_ANSWER" | "REJECT/WRONG_SELECTION" | "REJECT/WRONG_AGGREGATION"
+  int32      node_id            = 2;  // r — the refusing node
+  int32      proposer_id        = 3;  // p
+  int64      seq_num            = 4;  // n
+  int32      attempt            = 5;  // a
+  bytes      request_digest     = 6;  // d_m
+  bytes      solution_hash      = 7;  // d_s of the refused solution
+  bytes      candidate_set_hash = 8;  // D(C); empty on WRONG_ANSWER
+  uint64     epoch              = 11; // e of the refused message
+  bytes      signature          = 10; // σr over the payload above
+}
+
+// ── COMMIT phase ──────────────────────────────────────────────────────────────
+
+// CommitRequest is the paper's COMMIT (§3.4–3.6): the proposer tells every
+// replica that the task resolved, with the finalized evidence:
+//   verification ⟨COMMIT, p, n, e, d_m, d_s, Q'_a⟩σp
+//   selection    ⟨COMMIT, p, n, e, d_m, d_s, C, Q'_a⟩σp
+//   ranking      ⟨COMMIT, p, n, e, d_m, d_s, C, L, P_agg⟩σp
+// (the ranking tuple adds d_s to the paper's, so every replica re-runs the
+// aggregation and catches a proposer naming a solution it doesn't give —
+// the aggregation lie, provable from the COMMIT alone).
+// Q'_a ⊇ Q_a is the accepted set frozen after the vote grace t_g, so a
+// validator that answered after the reply still earns its participation reward.
+//
+// Its purpose beyond notification is reputation synchronization. Rewards are a
+// deterministic function of the signed evidence (the winner is p on
+// verification, the author of the candidate in C with digest d_s on selection,
+// and ranking rewards every candidate by its rank score), and every
+// accepted/candidate/ranking is signed by its author, so each replica recomputes
+// exactly the reward set the proposer did — no reputation state is ever taken
+// on trust, and a Byzantine proposer cannot inflate anyone's score because it
+// cannot forge the evidence that justifies a reward.
+//
+// candidates and rankings carry the finalized Phase 1/Phase 2 evidence for
+// SelectionProtocol and RankingProtocol (empty for VerificationProtocol, which
+// has no candidate-collection phase), so replicas can independently derive the
+// paper's two-phase participation reward (ρp for a candidate in the finalized
+// set, another ρp for an ACCEPTED or RANKED message — paper §4.2/§4.3) and, for
+// RankingProtocol, the proportional per-candidate solution-quality reward
+// (paper §4.3's ρs(i)) without trusting the proposer's account of what it
+// collected in those earlier phases.
+//
+// Proposer signature payload (node.buildCommitPayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(epoch), request_digest,
+//     verification: solution_hash, D(accepted)
+//     selection:    solution_hash, D(candidates), D(accepted)
+//     ranking:      solution_hash, D(candidates), D(rankings), P_agg)
+// D(·) is node.setDigest over the node_id-ordered signed items, so the
+// proposer cannot substitute a different quorum, candidate set, or ranking
+// set under the same signature.
+message CommitRequest {
+  int32          proposer_id    = 1;
+  int64          seq_num        = 2;
+  bytes          request_digest = 3; // d_m, must match every accepted/candidate/ranking's request_digest
+  bytes          solution_hash  = 4; // d_s of the announced solution, every protocol; must match every accepted's (verification/selection), the aggregation winner's answer (ranking)
+  repeated Accepted accepted    = 5; // Q'_a: the finalized ACCEPTED messages, each signed
+  bytes          proposer_sig   = 6;
+  // Finalized Phase 1/Phase 2 evidence, for the two-phase participation reward
+  // and RankingProtocol's proportional solution-quality reward (see above).
+  // Empty for VerificationProtocol.
+  repeated Prepared candidates = 7;
+  repeated Ranked   rankings   = 8;
+  string        msg_type       = 9; // "COMMIT/verification" | "COMMIT/selection" | "COMMIT/ranking"
+  // e the instance is bound to. Signed; a replica requires it to equal the e
+  // every accepted/candidate/ranking signs (never its own e).
+  uint64        epoch          = 13;
+  // RankingProtocol only: P_agg (see ClientResponse.p_agg). Signed; a replica
+  // requires it to equal the weights derived from the ES the rankings in L
+  // sign, for the rankers in L.
+  repeated NodeWeight p_agg    = 11;
+  int32         attempt        = 12; // a — the attempt of (p, n) that committed, signed right after n
+  // D(C) of the candidates left off the wire (selection/ranking): a replica
+  // takes C from the ACCEPT/RANK it holds, or fetches it. A lookup hint only —
+  // the signature covers D(C) of the C it is validated with.
+  bytes         candidates_digest = 14;
+  // RankingProtocol: HashFields(esFields(ES)) of the one ES every RANKED in L
+  // signs, each RANKED then carrying only its epoch: a replica fills ES in from
+  // its own epoch state, a RANK it holds, or a fetched RANK. A lookup hint only —
+  // each RANKED's signature covers the full ES it is validated with.
+  bytes         rankings_es_digest = 15;
+}
+
+message CommitResponse {
+  bool applied = 1; // false if the commit failed validation and was ignored
+  // A ranking COMMIT whose aggregation is wrong is answered with this node's
+  // signed REJECT/WRONG_AGGREGATION; unset otherwise.
+  Reject reject = 3;
+}
+
+// ── Admin messages ────────────────────────────────────────────────────────────
+
+message SetByzantineRequest {
+  string behavior = 1; // "" = honest, or a node.ByzantineBehavior: "always_reject", "wrong_answer", "silent",
+                       // "equivocate", "in_dark", "aggregation", "authentication", "proposer_equivocate"
+}
+
+message SetByzantineResponse {
+  bool ok = 1;
+}
+
+// ── PREPARE phase (paper §4.2/§4.3 candidate collection) ─────────────────────
+
+// PrepareRequest is sent by the proposer to validators asking them to
+// independently generate an answer for the prompt (paper's PREPARE, used by
+// both SelectionProtocol Phase 1 and RankingProtocol Phase 1).
+// Proposer signature payload (paper ⟨PREPARE, p, n, e, d_m⟩σp; node.BuildPreparePayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(epoch), d_m)
+// The task is m.prompt, signed by the client and bound by d_m.
+message PrepareRequest {
+  int32  proposer_id    = 1;
+  int64  seq_num        = 2;
+  bytes  request_digest = 3; // d_m = D(client_request)
+  bytes  proposer_sig   = 4; // proposer's Ed25519 signature
+  ClientRequest client_request = 5; // m, the client's signed REQUEST — the paper's ⟨⟨PREPARE, …⟩σp, m⟩; later messages of (p, n) carry none
+  uint64        epoch          = 10; // e — the paper §4 epoch gate; see EpochState above
+  string        msg_type       = 7; // "PREPARE/selection" | "PREPARE/ranking"
+  int32         attempt        = 8; // a — the attempt of (p, n), signed right after n
+  // A self-started attempt a > 1: the f+1 signed REJECTs of attempt a−1 (see
+  // AcceptRequest.prev_rejects).
+  repeated Reject prev_rejects = 9;
+}
+
+// Prepared is a validator's signed candidate answer — the paper's PREPARED
+// ⟨PREPARED, p, n, e, d_m, s_r(t), r⟩σr, carrying every field its signature
+// covers. It is the Prepare RPC's reply and the evidence in AcceptRequest,
+// RankRequest, ClientResponse and CommitRequest (C).
+// Validator signature payload (candidatePayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(epoch), d_m, answer,
+//               Int32(node_id))
+//
+// PreparedResponse (removed) was the Prepare RPC's old reply:
+// node_id, answer, signature, es and msg_type only. It left p, n and d_m —
+// signed, but known to the proposer — off the wire, and the proposer filled
+// them in from its own round before checking the signature.
+message Prepared { // formerly Candidate
+  int32  node_id   = 1; // r — the author
+  string answer    = 2; // s_r(t)
+  bytes  signature = 3; // σr over the payload above
+  int32      proposer_id  = 4; // p
+  int64      seq_num      = 5; // n
+  bytes      request_digest = 6; // d_m
+  uint64     epoch        = 10; // e
+  string     msg_type     = 8; // "PREPARED/selection" | "PREPARED/ranking"
+  int32      attempt      = 9; // a — the attempt of (p, n), signed right after n
+}
+
+// ── RANK phase (paper §4.3 RankingProtocol Phase 2) ───────────────────────────
+
+// RankRequest is sent by the proposer to each validator (including itself
+// conceptually) asking it to deterministically rank a fixed candidate set
+// (paper's RANK).
+// Proposer signature payload (paper ⟨RANK, p, n, ES, d_m, D(C)⟩σp; buildRankRequestPayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(es.epoch), GS(es), d_m, D(C))
+// with D(C) = setDigest(candidates), recomputed by the validator from the
+// attached candidates.
+message RankRequest {
+  int32              proposer_id    = 1;
+  int64              seq_num        = 2;
+  bytes              request_digest = 3; // d_m
+  repeated Prepared  candidates     = 4; // C, bound by D(C)
+  bytes              proposer_sig   = 5; // proposer's Ed25519 sig over the rank-request payload
+  EpochState         es             = 6; // paper §4 ES gate; see EpochState above
+  string             msg_type       = 7; // "RANK/ranking"
+  int32              attempt        = 8; // a — the attempt of (p, n), signed right after n
+}
+
+// Ranked is one validator's signed ordering of the candidate set — the
+// paper's RANKED ⟨RANKED, p, n, ES, d_m, D(C), π_r, r⟩σr, carrying every field
+// its signature covers. `order` lists candidate node_ids best-to-worst (length
+// = len(candidates)). It is the Rank RPC's reply and, in ClientResponse and
+// CommitRequest, the finalized ranking set L, so the client and replicas can
+// independently re-aggregate the proposer's pick. RankingProtocol has no
+// accept round (paper §4.3): L itself is the quorum certificate.
+// Validator signature payload (rankingPayload):
+//   MakePayload(msg_type, Int32(proposer_id), Int64(seq_num), Int64(es.epoch), GS(es), d_m,
+//               candidate_set_hash, MakePayload(Int32(order_i)…), Int32(node_id))
+//
+// RankedResponse (removed) was the Rank RPC's old reply: node_id,
+// order, signature, es and msg_type only. It left p, n, d_m and D(C) — signed,
+// but known to the proposer — off the wire, and the proposer filled them in.
+message Ranked { // formerly Ranking
+  int32          node_id   = 1; // r — the author
+  repeated int32 order     = 2; // π_r
+  bytes          signature = 3; // σr over the payload above
+  int32      proposer_id        = 4; // p
+  int64      seq_num            = 5; // n
+  bytes      request_digest     = 6; // d_m
+  bytes      candidate_set_hash = 7; // D(C)
+  EpochState es                 = 8; // ES
+  string     msg_type           = 9; // "RANKED/ranking"
+  int32      attempt            = 10; // a — the attempt of (p, n), signed right after n
+}
+
+// ── Evidence history (paper §5, checkpointing step 1) ────────────────────────
+//
+// Every replica keeps, per instance (p, n), the proposer-signed messages it
+// saw and its own final status (internal/node/history.go). Nothing
+// here is sent during a round; it is what GetInstance returns and what a
+// checkpoint report will carry.
+
+message GetInstanceRequest {
+  int32 proposer_id = 1; // p
+  int64 seq_num     = 2; // n
+}
+
+// ProposerMessageRequest asks proposer p for its own signed messages of one
+// kind for instance (p, n). The reply is an InstanceEvidence holding only
+// that kind (and m), with no status.
+message ProposerMessageRequest {
+  int32  proposer_id = 1; // p — must be the node asked
+  int64  seq_num     = 2; // n
+  string kind        = 3; // "PREPARE" | "ACCEPT" | "RANK" | "COMMIT"
+  int32  attempt     = 4; // a; 0 = every attempt (the usual ask for a COMMIT, whose attempt the asker may not know)
+}
+
+// InstanceEvidence is one node's record of one instance (p, n): every
+// proposer-signed message it holds for it, the client's request, and the
+// node's own status. Every protocol message is signed by its author; a
+// proposer message whose unsigned wire fields don't match its signed digests
+// is never stored. The status fields carry no
+// signature of their own: the record is signed whole by the checkpoint report
+// that carries it (a node builds that report once per interval).
+message InstanceEvidence {
+  int32 proposer_id = 1; // p
+  int64 seq_num     = 2; // n
+  // m, signed by the client; bound into p's signatures by D(m). Taken from the
+  // first message that carries it (PREPARE, or ACCEPT on verification), or
+  // fetched from the proposer when this node holds none of those; only an m
+  // whose D(m) is this record's d_m is kept.
+  ClientRequest client_request = 3;
+  // Every DISTINCT proposer-signed message of each kind (deduped by the
+  // digest of its signed payload), in the order received — the first of a
+  // kind is the one this node acted on. More than one of a kind is an
+  // equivocation proof in hand.
+  repeated PrepareRequest prepares = 4;
+  repeated AcceptRequest  accepts  = 5;
+  repeated RankRequest    ranks    = 6;
+  repeated CommitRequest  commits  = 7;
+  // This node's own final status for (p, n). Updatable until the node
+  // reports the interval (internal/node/history.go: setStatus); cleared in a
+  // GetInstance reply.
+  Status status = 8;
+  string detail = 9; // diagnostic only, e.g. "es_mismatch", "no_response"; never read by outcomes or penalties, never in a checkpoint report
+  // The attempt status/detail describe: the latest attempt of (p, n) this
+  // node took part in. Its earlier attempts' final statuses are in previous,
+  // ascending by attempt.
+  int32                  attempt  = 10;
+  repeated AttemptStatus previous = 11;
+  // The committed answer of a verification instance (its hash is the COMMIT's
+  // d_s), sent with the COMMIT in reply to an EvidenceRef.commit. Unsigned:
+  // the asker takes it only if its hash is d_s.
+  string committed_answer = 12;
+}
+
+// AttemptStatus is a node's final status for one earlier attempt of an
+// instance (InstanceEvidence.previous).
+message AttemptStatus {
+  int32  attempt = 1; // a
+  Status status  = 2;
+  string detail  = 3; // diagnostic only, never in a checkpoint report
+}
+
+// Status is a node's final status for one instance. IN_PROGRESS and MISSING
+// are transient and never stored.
+enum Status {
+  STATUS_UNSPECIFIED     = 0; // no final status yet
+  STATUS_COMMITTED       = 1; // holds a valid COMMIT
+  STATUS_WRONG_ANSWER    = 2; // verification: refused, its own answer ranked ahead of the proposer's
+  STATUS_WRONG_SELECTION = 3; // selection: refused, its re-rank of C picks a different winner
+  STATUS_MISMATCH        = 4; // refused for a reason other than the solution (epoch state, already processed, wrong protocol, not designated)
+  STATUS_PARTIAL         = 5; // holds part of the instance and no valid COMMIT (no response, unjudged, fetched only, failed round)
+  STATUS_INVALID_COMMIT     = 6; // holds an authentic ranking COMMIT whose d_s is not the answer of its own aggregation's winner; never applied
+  STATUS_WRONG_AGGREGATION  = 7; // holds an authentic ranking COMMIT whose P_agg is not the reputation the instance's ES (its GS) certifies; never applied
+}
+
+// ── Checkpointing (paper §5.1–5.2) ───────────────────────────────────────────
+//
+// internal/node/checkpoint.go (reports, the checkpoint quorum, GS_e) and
+// internal/node/epoch.go (the PBFT-style epoch agreement).
+
+// CheckpointReport is the paper's CP_{p,r} = ⟨CHECKPOINT, p, cp_p, M^{cp_p}_{r,p}, r⟩σr:
+// reporter r's whole record of every instance of proposer p newly covered
+// through cp_p — the interval (cp_p − I, cp_p], I = consensus.checkpoint_interval.
+// r only reports an interval it holds complete data for: every instance
+// carries r's own final status, signed with the record by this report, which
+// r builds once per interval. Multicast to every node; the leader keeps
+// the reports whole in the CQ (no OrderedUnion), the others keep theirs to
+// cross-check the CQ the leader proposes.
+// Signature payload (node.reportPayload):
+//   MakePayload(msg_type, Int32(p), Int64(cp), Int32(r), HashFields(ev_1), …, HashFields(ev_I))
+// where ev_i is the deterministic proto encoding of instances[i] — the reporter
+// signs every byte of what it reports, including each item's own signature.
+//
+// An optimistic report (consensus.checkpoint_report: optimistic, the default;
+// internal/node/rows.go) carries rows instead of instances: one ReportRow per
+// n, the digests of the proposer messages r holds, its statuses and scores.
+// Signature payload (node.reportPayload):
+//   MakePayload(msg_type, Int32(p), Int64(cp), Int32(r), "rows", HashFields(row_1), …, HashFields(row_I))
+// evidence is not signed: it is r's record of an instance whose row is
+// self_conflict, every message in it named by the signed row.
+//
+// An attempt report (consensus.checkpoint_report: attempt;
+// internal/node/attemptrows.go) carries rows too, signed the same way, but
+// each RowAttempt names its messages by one digest h(n, a) (digest) instead
+// of slots, and no row has COMMIT slots.
+message CheckpointReport {
+  string msg_type = 1;                     // "CHECKPOINT/checkpoint"
+  int32  proposer_id = 2;                  // p
+  int64  cp = 3;                           // cp_p — the last n covered
+  int32  reporter_id = 4;                  // r
+  repeated InstanceEvidence instances = 5; // pessimistic reports: one per n in (cp − I, cp], ascending
+  bytes  signature = 6;                    // σr
+  repeated ReportRow rows = 7;             // slot and attempt reports: one per n in (cp − I, cp], ascending
+  repeated InstanceEvidence evidence = 8;  // slot and attempt reports: m and the messages of each self_conflict row's instance (unsigned; no statuses)
+}
+
+// ReportRow is one sequence n of a optimistic report. Every digest is
+// d(msg) = HashFields(D(signed payload), σ) of a proposer message r holds.
+message ReportRow {
+  int64 seq_num = 1;
+  repeated RowAttempt attempts = 2; // every attempt r took part in or holds a message of, ascending
+  bool  self_conflict = 4;          // r's own record proves equivocation; its record is in the report's evidence
+  RowScores scores = 5;             // from the COMMIT r holds (applied); absent without one
+}
+
+// RowAttempt is attempt a of a row: r's final status for it and the slots of
+// its messages — PREPARE, ACCEPT, RANK and COMMIT — each the digests of the
+// messages of that kind and attempt r holds, in the order r got them
+// (normally one). In an attempt
+// report the slots are empty and digest is
+//   h(n, a) = HashFields(P, A|R, C)
+// each field the d(msg) of r's messages of that kind (ACCEPT and RANK
+// together) in attempt a, concatenated in ascending order; empty if none.
+message RowAttempt {
+  int32  attempt = 1;
+  Status status = 2;          // UNSPECIFIED: r holds messages of a, no status
+  repeated bytes prepares = 3;
+  repeated bytes accepts = 4;
+  repeated bytes ranks = 5;
+  bytes  digest = 8;          // attempt reports: h(n, a)
+  repeated bytes commits = 9; // optimistic reports: d(COMMIT) of each COMMIT of attempt a r holds, in the order r got them
+  bytes  request_digest = 6;  // binding: d_m of r's first message of attempt a; empty when it holds none
+                              // (no protocol: d_m names m, whose signed type fixes it)
+}
+
+// RowScores is what the COMMIT r holds rewards (deriveRoundRewards), encoded
+// the same by every honest reporter.
+message RowScores {
+  int32  attempt = 1;          // a*, the committed attempt
+  string protocol = 2;         // the COMMIT's protocol: the family the solution rewards go to
+  bytes  participation = 3;    // one byte per cluster node, in node-id order: participation rewards (0–2)
+  int32  winner = 4;           // verification, selection: the solution's author; -1 on ranking
+  repeated double shares = 5;  // ranking: each cluster node's share of s, in node-id order
+}
+
+message CheckpointAck {}
+
+// Penalty is one penalty a node derived from a certified checkpoint quorum —
+// equivocation, ranking aggregation lies, and wrong answers / wrong
+// selections refused by f+1. Each is provable from the signed reports in CQ;
+// the entry itself only names it. Never sent: every node derives the same list
+// from the CQ itself (it is not part of the epoch record), and keeps it for
+// diagnostics (CertifiedPenaltiesForTest, the bench's certified penalties).
+message Penalty {
+  string track = 1;       // "PR" | "SQ"
+  int32  offender = 2;    // the node penalized
+  int32  proposer_id = 3; // the instance (p, n) it was derived from
+  int64  seq_num = 4;
+  string family = 5;      // SQ: the application family penalized
+  string reason = 6;
+}
+
+// ReportRef names one checkpoint report of a CQ: its reporter and
+// D(report) = HashFields(reportPayload, σ).
+message ReportRef {
+  int32 reporter_id = 1;
+  bytes digest      = 2;
+}
+
+// EpochRecord is ER_e = ⟨EPOCH, e, d_{e−1}, p, cp_p, CQ, GS_e⟩.
+// d_e = HashFields(MakePayload(msg_type, Int64(e), d_{e−1}, Int32(p), Int64(cp_p), D(CQ), GS_e)),
+// D(CQ) = HashFields(HashFields(reportPayload, σ) …) over the reports in order.
+// On the wire, and in every certificate a node keeps, the CQ is sent by its
+// refs: one (reporter, D(report)) per report, in reporter order — D(CQ) is
+// HashFields over their digests, so d_e is the same and the refs are bound
+// by the leader's signature. A replica fills the reports in from those it
+// holds and fetches the rest (GetEpochReports; internal/node/cqfill.go).
+// CQ is at least 2f+1 reports from distinct replicas for the same (p, cp_p),
+// kept whole and sorted by reporter_id (a deviation from paper §5.1: there is
+// no OrderedUnion M*; evaluation reads every report's record of every
+// instance). The rewards and penalties are not in the record: every node
+// derives them from CQ itself, and the record carries their effect as GS_e.
+// It carries GS_e, not ES_e = ⟨e, GS_e⟩, so e appears once. It also carries
+// the epoch's totals (P, X_P, S_a, X_{S,a} per node — what evaluating CQ sums
+// to, before PR/SQ), in d_e and checked by (vii), so a node can rebuild the
+// reputation series from certificates alone (catch-up, internal/node/catchup.go).
+message EpochRecord {
+  string msg_type = 1;               // "EPOCH/checkpoint"
+  uint64 epoch = 2;                  // e
+  bytes  prev_digest = 3;            // d_{e−1}
+  int32  proposer_id = 8;            // p
+  int64  cp = 9;                     // cp_p, the new checkpoint position of p
+  repeated CheckpointReport reports = 10; // CQ_p, sorted by reporter_id — never sent by a node (cq names them); accepted from a test or an older sender
+  repeated NodeCheckpoint gs = 7;    // GS_e, one entry per node, sorted by node_id
+  repeated ReportRef cq = 11;        // CQ_p by reference, sorted by reporter_id
+  repeated DisputedRef disputed = 12; // slot and attempt reports: per disputed instance, the evidence by digest, ascending n
+  repeated InstanceEvidence evidence = 13; // slot and attempt reports: the messages disputed names, inline — E-PRE-PREPARE and GetEpochRecord only, never digested
+  repeated NodeTotals totals = 14;   // the epoch's totals, one entry per node, sorted by node_id
+}
+
+// NodeTotals is one node's entry of an epoch's totals: P^e, X^e_P and, per
+// application family, S^e_a, X^e_{S,a}.
+message NodeTotals {
+  int32  node_id = 1;
+  double p = 2;                   // P^e: participation rewards
+  double xp = 3;                  // X^e_P: PR penalties
+  repeated FamilyTotals sq = 4;   // one per application family, in applicationFamilies order
+}
+
+// FamilyTotals is one family's S^e_a, X^e_{S,a} of a node.
+message FamilyTotals {
+  string family = 1;
+  double s = 2;                   // S^e_a: solution-quality rewards
+  double x = 3;                   // X^e_{S,a}: SQ penalties
+}
+
+// DisputedRef names the evidence an epoch record carries for one disputed
+// instance (p, n): the distinct proposer messages its CQ's rows name, by
+// d(msg), and the client request by D(m). d_e covers it (recordDigestWith).
+message DisputedRef {
+  int64 seq_num = 1;
+  repeated bytes digests = 2; // ascending
+  bytes request_digest = 3;   // D(m) of the instance's client request; empty if none is carried
+  repeated AttemptSet sets = 4; // attempt reports: the message set behind each backed (a, h(n, a)), ascending by (attempt, h)
+}
+
+// AttemptSet is the messages of one attempt that hash to one h(n, a), by
+// d(msg) per kind, each ascending; h is recomputed from them, never sent.
+message AttemptSet {
+  int32 attempt = 1;
+  repeated bytes prepares = 2;
+  repeated bytes accepts = 3;
+  repeated bytes ranks = 4;
+  repeated bytes commits = 5;
+}
+
+// ProofReq is ⟨PROOF-REQ, v, e, p, cp, Δ⟩σℓ: the evidence of disputed
+// instances of (p, cp) the epoch leader lacks.
+// Signature payload: MakePayload(msg_type, Int64(v), Int64(e), Int32(p), Int64(cp),
+//   HashFields(MakePayload(Int64(n), d) …), Int32(ℓ)).
+message ProofReq {
+  string msg_type = 1; // "PROOF-REQ/checkpoint"
+  uint64 view = 2;
+  int32  proposer_id = 4;
+  int64  cp = 5;
+  repeated EvidenceRef items = 6;
+  int32  leader_id = 7;
+  bytes  signature = 8;
+}
+
+// EvidenceRef names one proposer message of instance (p, n) by d(msg), or
+// its client request by D(m) — or, with attempt set (attempt reports), the
+// messages of that attempt that hash to digest = h(n, a), with m.
+message EvidenceRef {
+  int64 seq_num = 1;
+  bytes digest = 2;
+  int32 attempt = 3; // ≠ 0: digest is h(n, attempt)
+  bool  commit = 4;  // the applied COMMIT of (p, n) with its m (and, on verification, the committed answer); digest unused
+}
+
+// EvidenceRequest asks for proposer p's messages refs name.
+message EvidenceRequest {
+  int32 proposer_id = 1;
+  repeated EvidenceRef items = 2;
+}
+
+// Proof is the responder's messages of those asked for, per instance
+// (unsigned container: every message is proposer-signed and checked by its digest).
+message Proof {
+  repeated InstanceEvidence instances = 1;
+}
+
+// PrePrepare is ⟨⟨E-PRE-PREPARE, v, e, d_e⟩σℓ(v), ER_e⟩.
+// Signature payload: MakePayload(msg_type, Int64(v), Int64(e), d_e, Int32(ℓ)).
+message PrePrepare {
+  string msg_type = 1;       // "E-PRE-PREPARE/checkpoint"
+  uint64 view = 2;           // v
+  uint64 epoch = 3;          // e
+  bytes  digest = 4;         // d_e
+  int32  leader_id = 5;      // ℓ(v)
+  EpochRecord record = 6;    // ER_e (unsigned here; bound by d_e)
+  bytes  signature = 7;
+}
+
+// EpochVote is ⟨E-PREPARE, v, e, d_e, i⟩σi or ⟨E-COMMIT, v, e, d_e, i⟩σi.
+// Signature payload: MakePayload(msg_type, Int64(v), Int64(e), d_e, Int32(i)).
+message EpochVote {
+  string msg_type = 1;       // "E-PREPARE/checkpoint" | "E-COMMIT/checkpoint"
+  uint64 view = 2;
+  uint64 epoch = 3;
+  bytes  digest = 4;
+  int32  node_id = 5;        // i
+  bytes  signature = 6;
+}
+
+message EpochAck {}
+
+// EpochCertificate is EC_e: the epoch record ER_e together with 2f+1
+// matching E-COMMITs for it — all of one view v, epoch e and digest
+// d_e = D(ER_e), from distinct nodes. It is self-contained: anyone holding it
+// can check it and adopt epoch e without taking part in its agreement
+// (internal/node/viewchange.go: verifyCertificate, adoptCertificate).
+message EpochCertificate {
+  EpochRecord record = 1;            // ER_e
+  repeated EpochVote commits = 2;    // ≥ 2f+1 E-COMMITs, sorted by node_id
+}
+
+// PreparedCertificate is a node's prepared certificate PC for the open epoch:
+// the E-PRE-PREPARE (with its record) and 2f+1 matching E-PREPAREs of the
+// same view, from distinct nodes.
+message PreparedCertificate {
+  PrePrepare pre_prepare = 1;        // carries ER
+  repeated EpochVote prepares = 2;   // ≥ 2f+1 E-PREPAREs, sorted by node_id
+}
+
+// ViewChange is ⟨VIEW-CHANGE, v+1, e, EC, PC, i⟩σi (paper §5.3): node i asks
+// to move to view v+1. e is its latest stable epoch and ec proves it (absent
+// at genesis, e = 0); pc is its prepared certificate for epoch e+1, if any.
+// Signature payload: MakePayload(msg_type, Int64(v+1), Int64(e), d_e or empty,
+//   MakePayload(Int64(v′), Int64(e+1), d) or empty, Int32(i)) — the
+// certificates verify on their own, so the signature binds them by digest.
+message ViewChange {
+  string msg_type = 1;               // "VIEW-CHANGE/checkpoint"
+  uint64 new_view = 2;               // v+1
+  uint64 epoch = 3;                  // e, the sender's latest stable epoch
+  EpochCertificate ec = 4;           // EC_e (with ER_e); absent when e = 0
+  PreparedCertificate pc = 5;        // for e+1; absent if none
+  int32  node_id = 6;                // i
+  bytes  signature = 7;
+}
+
+// NewView is ⟨NEW-VIEW, v+1, V, O⟩σℓ(v+1): V is 2f+1 VIEW-CHANGEs for v+1 from
+// distinct nodes; O, the proposal for epoch e_max+1 (e_max the highest stable
+// epoch in V), re-proposes the record of the highest-view PC in V for that
+// epoch if there is one, is otherwise a fresh record or absent.
+// Signature payload: MakePayload(msg_type, Int64(v+1),
+//   HashFields(HashFields(viewChangePayload, σ) per VC, sorted by node),
+//   MakePayload(Int64(O.v), Int64(O.e), O.d) or empty, Int32(ℓ)).
+message NewView {
+  string msg_type = 1;               // "NEW-VIEW/checkpoint"
+  uint64 view = 2;                   // v+1
+  repeated ViewChange view_changes = 3;
+  PrePrepare proposal = 4;           // O, an E-PRE-PREPARE of view v+1 with its record; absent if none
+  int32  leader_id = 5;              // ℓ(v+1)
+  bytes  signature = 6;
+}
+
+// GetEpochRecordRequest asks for epoch e: its certificate if stable at the
+// responder, else the E-PRE-PREPARE it holds whose digest is `digest`.
+message GetEpochRecordRequest {
+  uint64 epoch = 1;
+  bytes  digest = 2;                 // optional: the d_e wanted
+  bool   latest = 3;                 // instead: the responder's kept certificates, ascending (skip-ahead catch-up)
+}
+
+message EpochRecordReply {
+  EpochCertificate certificate = 1;  // EC_e, if e is stable at the responder
+  PrePrepare pre_prepare = 2;        // else: a held E-PRE-PREPARE for the digest
+  repeated EpochCertificate chain = 3; // latest: the kept certificates, ascending by epoch
+}
+
+// GetEpochReportsRequest asks for the reports refs names, of proposer p's
+// interval ending at cp, which an epoch record for epoch e certifies.
+message GetEpochReportsRequest {
+  uint64 epoch = 1;
+  int32  proposer_id = 2;
+  int64  cp = 3;
+  repeated ReportRef refs = 4;
+}
+
+// EpochReports is the reports the responder holds of those asked for.
+message EpochReports {
+  repeated CheckpointReport reports = 1;
+}

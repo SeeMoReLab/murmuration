@@ -1,0 +1,20 @@
+# Experiment 6.3 (key 6.3 of scripts/deploy/llm_runs.sh, on llm.n4.yaml): protocol attacks at exact
+# counts. Node 3 is Byzantine as proposer only, in 10.4% of the 250 requests it proposes on exp1 (26),
+# attempt 1 only (its retries are honest). Per type, round(rate% × its requests of that type) attacks,
+# split among the mix's attacks by weight; which requests is fixed by the seed (node.PlanAttacks):
+#   verification  8.8% of 125 = 11: equivocation 6, in-dark 5
+#   selection    11.1% of  63 =  7: equivocation 3, in-dark 2, withholding 2
+#   ranking      12.9% of  62 =  8: equivocation 3, wrong ranking weights 5
+seed: 67
+allow_exceed_f: false
+collude: false
+attacks: protocol_all
+proposer_only: true
+protocols: [verification, selection, ranking]
+rates: {verification: 8.8, selection: 11.1, ranking: 12.9}
+mix:
+  verification: {equivocate: 6, in_dark: 5}
+  selection: {equivocate: 3, in_dark: 2, withhold: 2}
+  ranking: {equivocate: 3, wrong_weights: 5}
+nodes:
+  3: 10.4

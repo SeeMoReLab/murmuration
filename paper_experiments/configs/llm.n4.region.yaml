@@ -1,0 +1,77 @@
+# n=4 f=1 quorum=3 — the LLM cluster of the paper's runs:
+# even ids GPT-6 Luna, odd ids DeepSeek V4.1 Flash; each model's nodes take its settings in turn,
+# in id order:
+#   Luna:     API defaults (effort medium), low, high, then again
+#   DeepSeek: thinking on; effort / top_p: high 1.0 (API defaults), low 1.0, high 0.95, low 0.95,
+#             high 0.97, low 0.97
+# params go to the API as is (its own names, e.g. reasoning_effort).
+# API keys from the environment (OPENAI_API_KEY, DEEPSEEK_API_KEY): set -a; source .env; set +a
+consensus:
+  total_nodes:   4
+  max_faults:    1
+  quorum:        3
+  # Per request type: node_sec bounds a proposer's whole round; client_sec is the client's
+  # timer t before it broadcasts. The paper's values (Sections 7.1, 7.2 and 7.6).
+  timeouts:
+    verification: {node_sec: 20, client_sec: 21}
+    selection:    {node_sec: 60, client_sec: 61}
+    ranking:      {node_sec: 69, client_sec: 70}
+
+  # Grace periods (paper t_g / t_gp / t_gr, and t_gc): waits past a quorum so
+  # slower honest nodes still count.
+  vote_grace_ms:  1000        # t_g: after the REPLY, a late ACCEPTED still joins Q'_a
+  candidate_grace_ms:  5000   # t_gp: candidate collection, past the 2f floor
+  ranking_grace_ms:  5000     # t_gr: ranking collection, past the 2f floor
+  checkpoint_grace_ms:  1000  # t_gc: the epoch leader's wait for the remaining checkpoint reports
+  epoch_wait_ms: 2000       # t_wait: a replica's wait for epoch progress before a view change
+
+  # Checkpoint interval I: one certified epoch per I consecutive instances of one proposer (default 10).
+  checkpoint_interval: 80
+  # Epoch lag x: a round binds epoch max(e − x, 0); a node answers e′ in [own e − 2x, own e]; 2x < memory.window.
+  epoch_lag: 6
+
+  # RankingProtocol Phase 2 ranks with each node's own LLM (Regime C); one
+  # more LLM call per node per ranking request.
+  llm_judge: true
+
+validator:
+  type: "scored"
+
+nodes:
+  - id: 0
+    address: "10.128.0.8:50050"
+    llm:
+      provider: "openai"
+      model:    "gpt-6-luna"   # GPT-6 Luna
+      api_key_env: "OPENAI_API_KEY"
+      params: {}   # API defaults: effort medium
+      mock_llm: false
+  - id: 1
+    address: "10.128.0.5:50050"
+    llm:
+      provider: "deepseek"
+      model:    "deepseek-flash"   # DeepSeek V4.1 Flash
+      api_key_env: "DEEPSEEK_API_KEY"
+      params: {}   # API defaults: thinking, effort high, top_p 1.0
+      mock_llm: false
+  - id: 2
+    address: "10.128.0.7:50050"
+    llm:
+      provider: "openai"
+      model:    "gpt-6-luna"   # GPT-6 Luna
+      api_key_env: "OPENAI_API_KEY"
+      params: {reasoning_effort: low}   # effort low
+      mock_llm: false
+  - id: 3
+    address: "10.128.0.4:50050"
+    llm:
+      provider: "deepseek"
+      model:    "deepseek-flash"   # DeepSeek V4.1 Flash
+      api_key_env: "DEEPSEEK_API_KEY"
+      params: {thinking: {type: enabled}, reasoning_effort: low}   # effort low, top_p 1.0
+      mock_llm: false
+
+# PKI (paper §2): one client per node — client-i is paired with node i (§4.4).
+pki:
+  dir: keys
+  total_clients: 4

@@ -1,0 +1,5 @@
+{"question": "What is the capital of France?", "subject": "world_geography", "choices": ["Rome", "Paris", "Madrid", "Berlin"], "answer": 1}
+{"question": "Which gas is most abundant in Earth's atmosphere?", "subject": "high_school_chemistry", "choices": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], "answer": 2}
+{"question": "Who wrote the play 'Romeo and Juliet'?", "subject": "high_school_european_history", "choices": ["Charles Dickens", "Mark Twain", "Jane Austen", "William Shakespeare"], "answer": 3}
+{"question": "What is 12 multiplied by 9?", "subject": "elementary_mathematics", "choices": ["96", "108", "118", "121"], "answer": 1}
+{"question": "Which planet is known as the Red Planet?", "subject": "astronomy", "choices": ["Mars", "Venus", "Jupiter", "Saturn"], "answer": 0}

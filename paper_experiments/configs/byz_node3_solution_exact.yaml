@@ -1,0 +1,19 @@
+# Experiment 6.2 at exact counts (key 6.2e of scripts/deploy/llm_runs.sh, on llm.n4.yaml): node 3
+# Byzantine with solution attacks, as proposer only, attempt 1 only (its retries are honest). Per type,
+# round(rate% × its requests of that type) attacks; which requests is fixed by the seed (node.PlanAttacks):
+#   verification 12.0% of 125 = 15 wrong answers (its LLM asked for a plausible wrong one)
+#   selection    15.9% of  63 = 10 wrong selections (a candidate other than the validators' winner)
+# No ranking attack (ranking has no REJECT before the reply). On exp1_default (client 3: 125
+# verification, 63 selection, 62 ranking requests).
+seed: 42
+allow_exceed_f: false
+collude: false
+attacks: solution
+proposer_only: true
+protocols: [verification, selection]
+rates: {verification: 12, selection: 15.9}
+mix:
+  verification: {wrong_answer: 1}
+  selection: {wrong_selection: 1}
+nodes:
+  3: 13.3

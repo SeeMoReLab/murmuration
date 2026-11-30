@@ -1,0 +1,112 @@
+# n=13 f=4 quorum=9 — mock-LLM cluster of the paper's runs without LLMs (Tables 4 and 5): every node
+# on the mock LLM. scripts/deploy/gcp*_sizes.sh build it from cluster_config/config.n<N>.yaml
+# and their SIZES / FORMAT settings; the addresses are the paper's VMs.
+consensus:
+  checkpoint_report: optimistic
+  epoch_lag: 13
+  checkpoint_interval: 500
+  total_nodes:   13
+  max_faults:    4
+  quorum:        9
+  # Per request type: node_sec bounds a proposer's whole round; client_sec is the client's
+  # timer t before it broadcasts.
+  timeouts:
+    verification: {node_sec: 25,  client_sec: 27}
+    selection:    {node_sec: 140, client_sec: 142}
+    ranking:      {node_sec: 45,  client_sec: 47}
+
+  # Grace periods (paper t_g / t_gp / t_gr, and t_gc): waits past a quorum so
+  # slower honest nodes still count.
+  vote_grace_ms:  1000        # t_g: after the REPLY, a late ACCEPTED still joins Q'_a
+  candidate_grace_ms:  1000   # t_gp: candidate collection, past the 2f floor
+  ranking_grace_ms:  1000     # t_gr: ranking collection, past the 2f floor
+  checkpoint_grace_ms: 250
+  epoch_wait_ms: 20000      # t_wait: a replica's wait for epoch progress before a view change
+
+validator:
+  type: "scored"
+
+nodes:
+  - id: 0
+    address: "10.128.15.229:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-0"
+      mock_llm: false
+  - id: 1
+    address: "10.128.15.217:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-1"
+      mock_llm: false
+  - id: 2
+    address: "10.128.15.216:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-2"
+      mock_llm: false
+  - id: 3
+    address: "10.128.15.220:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-3"
+      mock_llm: false
+  - id: 4
+    address: "10.128.15.211:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-4"
+      mock_llm: false
+  - id: 5
+    address: "10.128.15.221:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-5"
+      mock_llm: false
+  - id: 6
+    address: "10.128.15.218:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-6"
+      mock_llm: false
+  - id: 7
+    address: "10.128.15.224:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-7"
+      mock_llm: false
+  - id: 8
+    address: "10.128.15.232:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-8"
+      mock_llm: false
+  - id: 9
+    address: "10.128.15.225:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-9"
+      mock_llm: false
+  - id: 10
+    address: "10.128.15.226:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-10"
+      mock_llm: false
+  - id: 11
+    address: "10.128.15.219:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-11"
+      mock_llm: false
+  - id: 12
+    address: "10.128.15.215:50050"
+    llm:
+      provider: "mock"
+      model:    "mock-12"
+      mock_llm: false
+
+# PKI (paper §2): one client per node — client-i is paired with node i (§4.4).
+pki:
+  dir: keys
+  total_clients: 13

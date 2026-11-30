@@ -1,0 +1,3164 @@
+{
+ "exp2.1_gsm8k_platinum_test_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.1_gsm8k_platinum_test_1000.jsonl",
+  "run": "experiments/LLM_run_bench_2.1_owngen_v2/runs/exp2.1_gsm8k_platinum_test_1000_zone_B",
+  "p95_s": 3.59,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 781,
+    "sample_id": "gsm8k_platinum-000927",
+    "latency_s": 55.7,
+    "failed_over": true
+   },
+   {
+    "task_id": 796,
+    "sample_id": "gsm8k_platinum-000947",
+    "latency_s": 19.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 730,
+    "sample_id": "gsm8k_platinum-000864",
+    "latency_s": 14.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 986,
+    "sample_id": "gsm8k_platinum-001193",
+    "latency_s": 11.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 85,
+    "sample_id": "gsm8k_platinum-000097",
+    "latency_s": 10.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 784,
+    "sample_id": "gsm8k_platinum-000932",
+    "latency_s": 9.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 738,
+    "sample_id": "gsm8k_platinum-000873",
+    "latency_s": 8.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 388,
+    "sample_id": "gsm8k_platinum-000448",
+    "latency_s": 7.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 335,
+    "sample_id": "gsm8k_platinum-000389",
+    "latency_s": 7.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 823,
+    "sample_id": "gsm8k_platinum-000978",
+    "latency_s": 6.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 588,
+    "sample_id": "gsm8k_platinum-000690",
+    "latency_s": 6.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 159,
+    "sample_id": "gsm8k_platinum-000188",
+    "latency_s": 6.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 645,
+    "sample_id": "gsm8k_platinum-000762",
+    "latency_s": 6.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 890,
+    "sample_id": "gsm8k_platinum-001067",
+    "latency_s": 6.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 524,
+    "sample_id": "gsm8k_platinum-000614",
+    "latency_s": 5.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 2,
+    "sample_id": "gsm8k_platinum-000002",
+    "latency_s": 5.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 503,
+    "sample_id": "gsm8k_platinum-000589",
+    "latency_s": 5.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 955,
+    "sample_id": "gsm8k_platinum-001154",
+    "latency_s": 5.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 27,
+    "sample_id": "gsm8k_platinum-000030",
+    "latency_s": 5.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 415,
+    "sample_id": "gsm8k_platinum-000483",
+    "latency_s": 5.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 663,
+    "sample_id": "gsm8k_platinum-000786",
+    "latency_s": 5.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 10,
+    "sample_id": "gsm8k_platinum-000011",
+    "latency_s": 5.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 112,
+    "sample_id": "gsm8k_platinum-000135",
+    "latency_s": 4.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 5,
+    "sample_id": "gsm8k_platinum-000006",
+    "latency_s": 4.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 230,
+    "sample_id": "gsm8k_platinum-000267",
+    "latency_s": 4.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 735,
+    "sample_id": "gsm8k_platinum-000869",
+    "latency_s": 4.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 41,
+    "sample_id": "gsm8k_platinum-000045",
+    "latency_s": 4.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 180,
+    "sample_id": "gsm8k_platinum-000213",
+    "latency_s": 4.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 216,
+    "sample_id": "gsm8k_platinum-000253",
+    "latency_s": 4.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 181,
+    "sample_id": "gsm8k_platinum-000214",
+    "latency_s": 4.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 121,
+    "sample_id": "gsm8k_platinum-000144",
+    "latency_s": 4.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 138,
+    "sample_id": "gsm8k_platinum-000162",
+    "latency_s": 4.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 115,
+    "sample_id": "gsm8k_platinum-000138",
+    "latency_s": 4.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 31,
+    "sample_id": "gsm8k_platinum-000034",
+    "latency_s": 4.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 188,
+    "sample_id": "gsm8k_platinum-000221",
+    "latency_s": 4.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 630,
+    "sample_id": "gsm8k_platinum-000741",
+    "latency_s": 4.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 69,
+    "sample_id": "gsm8k_platinum-000080",
+    "latency_s": 4.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 117,
+    "sample_id": "gsm8k_platinum-000140",
+    "latency_s": 4.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 878,
+    "sample_id": "gsm8k_platinum-001055",
+    "latency_s": 4.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 763,
+    "sample_id": "gsm8k_platinum-000904",
+    "latency_s": 3.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 874,
+    "sample_id": "gsm8k_platinum-001048",
+    "latency_s": 3.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 729,
+    "sample_id": "gsm8k_platinum-000863",
+    "latency_s": 3.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 753,
+    "sample_id": "gsm8k_platinum-000892",
+    "latency_s": 3.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 999,
+    "sample_id": "gsm8k_platinum-001206",
+    "latency_s": 3.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 697,
+    "sample_id": "gsm8k_platinum-000825",
+    "latency_s": 3.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 731,
+    "sample_id": "gsm8k_platinum-000865",
+    "latency_s": 3.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 835,
+    "sample_id": "gsm8k_platinum-000996",
+    "latency_s": 3.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 989,
+    "sample_id": "gsm8k_platinum-001196",
+    "latency_s": 3.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 223,
+    "sample_id": "gsm8k_platinum-000260",
+    "latency_s": 3.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 719,
+    "sample_id": "gsm8k_platinum-000852",
+    "latency_s": 3.6,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.1_squad_validation_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.1_squad_validation_1000.jsonl",
+  "run": "experiments/LLM_run_bench_2.1_owngen_v2/runs/exp2.1_squad_validation_1000_zone_B",
+  "p95_s": 4.41,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 198,
+    "sample_id": "squad-002123",
+    "latency_s": 185.6,
+    "failed_over": true
+   },
+   {
+    "task_id": 998,
+    "sample_id": "squad-010505",
+    "latency_s": 51.8,
+    "failed_over": true
+   },
+   {
+    "task_id": 55,
+    "sample_id": "squad-000461",
+    "latency_s": 23.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 434,
+    "sample_id": "squad-004739",
+    "latency_s": 18.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 325,
+    "sample_id": "squad-003565",
+    "latency_s": 18.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 695,
+    "sample_id": "squad-007448",
+    "latency_s": 17.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 122,
+    "sample_id": "squad-001319",
+    "latency_s": 16.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 219,
+    "sample_id": "squad-002453",
+    "latency_s": 15.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 758,
+    "sample_id": "squad-008032",
+    "latency_s": 14.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 715,
+    "sample_id": "squad-007595",
+    "latency_s": 13.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 522,
+    "sample_id": "squad-005692",
+    "latency_s": 11.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 567,
+    "sample_id": "squad-006101",
+    "latency_s": 10.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 778,
+    "sample_id": "squad-008334",
+    "latency_s": 10.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 497,
+    "sample_id": "squad-005435",
+    "latency_s": 9.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 449,
+    "sample_id": "squad-004954",
+    "latency_s": 9.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 874,
+    "sample_id": "squad-009175",
+    "latency_s": 8.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 923,
+    "sample_id": "squad-009679",
+    "latency_s": 7.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 972,
+    "sample_id": "squad-010184",
+    "latency_s": 7.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 564,
+    "sample_id": "squad-006090",
+    "latency_s": 6.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 461,
+    "sample_id": "squad-005076",
+    "latency_s": 6.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 481,
+    "sample_id": "squad-005245",
+    "latency_s": 6.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 319,
+    "sample_id": "squad-003528",
+    "latency_s": 6.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 299,
+    "sample_id": "squad-003298",
+    "latency_s": 6.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 477,
+    "sample_id": "squad-005232",
+    "latency_s": 6.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 837,
+    "sample_id": "squad-008880",
+    "latency_s": 6.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 89,
+    "sample_id": "squad-001010",
+    "latency_s": 5.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 888,
+    "sample_id": "squad-009291",
+    "latency_s": 5.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 895,
+    "sample_id": "squad-009356",
+    "latency_s": 5.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 799,
+    "sample_id": "squad-008513",
+    "latency_s": 5.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 926,
+    "sample_id": "squad-009715",
+    "latency_s": 5.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 896,
+    "sample_id": "squad-009369",
+    "latency_s": 5.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 630,
+    "sample_id": "squad-006837",
+    "latency_s": 5.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 917,
+    "sample_id": "squad-009651",
+    "latency_s": 5.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 636,
+    "sample_id": "squad-006895",
+    "latency_s": 5.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 488,
+    "sample_id": "squad-005322",
+    "latency_s": 5.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 9,
+    "sample_id": "squad-000090",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 39,
+    "sample_id": "squad-000325",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 233,
+    "sample_id": "squad-002606",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 290,
+    "sample_id": "squad-003196",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 750,
+    "sample_id": "squad-007974",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 790,
+    "sample_id": "squad-008439",
+    "latency_s": 5.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 261,
+    "sample_id": "squad-002946",
+    "latency_s": 4.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 707,
+    "sample_id": "squad-007531",
+    "latency_s": 4.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 127,
+    "sample_id": "squad-001403",
+    "latency_s": 4.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 605,
+    "sample_id": "squad-006533",
+    "latency_s": 4.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 370,
+    "sample_id": "squad-003975",
+    "latency_s": 4.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 906,
+    "sample_id": "squad-009479",
+    "latency_s": 4.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 994,
+    "sample_id": "squad-010448",
+    "latency_s": 4.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 87,
+    "sample_id": "squad-000976",
+    "latency_s": 4.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 332,
+    "sample_id": "squad-003613",
+    "latency_s": 4.5,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.1_math_level1-3_test_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.1_math_level1-3_test_1000.jsonl",
+  "run": "experiments/LLM_run_bench_2.1_owngen_v2/runs/exp2.1_math_level1-3_test_1000_zone_B",
+  "p95_s": 6.58,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 644,
+    "sample_id": "math-004166",
+    "latency_s": 230.0,
+    "failed_over": true
+   },
+   {
+    "task_id": 12,
+    "sample_id": "math-004460",
+    "latency_s": 109.6,
+    "failed_over": true
+   },
+   {
+    "task_id": 998,
+    "sample_id": "math-003040",
+    "latency_s": 88.2,
+    "failed_over": true
+   },
+   {
+    "task_id": 124,
+    "sample_id": "math-003707",
+    "latency_s": 70.1,
+    "failed_over": true
+   },
+   {
+    "task_id": 84,
+    "sample_id": "math-001722",
+    "latency_s": 39.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 534,
+    "sample_id": "math-004734",
+    "latency_s": 39.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 422,
+    "sample_id": "math-003981",
+    "latency_s": 36.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 660,
+    "sample_id": "math-004173",
+    "latency_s": 31.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 466,
+    "sample_id": "math-001876",
+    "latency_s": 28.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 209,
+    "sample_id": "math-001782",
+    "latency_s": 26.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 848,
+    "sample_id": "math-004887",
+    "latency_s": 25.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 73,
+    "sample_id": "math-001719",
+    "latency_s": 18.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 469,
+    "sample_id": "math-004012",
+    "latency_s": 18.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 379,
+    "sample_id": "math-002526",
+    "latency_s": 17.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 568,
+    "sample_id": "math-001916",
+    "latency_s": 15.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 58,
+    "sample_id": "math-001218",
+    "latency_s": 14.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 709,
+    "sample_id": "math-001458",
+    "latency_s": 13.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 76,
+    "sample_id": "math-003098",
+    "latency_s": 13.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 828,
+    "sample_id": "math-002049",
+    "latency_s": 13.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 661,
+    "sample_id": "math-000789",
+    "latency_s": 12.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 61,
+    "sample_id": "math-001718",
+    "latency_s": 11.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 757,
+    "sample_id": "math-004851",
+    "latency_s": 11.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 637,
+    "sample_id": "math-000751",
+    "latency_s": 11.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 600,
+    "sample_id": "math-004792",
+    "latency_s": 10.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 582,
+    "sample_id": "math-002749",
+    "latency_s": 10.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 971,
+    "sample_id": "math-004967",
+    "latency_s": 10.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 54,
+    "sample_id": "math-004493",
+    "latency_s": 10.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 433,
+    "sample_id": "math-001851",
+    "latency_s": 9.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 819,
+    "sample_id": "math-002893",
+    "latency_s": 9.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 646,
+    "sample_id": "math-001947",
+    "latency_s": 9.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 754,
+    "sample_id": "math-002859",
+    "latency_s": 9.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 2,
+    "sample_id": "math-003591",
+    "latency_s": 9.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 782,
+    "sample_id": "math-002017",
+    "latency_s": 9.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 37,
+    "sample_id": "math-002162",
+    "latency_s": 8.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 106,
+    "sample_id": "math-003117",
+    "latency_s": 8.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 746,
+    "sample_id": "math-002850",
+    "latency_s": 8.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 575,
+    "sample_id": "math-004768",
+    "latency_s": 8.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 200,
+    "sample_id": "math-003774",
+    "latency_s": 7.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 691,
+    "sample_id": "math-004821",
+    "latency_s": 7.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 796,
+    "sample_id": "math-004316",
+    "latency_s": 7.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 794,
+    "sample_id": "math-002876",
+    "latency_s": 7.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 613,
+    "sample_id": "math-001937",
+    "latency_s": 7.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 103,
+    "sample_id": "math-004536",
+    "latency_s": 7.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 934,
+    "sample_id": "math-001606",
+    "latency_s": 7.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 220,
+    "sample_id": "math-001290",
+    "latency_s": 6.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 317,
+    "sample_id": "math-003222",
+    "latency_s": 6.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 467,
+    "sample_id": "math-004692",
+    "latency_s": 6.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 592,
+    "sample_id": "math-003345",
+    "latency_s": 6.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 618,
+    "sample_id": "math-001423",
+    "latency_s": 6.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 692,
+    "sample_id": "math-001972",
+    "latency_s": 6.6,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_bigobench_test_p95_528.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_bigobench_test_556.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_bigobench_test_556_zone_B",
+  "p95_s": 54.89,
+  "tasks": 556,
+  "kept": 528,
+  "removed": [
+   {
+    "task_id": 450,
+    "sample_id": "bigobench-000251",
+    "latency_s": 444.6,
+    "failed_over": true
+   },
+   {
+    "task_id": 407,
+    "sample_id": "bigobench-000227",
+    "latency_s": 237.6,
+    "failed_over": true
+   },
+   {
+    "task_id": 64,
+    "sample_id": "bigobench-000035",
+    "latency_s": 227.1,
+    "failed_over": true
+   },
+   {
+    "task_id": 48,
+    "sample_id": "bigobench-000026",
+    "latency_s": 214.0,
+    "failed_over": true
+   },
+   {
+    "task_id": 239,
+    "sample_id": "bigobench-000133",
+    "latency_s": 192.9,
+    "failed_over": true
+   },
+   {
+    "task_id": 368,
+    "sample_id": "bigobench-000205",
+    "latency_s": 147.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 502,
+    "sample_id": "bigobench-000280",
+    "latency_s": 120.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 5,
+    "sample_id": "bigobench-000002",
+    "latency_s": 115.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 173,
+    "sample_id": "bigobench-000096",
+    "latency_s": 111.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 192,
+    "sample_id": "bigobench-000391",
+    "latency_s": 100.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 543,
+    "sample_id": "bigobench-src3034",
+    "latency_s": 98.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 551,
+    "sample_id": "bigobench-000545",
+    "latency_s": 87.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 531,
+    "sample_id": "bigobench-src661",
+    "latency_s": 84.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 13,
+    "sample_id": "bigobench-000313",
+    "latency_s": 76.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 459,
+    "sample_id": "bigobench-000256",
+    "latency_s": 75.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 493,
+    "sample_id": "bigobench-000275",
+    "latency_s": 68.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 400,
+    "sample_id": "bigobench-000223",
+    "latency_s": 67.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 291,
+    "sample_id": "bigobench-000162",
+    "latency_s": 66.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 132,
+    "sample_id": "bigobench-000073",
+    "latency_s": 65.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 401,
+    "sample_id": "bigobench-000480",
+    "latency_s": 64.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 526,
+    "sample_id": "bigobench-000534",
+    "latency_s": 62.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 94,
+    "sample_id": "bigobench-000052",
+    "latency_s": 62.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 21,
+    "sample_id": "bigobench-000011",
+    "latency_s": 59.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 462,
+    "sample_id": "bigobench-000506",
+    "latency_s": 59.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 128,
+    "sample_id": "bigobench-000071",
+    "latency_s": 57.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 533,
+    "sample_id": "bigobench-000537",
+    "latency_s": 57.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 188,
+    "sample_id": "bigobench-000389",
+    "latency_s": 55.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 418,
+    "sample_id": "bigobench-000233",
+    "latency_s": 55.0,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_coffe_all_p95_718.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_coffe_all_756.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_coffe_all_756_zone_B",
+  "p95_s": 20.5,
+  "tasks": 756,
+  "kept": 718,
+  "removed": [
+   {
+    "task_id": 313,
+    "sample_id": "coffe-000164",
+    "latency_s": 163.6,
+    "failed_over": true
+   },
+   {
+    "task_id": 109,
+    "sample_id": "coffe-000449",
+    "latency_s": 100.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 86,
+    "sample_id": "coffe-000438",
+    "latency_s": 76.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 374,
+    "sample_id": "coffe-000196",
+    "latency_s": 72.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 590,
+    "sample_id": "coffe-000310",
+    "latency_s": 67.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 78,
+    "sample_id": "coffe-000434",
+    "latency_s": 67.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 282,
+    "sample_id": "coffe-000531",
+    "latency_s": 54.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 107,
+    "sample_id": "coffe-000448",
+    "latency_s": 49.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 37,
+    "sample_id": "coffe-000415",
+    "latency_s": 48.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 92,
+    "sample_id": "coffe-000441",
+    "latency_s": 44.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 505,
+    "sample_id": "coffe-000265",
+    "latency_s": 44.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 341,
+    "sample_id": "coffe-000179",
+    "latency_s": 40.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 35,
+    "sample_id": "coffe-000414",
+    "latency_s": 39.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 429,
+    "sample_id": "coffe-000225",
+    "latency_s": 39.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 674,
+    "sample_id": "coffe-000354",
+    "latency_s": 38.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 129,
+    "sample_id": "coffe-000067",
+    "latency_s": 38.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 16,
+    "sample_id": "coffe-000405",
+    "latency_s": 36.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 75,
+    "sample_id": "coffe-000433",
+    "latency_s": 36.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 56,
+    "sample_id": "coffe-000424",
+    "latency_s": 35.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 44,
+    "sample_id": "coffe-000418",
+    "latency_s": 35.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 18,
+    "sample_id": "coffe-000406",
+    "latency_s": 35.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 251,
+    "sample_id": "coffe-000516",
+    "latency_s": 34.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 47,
+    "sample_id": "coffe-000024",
+    "latency_s": 33.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 6,
+    "sample_id": "coffe-000400",
+    "latency_s": 33.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 712,
+    "sample_id": "coffe-000374",
+    "latency_s": 32.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 752,
+    "sample_id": "coffe-000395",
+    "latency_s": 31.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 201,
+    "sample_id": "coffe-000105",
+    "latency_s": 31.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 4,
+    "sample_id": "coffe-000399",
+    "latency_s": 31.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 88,
+    "sample_id": "coffe-000439",
+    "latency_s": 29.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 402,
+    "sample_id": "coffe-000211",
+    "latency_s": 28.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 7,
+    "sample_id": "coffe-000003",
+    "latency_s": 27.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 101,
+    "sample_id": "coffe-000445",
+    "latency_s": 24.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 370,
+    "sample_id": "coffe-000194",
+    "latency_s": 23.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 278,
+    "sample_id": "coffe-000529",
+    "latency_s": 21.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 647,
+    "sample_id": "coffe-000340",
+    "latency_s": 21.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 398,
+    "sample_id": "coffe-000209",
+    "latency_s": 21.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 67,
+    "sample_id": "coffe-000429",
+    "latency_s": 20.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 427,
+    "sample_id": "coffe-000224",
+    "latency_s": 20.8,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_effibench_train_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_effibench_train_1000.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_effibench_train_1000_zone_B",
+  "p95_s": 25.5,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 243,
+    "sample_id": "effibench-000242",
+    "latency_s": 172.2,
+    "failed_over": true
+   },
+   {
+    "task_id": 358,
+    "sample_id": "effibench-000357",
+    "latency_s": 134.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 744,
+    "sample_id": "effibench-000743",
+    "latency_s": 122.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 987,
+    "sample_id": "effibench-000986",
+    "latency_s": 101.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 446,
+    "sample_id": "effibench-000445",
+    "latency_s": 57.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 951,
+    "sample_id": "effibench-000950",
+    "latency_s": 57.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 686,
+    "sample_id": "effibench-000685",
+    "latency_s": 53.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 883,
+    "sample_id": "effibench-000882",
+    "latency_s": 52.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 683,
+    "sample_id": "effibench-000682",
+    "latency_s": 51.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 970,
+    "sample_id": "effibench-000969",
+    "latency_s": 50.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 973,
+    "sample_id": "effibench-000972",
+    "latency_s": 49.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 462,
+    "sample_id": "effibench-000461",
+    "latency_s": 47.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 858,
+    "sample_id": "effibench-000857",
+    "latency_s": 46.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 908,
+    "sample_id": "effibench-000907",
+    "latency_s": 45.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 768,
+    "sample_id": "effibench-000767",
+    "latency_s": 45.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 848,
+    "sample_id": "effibench-000847",
+    "latency_s": 45.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 763,
+    "sample_id": "effibench-000762",
+    "latency_s": 45.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 974,
+    "sample_id": "effibench-000973",
+    "latency_s": 45.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 346,
+    "sample_id": "effibench-000345",
+    "latency_s": 40.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 912,
+    "sample_id": "effibench-000911",
+    "latency_s": 40.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 993,
+    "sample_id": "effibench-000992",
+    "latency_s": 39.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 710,
+    "sample_id": "effibench-000709",
+    "latency_s": 38.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 629,
+    "sample_id": "effibench-000628",
+    "latency_s": 38.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 636,
+    "sample_id": "effibench-000635",
+    "latency_s": 38.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 267,
+    "sample_id": "effibench-000266",
+    "latency_s": 38.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 954,
+    "sample_id": "effibench-000953",
+    "latency_s": 38.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 669,
+    "sample_id": "effibench-000668",
+    "latency_s": 37.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 208,
+    "sample_id": "effibench-000207",
+    "latency_s": 36.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 65,
+    "sample_id": "effibench-000064",
+    "latency_s": 35.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 631,
+    "sample_id": "effibench-000630",
+    "latency_s": 34.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 375,
+    "sample_id": "effibench-000374",
+    "latency_s": 33.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 551,
+    "sample_id": "effibench-000550",
+    "latency_s": 32.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 199,
+    "sample_id": "effibench-000198",
+    "latency_s": 32.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 487,
+    "sample_id": "effibench-000486",
+    "latency_s": 31.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 751,
+    "sample_id": "effibench-000750",
+    "latency_s": 31.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 851,
+    "sample_id": "effibench-000850",
+    "latency_s": 29.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 344,
+    "sample_id": "effibench-000343",
+    "latency_s": 29.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 591,
+    "sample_id": "effibench-000590",
+    "latency_s": 29.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 893,
+    "sample_id": "effibench-000892",
+    "latency_s": 29.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 944,
+    "sample_id": "effibench-000943",
+    "latency_s": 29.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 991,
+    "sample_id": "effibench-000990",
+    "latency_s": 28.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 949,
+    "sample_id": "effibench-000948",
+    "latency_s": 28.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 802,
+    "sample_id": "effibench-000801",
+    "latency_s": 27.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 654,
+    "sample_id": "effibench-000653",
+    "latency_s": 27.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 778,
+    "sample_id": "effibench-000777",
+    "latency_s": 27.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 989,
+    "sample_id": "effibench-000988",
+    "latency_s": 27.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 960,
+    "sample_id": "effibench-000959",
+    "latency_s": 26.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 141,
+    "sample_id": "effibench-000140",
+    "latency_s": 26.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 969,
+    "sample_id": "effibench-000968",
+    "latency_s": 26.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 977,
+    "sample_id": "effibench-000976",
+    "latency_s": 26.0,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_mercury_train-eval_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_mercury_train-eval_1000.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_mercury_train-eval_1000_zone_B",
+  "p95_s": 12.71,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 325,
+    "sample_id": "mercury-000814",
+    "latency_s": 77.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 647,
+    "sample_id": "mercury-001332",
+    "latency_s": 63.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 484,
+    "sample_id": "mercury-001062",
+    "latency_s": 54.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 150,
+    "sample_id": "mercury-000502",
+    "latency_s": 44.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 528,
+    "sample_id": "mercury-001142",
+    "latency_s": 40.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 530,
+    "sample_id": "mercury-001144",
+    "latency_s": 36.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 151,
+    "sample_id": "mercury-000504",
+    "latency_s": 35.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 425,
+    "sample_id": "mercury-000119",
+    "latency_s": 35.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 741,
+    "sample_id": "mercury-000191",
+    "latency_s": 34.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 529,
+    "sample_id": "mercury-001143",
+    "latency_s": 30.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 543,
+    "sample_id": "mercury-001172",
+    "latency_s": 29.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 281,
+    "sample_id": "mercury-000743",
+    "latency_s": 28.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 857,
+    "sample_id": "mercury-001657",
+    "latency_s": 27.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 352,
+    "sample_id": "mercury-000851",
+    "latency_s": 27.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 337,
+    "sample_id": "mercury-000827",
+    "latency_s": 26.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 713,
+    "sample_id": "mercury-001430",
+    "latency_s": 25.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 282,
+    "sample_id": "mercury-000085",
+    "latency_s": 25.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 382,
+    "sample_id": "mercury-000898",
+    "latency_s": 25.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 834,
+    "sample_id": "mercury-001620",
+    "latency_s": 24.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 299,
+    "sample_id": "mercury-000774",
+    "latency_s": 20.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 407,
+    "sample_id": "mercury-000935",
+    "latency_s": 19.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 414,
+    "sample_id": "mercury-000943",
+    "latency_s": 19.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 729,
+    "sample_id": "mercury-001455",
+    "latency_s": 19.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 209,
+    "sample_id": "mercury-000613",
+    "latency_s": 19.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 24,
+    "sample_id": "mercury-000291",
+    "latency_s": 19.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 353,
+    "sample_id": "mercury-000852",
+    "latency_s": 19.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 784,
+    "sample_id": "mercury-001535",
+    "latency_s": 17.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 639,
+    "sample_id": "mercury-001320",
+    "latency_s": 16.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 404,
+    "sample_id": "mercury-000930",
+    "latency_s": 16.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 267,
+    "sample_id": "mercury-000079",
+    "latency_s": 16.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 868,
+    "sample_id": "mercury-001668",
+    "latency_s": 16.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 445,
+    "sample_id": "mercury-001003",
+    "latency_s": 15.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 887,
+    "sample_id": "mercury-001695",
+    "latency_s": 15.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 361,
+    "sample_id": "mercury-000862",
+    "latency_s": 15.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 79,
+    "sample_id": "mercury-000022",
+    "latency_s": 15.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 494,
+    "sample_id": "mercury-001081",
+    "latency_s": 15.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 624,
+    "sample_id": "mercury-001293",
+    "latency_s": 14.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 137,
+    "sample_id": "mercury-000479",
+    "latency_s": 14.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 731,
+    "sample_id": "mercury-001457",
+    "latency_s": 14.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 882,
+    "sample_id": "mercury-001684",
+    "latency_s": 14.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 511,
+    "sample_id": "mercury-001108",
+    "latency_s": 14.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 867,
+    "sample_id": "mercury-001667",
+    "latency_s": 13.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 889,
+    "sample_id": "mercury-001701",
+    "latency_s": 13.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 799,
+    "sample_id": "mercury-001557",
+    "latency_s": 13.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 465,
+    "sample_id": "mercury-001033",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 895,
+    "sample_id": "mercury-001707",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 967,
+    "sample_id": "mercury-000248",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 521,
+    "sample_id": "mercury-001124",
+    "latency_s": 13.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 375,
+    "sample_id": "mercury-000883",
+    "latency_s": 12.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 283,
+    "sample_id": "mercury-000744",
+    "latency_s": 12.8,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_mercury_easy_train-eval_p95_507.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_mercury_easy_train-eval_534.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_mercury_easy_train-eval_534_zone_B",
+  "p95_s": 5.82,
+  "tasks": 534,
+  "kept": 507,
+  "removed": [
+   {
+    "task_id": 79,
+    "sample_id": "mercury-000449",
+    "latency_s": 23.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 272,
+    "sample_id": "mercury-001116",
+    "latency_s": 16.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 18,
+    "sample_id": "mercury-000300",
+    "latency_s": 12.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 65,
+    "sample_id": "mercury-000411",
+    "latency_s": 11.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 179,
+    "sample_id": "mercury-000828",
+    "latency_s": 10.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 350,
+    "sample_id": "mercury-001349",
+    "latency_s": 10.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 455,
+    "sample_id": "mercury-001647",
+    "latency_s": 10.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 300,
+    "sample_id": "mercury-001184",
+    "latency_s": 9.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 460,
+    "sample_id": "mercury-001671",
+    "latency_s": 9.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 372,
+    "sample_id": "mercury-001387",
+    "latency_s": 8.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 447,
+    "sample_id": "mercury-000224",
+    "latency_s": 7.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 81,
+    "sample_id": "mercury-000451",
+    "latency_s": 7.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 67,
+    "sample_id": "mercury-000415",
+    "latency_s": 7.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 247,
+    "sample_id": "mercury-001016",
+    "latency_s": 6.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 456,
+    "sample_id": "mercury-001652",
+    "latency_s": 6.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 214,
+    "sample_id": "mercury-000926",
+    "latency_s": 6.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 246,
+    "sample_id": "mercury-000112",
+    "latency_s": 6.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 135,
+    "sample_id": "mercury-000658",
+    "latency_s": 6.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 144,
+    "sample_id": "mercury-000697",
+    "latency_s": 6.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 336,
+    "sample_id": "mercury-001307",
+    "latency_s": 6.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 339,
+    "sample_id": "mercury-001313",
+    "latency_s": 6.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 61,
+    "sample_id": "mercury-000403",
+    "latency_s": 6.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 494,
+    "sample_id": "mercury-001768",
+    "latency_s": 6.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 89,
+    "sample_id": "mercury-000467",
+    "latency_s": 6.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 386,
+    "sample_id": "mercury-000189",
+    "latency_s": 6.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 155,
+    "sample_id": "mercury-000061",
+    "latency_s": 6.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 379,
+    "sample_id": "mercury-001413",
+    "latency_s": 5.9,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_mercury_medium_train-eval_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_mercury_medium_train-eval_1000.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_mercury_medium_train-eval_1000_zone_B",
+  "p95_s": 10.61,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 430,
+    "sample_id": "mercury-000943",
+    "latency_s": 45.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 184,
+    "sample_id": "mercury-000572",
+    "latency_s": 37.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 923,
+    "sample_id": "mercury-001757",
+    "latency_s": 34.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 674,
+    "sample_id": "mercury-001332",
+    "latency_s": 30.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 377,
+    "sample_id": "mercury-000851",
+    "latency_s": 28.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 806,
+    "sample_id": "mercury-001570",
+    "latency_s": 26.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 559,
+    "sample_id": "mercury-001136",
+    "latency_s": 24.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 651,
+    "sample_id": "mercury-001293",
+    "latency_s": 24.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 562,
+    "sample_id": "mercury-001143",
+    "latency_s": 23.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 885,
+    "sample_id": "mercury-001696",
+    "latency_s": 23.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 783,
+    "sample_id": "mercury-001535",
+    "latency_s": 22.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 707,
+    "sample_id": "mercury-001401",
+    "latency_s": 19.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 490,
+    "sample_id": "mercury-001033",
+    "latency_s": 18.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 230,
+    "sample_id": "mercury-000634",
+    "latency_s": 18.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 505,
+    "sample_id": "mercury-001051",
+    "latency_s": 18.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 217,
+    "sample_id": "mercury-000613",
+    "latency_s": 18.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 425,
+    "sample_id": "mercury-000935",
+    "latency_s": 18.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 364,
+    "sample_id": "mercury-000827",
+    "latency_s": 17.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 329,
+    "sample_id": "mercury-000776",
+    "latency_s": 17.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 420,
+    "sample_id": "mercury-000930",
+    "latency_s": 16.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 884,
+    "sample_id": "mercury-001695",
+    "latency_s": 16.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 528,
+    "sample_id": "mercury-001081",
+    "latency_s": 15.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 403,
+    "sample_id": "mercury-000907",
+    "latency_s": 15.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 4,
+    "sample_id": "mercury-000262",
+    "latency_s": 14.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 953,
+    "sample_id": "mercury-001802",
+    "latency_s": 14.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 729,
+    "sample_id": "mercury-001433",
+    "latency_s": 14.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 271,
+    "sample_id": "mercury-000691",
+    "latency_s": 14.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 777,
+    "sample_id": "mercury-001525",
+    "latency_s": 13.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 662,
+    "sample_id": "mercury-001309",
+    "latency_s": 13.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 111,
+    "sample_id": "mercury-000040",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 190,
+    "sample_id": "mercury-000582",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 570,
+    "sample_id": "mercury-001159",
+    "latency_s": 13.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 824,
+    "sample_id": "mercury-001595",
+    "latency_s": 13.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 962,
+    "sample_id": "mercury-001814",
+    "latency_s": 13.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 833,
+    "sample_id": "mercury-001611",
+    "latency_s": 12.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 880,
+    "sample_id": "mercury-001688",
+    "latency_s": 12.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 343,
+    "sample_id": "mercury-000793",
+    "latency_s": 12.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 876,
+    "sample_id": "mercury-001684",
+    "latency_s": 12.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 973,
+    "sample_id": "mercury-001833",
+    "latency_s": 12.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 913,
+    "sample_id": "mercury-001742",
+    "latency_s": 12.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 401,
+    "sample_id": "mercury-000902",
+    "latency_s": 12.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 114,
+    "sample_id": "mercury-000455",
+    "latency_s": 12.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 351,
+    "sample_id": "mercury-000804",
+    "latency_s": 12.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 871,
+    "sample_id": "mercury-001667",
+    "latency_s": 11.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 11,
+    "sample_id": "mercury-000274",
+    "latency_s": 11.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 771,
+    "sample_id": "mercury-001514",
+    "latency_s": 11.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 359,
+    "sample_id": "mercury-000819",
+    "latency_s": 11.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 770,
+    "sample_id": "mercury-001512",
+    "latency_s": 11.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 277,
+    "sample_id": "mercury-000700",
+    "latency_s": 10.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 637,
+    "sample_id": "mercury-001273",
+    "latency_s": 10.8,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.2_mercury_hard_train-eval_p95_290.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.2_mercury_hard_train-eval_306.jsonl",
+  "run": "experiments/LLM_run_bench_code_sel150/runs/exp2.2_mercury_hard_train-eval_306_zone_B",
+  "p95_s": 24.61,
+  "tasks": 306,
+  "kept": 290,
+  "removed": [
+   {
+    "task_id": 231,
+    "sample_id": "mercury-000191",
+    "latency_s": 81.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 101,
+    "sample_id": "mercury-000083",
+    "latency_s": 72.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 148,
+    "sample_id": "mercury-001062",
+    "latency_s": 72.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 279,
+    "sample_id": "mercury-001774",
+    "latency_s": 55.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 162,
+    "sample_id": "mercury-001144",
+    "latency_s": 47.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 103,
+    "sample_id": "mercury-000814",
+    "latency_s": 42.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 42,
+    "sample_id": "mercury-000502",
+    "latency_s": 40.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 160,
+    "sample_id": "mercury-001142",
+    "latency_s": 38.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 140,
+    "sample_id": "mercury-001003",
+    "latency_s": 27.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 201,
+    "sample_id": "mercury-001348",
+    "latency_s": 26.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 98,
+    "sample_id": "mercury-000782",
+    "latency_s": 26.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 205,
+    "sample_id": "mercury-001361",
+    "latency_s": 26.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 36,
+    "sample_id": "mercury-000485",
+    "latency_s": 25.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 39,
+    "sample_id": "mercury-000489",
+    "latency_s": 25.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 156,
+    "sample_id": "mercury-001112",
+    "latency_s": 25.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 70,
+    "sample_id": "mercury-000627",
+    "latency_s": 24.7,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.3_soda_eval_test_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.3_soda_eval_test_1000.jsonl",
+  "run": "experiments/LLM_run_bench_1000_v2/runs/exp2.3_soda_eval_test_1000_zone_B",
+  "p95_s": 17.0,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 820,
+    "sample_id": "soda_eval-010415",
+    "latency_s": 32.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 341,
+    "sample_id": "soda_eval-004171",
+    "latency_s": 27.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 739,
+    "sample_id": "soda_eval-009481",
+    "latency_s": 25.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 337,
+    "sample_id": "soda_eval-004088",
+    "latency_s": 25.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 351,
+    "sample_id": "soda_eval-004254",
+    "latency_s": 23.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 503,
+    "sample_id": "soda_eval-006230",
+    "latency_s": 23.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 184,
+    "sample_id": "soda_eval-002214",
+    "latency_s": 22.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 327,
+    "sample_id": "soda_eval-003993",
+    "latency_s": 22.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 655,
+    "sample_id": "soda_eval-008136",
+    "latency_s": 22.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 490,
+    "sample_id": "soda_eval-005997",
+    "latency_s": 22.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 753,
+    "sample_id": "soda_eval-009634",
+    "latency_s": 21.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 299,
+    "sample_id": "soda_eval-003674",
+    "latency_s": 21.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 759,
+    "sample_id": "soda_eval-009704",
+    "latency_s": 21.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 588,
+    "sample_id": "soda_eval-007253",
+    "latency_s": 21.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 910,
+    "sample_id": "soda_eval-011280",
+    "latency_s": 21.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 232,
+    "sample_id": "soda_eval-002876",
+    "latency_s": 21.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 295,
+    "sample_id": "soda_eval-003649",
+    "latency_s": 20.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 303,
+    "sample_id": "soda_eval-003710",
+    "latency_s": 20.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 703,
+    "sample_id": "soda_eval-008966",
+    "latency_s": 20.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 731,
+    "sample_id": "soda_eval-009433",
+    "latency_s": 20.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 771,
+    "sample_id": "soda_eval-009855",
+    "latency_s": 20.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 883,
+    "sample_id": "soda_eval-011008",
+    "latency_s": 20.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 496,
+    "sample_id": "soda_eval-006076",
+    "latency_s": 20.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 751,
+    "sample_id": "soda_eval-009607",
+    "latency_s": 19.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 937,
+    "sample_id": "soda_eval-011546",
+    "latency_s": 19.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 767,
+    "sample_id": "soda_eval-009837",
+    "latency_s": 19.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 871,
+    "sample_id": "soda_eval-010882",
+    "latency_s": 19.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 963,
+    "sample_id": "soda_eval-011756",
+    "latency_s": 19.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 310,
+    "sample_id": "soda_eval-003790",
+    "latency_s": 19.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 873,
+    "sample_id": "soda_eval-010895",
+    "latency_s": 19.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 71,
+    "sample_id": "soda_eval-000800",
+    "latency_s": 19.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 205,
+    "sample_id": "soda_eval-002498",
+    "latency_s": 19.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 521,
+    "sample_id": "soda_eval-006477",
+    "latency_s": 19.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 228,
+    "sample_id": "soda_eval-002805",
+    "latency_s": 19.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 336,
+    "sample_id": "soda_eval-004076",
+    "latency_s": 19.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 173,
+    "sample_id": "soda_eval-002084",
+    "latency_s": 18.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 373,
+    "sample_id": "soda_eval-004514",
+    "latency_s": 18.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 361,
+    "sample_id": "soda_eval-004378",
+    "latency_s": 18.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 758,
+    "sample_id": "soda_eval-009681",
+    "latency_s": 18.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 172,
+    "sample_id": "soda_eval-002061",
+    "latency_s": 17.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 915,
+    "sample_id": "soda_eval-011344",
+    "latency_s": 17.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 497,
+    "sample_id": "soda_eval-006103",
+    "latency_s": 17.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 405,
+    "sample_id": "soda_eval-004926",
+    "latency_s": 17.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 414,
+    "sample_id": "soda_eval-005086",
+    "latency_s": 17.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 293,
+    "sample_id": "soda_eval-003628",
+    "latency_s": 17.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 982,
+    "sample_id": "soda_eval-012006",
+    "latency_s": 17.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 63,
+    "sample_id": "soda_eval-000714",
+    "latency_s": 17.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 261,
+    "sample_id": "soda_eval-003294",
+    "latency_s": 17.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 747,
+    "sample_id": "soda_eval-009595",
+    "latency_s": 17.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 107,
+    "sample_id": "soda_eval-001262",
+    "latency_s": 17.0,
+    "failed_over": false
+   }
+  ]
+ },
+ "exp2.3_mt_bench_101_all_p95_950.jsonl": {
+  "from": "datasets/final_LLM_run_datasets/exp2.3_mt_bench_101_all_1000.jsonl",
+  "run": "experiments/LLM_run_bench_1000_fast/runs/exp2.3_mt_bench_101_all_1000_zone_B",
+  "p95_s": 20.08,
+  "tasks": 1000,
+  "kept": 950,
+  "removed": [
+   {
+    "task_id": 945,
+    "sample_id": "mt_bench_101-000913",
+    "latency_s": 49.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 72,
+    "sample_id": "mt_bench_101-000454",
+    "latency_s": 40.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 420,
+    "sample_id": "mt_bench_101-000136",
+    "latency_s": 37.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 929,
+    "sample_id": "mt_bench_101-000549",
+    "latency_s": 36.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 311,
+    "sample_id": "mt_bench_101-000824",
+    "latency_s": 34.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 944,
+    "sample_id": "mt_bench_101-000550",
+    "latency_s": 34.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 234,
+    "sample_id": "mt_bench_101-001161",
+    "latency_s": 32.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 278,
+    "sample_id": "mt_bench_101-000264",
+    "latency_s": 30.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 439,
+    "sample_id": "mt_bench_101-000138",
+    "latency_s": 29.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 371,
+    "sample_id": "mt_bench_101-001173",
+    "latency_s": 29.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 225,
+    "sample_id": "mt_bench_101-000722",
+    "latency_s": 28.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 763,
+    "sample_id": "mt_bench_101-000532",
+    "latency_s": 28.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 612,
+    "sample_id": "mt_bench_101-001189",
+    "latency_s": 28.0,
+    "failed_over": false
+   },
+   {
+    "task_id": 132,
+    "sample_id": "mt_bench_101-000244",
+    "latency_s": 26.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 281,
+    "sample_id": "mt_bench_101-000820",
+    "latency_s": 26.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 581,
+    "sample_id": "mt_bench_101-000160",
+    "latency_s": 26.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 896,
+    "sample_id": "mt_bench_101-000357",
+    "latency_s": 26.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 569,
+    "sample_id": "mt_bench_101-000159",
+    "latency_s": 26.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 74,
+    "sample_id": "mt_bench_101-001229",
+    "latency_s": 25.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 189,
+    "sample_id": "mt_bench_101-000811",
+    "latency_s": 24.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 563,
+    "sample_id": "mt_bench_101-001185",
+    "latency_s": 24.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 871,
+    "sample_id": "mt_bench_101-000904",
+    "latency_s": 24.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 925,
+    "sample_id": "mt_bench_101-000911",
+    "latency_s": 24.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 511,
+    "sample_id": "mt_bench_101-001071",
+    "latency_s": 23.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 143,
+    "sample_id": "mt_bench_101-000716",
+    "latency_s": 23.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 66,
+    "sample_id": "mt_bench_101-000926",
+    "latency_s": 23.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 21,
+    "sample_id": "mt_bench_101-000073",
+    "latency_s": 23.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 54,
+    "sample_id": "mt_bench_101-000562",
+    "latency_s": 23.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 253,
+    "sample_id": "mt_bench_101-001162",
+    "latency_s": 23.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 841,
+    "sample_id": "mt_bench_101-000539",
+    "latency_s": 23.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 387,
+    "sample_id": "mt_bench_101-000947",
+    "latency_s": 23.1,
+    "failed_over": false
+   },
+   {
+    "task_id": 712,
+    "sample_id": "mt_bench_101-000525",
+    "latency_s": 22.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 416,
+    "sample_id": "mt_bench_101-001060",
+    "latency_s": 22.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 991,
+    "sample_id": "mt_bench_101-001385",
+    "latency_s": 22.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 434,
+    "sample_id": "mt_bench_101-000837",
+    "latency_s": 21.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 625,
+    "sample_id": "mt_bench_101-000753",
+    "latency_s": 21.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 969,
+    "sample_id": "mt_bench_101-000369",
+    "latency_s": 21.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 113,
+    "sample_id": "mt_bench_101-001154",
+    "latency_s": 21.4,
+    "failed_over": false
+   },
+   {
+    "task_id": 359,
+    "sample_id": "mt_bench_101-000733",
+    "latency_s": 21.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 423,
+    "sample_id": "mt_bench_101-000284",
+    "latency_s": 21.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 554,
+    "sample_id": "mt_bench_101-001076",
+    "latency_s": 21.3,
+    "failed_over": false
+   },
+   {
+    "task_id": 61,
+    "sample_id": "mt_bench_101-001147",
+    "latency_s": 21.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 275,
+    "sample_id": "mt_bench_101-000727",
+    "latency_s": 21.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 293,
+    "sample_id": "mt_bench_101-000392",
+    "latency_s": 21.2,
+    "failed_over": false
+   },
+   {
+    "task_id": 261,
+    "sample_id": "mt_bench_101-000818",
+    "latency_s": 20.9,
+    "failed_over": false
+   },
+   {
+    "task_id": 579,
+    "sample_id": "mt_bench_101-001186",
+    "latency_s": 20.8,
+    "failed_over": false
+   },
+   {
+    "task_id": 395,
+    "sample_id": "mt_bench_101-000832",
+    "latency_s": 20.7,
+    "failed_over": false
+   },
+   {
+    "task_id": 369,
+    "sample_id": "mt_bench_101-000278",
+    "latency_s": 20.6,
+    "failed_over": false
+   },
+   {
+    "task_id": 53,
+    "sample_id": "mt_bench_101-001003",
+    "latency_s": 20.5,
+    "failed_over": false
+   },
+   {
+    "task_id": 797,
+    "sample_id": "mt_bench_101-000679",
+    "latency_s": 20.1,
+    "failed_over": false
+   }
+  ]
+ }
+}

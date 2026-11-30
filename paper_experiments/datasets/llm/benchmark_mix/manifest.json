@@ -1,0 +1,801 @@
+{
+ "seed": 67,
+ "source": "datasets/final_LLM_run_datasets/p95_filtered",
+ "labels": "label_per_benchmark",
+ "sets": {
+  "exp1_default.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 250,
+    "client-1": 250,
+    "client-2": 250,
+    "client-3": 250
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 16,
+     "coffe": 15,
+     "effibench": 16,
+     "gsm8k_platinum": 42,
+     "math": 42,
+     "mercury": 15,
+     "mt_bench_101": 32,
+     "soda_eval": 31,
+     "squad": 41
+    },
+    "client-1": {
+     "bigobench": 15,
+     "coffe": 16,
+     "effibench": 16,
+     "gsm8k_platinum": 42,
+     "math": 42,
+     "mercury": 15,
+     "mt_bench_101": 31,
+     "soda_eval": 32,
+     "squad": 41
+    },
+    "client-2": {
+     "bigobench": 16,
+     "coffe": 16,
+     "effibench": 15,
+     "gsm8k_platinum": 42,
+     "math": 41,
+     "mercury": 16,
+     "mt_bench_101": 31,
+     "soda_eval": 31,
+     "squad": 42
+    },
+    "client-3": {
+     "bigobench": 16,
+     "coffe": 16,
+     "effibench": 15,
+     "gsm8k_platinum": 41,
+     "math": 42,
+     "mercury": 16,
+     "mt_bench_101": 31,
+     "soda_eval": 31,
+     "squad": 42
+    }
+   }
+  },
+  "exp2.1_verification.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 1000
+   },
+   "source_benchmarks": {
+    "gsm8k_platinum": 334,
+    "math": 333,
+    "squad": 333
+   },
+   "clients": {
+    "client-0": 250,
+    "client-1": 250,
+    "client-2": 250,
+    "client-3": 250
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "gsm8k_platinum": 84,
+     "math": 83,
+     "squad": 83
+    },
+    "client-1": {
+     "gsm8k_platinum": 84,
+     "math": 83,
+     "squad": 83
+    },
+    "client-2": {
+     "gsm8k_platinum": 83,
+     "math": 84,
+     "squad": 83
+    },
+    "client-3": {
+     "gsm8k_platinum": 83,
+     "math": 83,
+     "squad": 84
+    }
+   }
+  },
+  "exp2.2_selection.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "selection": 1000
+   },
+   "source_benchmarks": {
+    "bigobench": 250,
+    "coffe": 250,
+    "effibench": 250,
+    "mercury": 250
+   },
+   "clients": {
+    "client-0": 250,
+    "client-1": 250,
+    "client-2": 250,
+    "client-3": 250
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 63,
+     "coffe": 62,
+     "effibench": 63,
+     "mercury": 62
+    },
+    "client-1": {
+     "bigobench": 63,
+     "coffe": 62,
+     "effibench": 63,
+     "mercury": 62
+    },
+    "client-2": {
+     "bigobench": 62,
+     "coffe": 63,
+     "effibench": 62,
+     "mercury": 63
+    },
+    "client-3": {
+     "bigobench": 62,
+     "coffe": 63,
+     "effibench": 62,
+     "mercury": 63
+    }
+   }
+  },
+  "exp2.3_ranking.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "ranking": 1000
+   },
+   "source_benchmarks": {
+    "mt_bench_101": 500,
+    "soda_eval": 500
+   },
+   "clients": {
+    "client-0": 250,
+    "client-1": 250,
+    "client-2": 250,
+    "client-3": 250
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "mt_bench_101": 125,
+     "soda_eval": 125
+    },
+    "client-1": {
+     "mt_bench_101": 125,
+     "soda_eval": 125
+    },
+    "client-2": {
+     "mt_bench_101": 125,
+     "soda_eval": 125
+    },
+    "client-3": {
+     "mt_bench_101": 125,
+     "soda_eval": 125
+    }
+   }
+  },
+  "exp3.1_load_40-20-20-20.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 400,
+    "client-1": 200,
+    "client-2": 200,
+    "client-3": 200
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 25,
+     "coffe": 26,
+     "effibench": 24,
+     "gsm8k_platinum": 67,
+     "math": 66,
+     "mercury": 25,
+     "mt_bench_101": 50,
+     "soda_eval": 50,
+     "squad": 67
+    },
+    "client-1": {
+     "bigobench": 13,
+     "coffe": 12,
+     "effibench": 13,
+     "gsm8k_platinum": 34,
+     "math": 33,
+     "mercury": 12,
+     "mt_bench_101": 25,
+     "soda_eval": 25,
+     "squad": 33
+    },
+    "client-2": {
+     "bigobench": 13,
+     "coffe": 12,
+     "effibench": 13,
+     "gsm8k_platinum": 33,
+     "math": 34,
+     "mercury": 12,
+     "mt_bench_101": 25,
+     "soda_eval": 25,
+     "squad": 33
+    },
+    "client-3": {
+     "bigobench": 12,
+     "coffe": 13,
+     "effibench": 12,
+     "gsm8k_platinum": 33,
+     "math": 34,
+     "mercury": 13,
+     "mt_bench_101": 25,
+     "soda_eval": 25,
+     "squad": 33
+    }
+   }
+  },
+  "exp3.2_load_70-10-10-10.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 700,
+    "client-1": 100,
+    "client-2": 100,
+    "client-3": 100
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 45,
+     "coffe": 43,
+     "effibench": 43,
+     "gsm8k_platinum": 116,
+     "math": 119,
+     "mercury": 44,
+     "mt_bench_101": 88,
+     "soda_eval": 87,
+     "squad": 115
+    },
+    "client-1": {
+     "bigobench": 6,
+     "coffe": 7,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 17
+    },
+    "client-2": {
+     "bigobench": 6,
+     "coffe": 7,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    },
+    "client-3": {
+     "bigobench": 6,
+     "coffe": 6,
+     "effibench": 7,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    }
+   }
+  },
+  "exp3.3_load_100-0-0-0.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 1000
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 63,
+     "coffe": 63,
+     "effibench": 62,
+     "gsm8k_platinum": 167,
+     "math": 167,
+     "mercury": 62,
+     "mt_bench_101": 125,
+     "soda_eval": 125,
+     "squad": 166
+    }
+   }
+  },
+  "exp4.2_n7.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 143,
+    "client-1": 143,
+    "client-2": 143,
+    "client-3": 143,
+    "client-4": 143,
+    "client-5": 143,
+    "client-6": 142
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 24,
+     "math": 24,
+     "mercury": 9,
+     "mt_bench_101": 18,
+     "soda_eval": 18,
+     "squad": 23
+    },
+    "client-1": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 24,
+     "math": 24,
+     "mercury": 9,
+     "mt_bench_101": 18,
+     "soda_eval": 18,
+     "squad": 23
+    },
+    "client-2": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 24,
+     "math": 23,
+     "mercury": 9,
+     "mt_bench_101": 18,
+     "soda_eval": 18,
+     "squad": 24
+    },
+    "client-3": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 23,
+     "math": 24,
+     "mercury": 9,
+     "mt_bench_101": 18,
+     "soda_eval": 18,
+     "squad": 24
+    },
+    "client-4": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 24,
+     "math": 24,
+     "mercury": 8,
+     "mt_bench_101": 18,
+     "soda_eval": 18,
+     "squad": 24
+    },
+    "client-5": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 9,
+     "gsm8k_platinum": 24,
+     "math": 24,
+     "mercury": 9,
+     "mt_bench_101": 18,
+     "soda_eval": 17,
+     "squad": 24
+    },
+    "client-6": {
+     "bigobench": 9,
+     "coffe": 9,
+     "effibench": 8,
+     "gsm8k_platinum": 24,
+     "math": 24,
+     "mercury": 9,
+     "mt_bench_101": 17,
+     "soda_eval": 18,
+     "squad": 24
+    }
+   }
+  },
+  "exp4.3_n10.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 100,
+    "client-1": 100,
+    "client-2": 100,
+    "client-3": 100,
+    "client-4": 100,
+    "client-5": 100,
+    "client-6": 100,
+    "client-7": 100,
+    "client-8": 100,
+    "client-9": 100
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 7,
+     "coffe": 6,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 17,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 16
+    },
+    "client-1": {
+     "bigobench": 7,
+     "coffe": 6,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 17,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 16
+    },
+    "client-2": {
+     "bigobench": 7,
+     "coffe": 6,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 17,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 16
+    },
+    "client-3": {
+     "bigobench": 6,
+     "coffe": 7,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 17,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 16
+    },
+    "client-4": {
+     "bigobench": 6,
+     "coffe": 7,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 13,
+     "soda_eval": 12,
+     "squad": 17
+    },
+    "client-5": {
+     "bigobench": 6,
+     "coffe": 7,
+     "effibench": 6,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    },
+    "client-6": {
+     "bigobench": 6,
+     "coffe": 6,
+     "effibench": 7,
+     "gsm8k_platinum": 17,
+     "math": 16,
+     "mercury": 6,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    },
+    "client-7": {
+     "bigobench": 6,
+     "coffe": 6,
+     "effibench": 7,
+     "gsm8k_platinum": 16,
+     "math": 17,
+     "mercury": 6,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    },
+    "client-8": {
+     "bigobench": 6,
+     "coffe": 6,
+     "effibench": 6,
+     "gsm8k_platinum": 16,
+     "math": 17,
+     "mercury": 7,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    },
+    "client-9": {
+     "bigobench": 6,
+     "coffe": 6,
+     "effibench": 6,
+     "gsm8k_platinum": 16,
+     "math": 17,
+     "mercury": 7,
+     "mt_bench_101": 12,
+     "soda_eval": 13,
+     "squad": 17
+    }
+   }
+  },
+  "exp4.4_n13.jsonl": {
+   "tasks": 1000,
+   "types": {
+    "verification": 500,
+    "selection": 250,
+    "ranking": 250
+   },
+   "source_benchmarks": {
+    "bigobench": 63,
+    "coffe": 63,
+    "effibench": 62,
+    "gsm8k_platinum": 167,
+    "math": 167,
+    "mercury": 62,
+    "mt_bench_101": 125,
+    "soda_eval": 125,
+    "squad": 166
+   },
+   "clients": {
+    "client-0": 77,
+    "client-1": 77,
+    "client-10": 77,
+    "client-11": 77,
+    "client-12": 76,
+    "client-2": 77,
+    "client-3": 77,
+    "client-4": 77,
+    "client-5": 77,
+    "client-6": 77,
+    "client-7": 77,
+    "client-8": 77,
+    "client-9": 77
+   },
+   "client_benchmarks": {
+    "client-0": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 4,
+     "mt_bench_101": 10,
+     "soda_eval": 10,
+     "squad": 12
+    },
+    "client-1": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 4,
+     "mt_bench_101": 10,
+     "soda_eval": 10,
+     "squad": 12
+    },
+    "client-2": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 4,
+     "mt_bench_101": 10,
+     "soda_eval": 10,
+     "squad": 12
+    },
+    "client-3": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 12,
+     "mercury": 5,
+     "mt_bench_101": 10,
+     "soda_eval": 9,
+     "squad": 13
+    },
+    "client-4": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 12,
+     "mercury": 5,
+     "mt_bench_101": 10,
+     "soda_eval": 9,
+     "squad": 13
+    },
+    "client-5": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 12,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 10,
+     "soda_eval": 9,
+     "squad": 13
+    },
+    "client-6": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 4,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 10,
+     "soda_eval": 9,
+     "squad": 13
+    },
+    "client-7": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 4,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 10,
+     "soda_eval": 9,
+     "squad": 13
+    },
+    "client-8": {
+     "bigobench": 5,
+     "coffe": 5,
+     "effibench": 4,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 9,
+     "soda_eval": 10,
+     "squad": 13
+    },
+    "client-9": {
+     "bigobench": 5,
+     "coffe": 4,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 9,
+     "soda_eval": 10,
+     "squad": 13
+    },
+    "client-10": {
+     "bigobench": 5,
+     "coffe": 4,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 9,
+     "soda_eval": 10,
+     "squad": 13
+    },
+    "client-11": {
+     "bigobench": 4,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 13,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 9,
+     "soda_eval": 10,
+     "squad": 13
+    },
+    "client-12": {
+     "bigobench": 4,
+     "coffe": 5,
+     "effibench": 5,
+     "gsm8k_platinum": 12,
+     "math": 13,
+     "mercury": 5,
+     "mt_bench_101": 9,
+     "soda_eval": 10,
+     "squad": 13
+    }
+   }
+  }
+ }
+}

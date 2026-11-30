@@ -1,0 +1,4 @@
+{"problem": "What is 2 + 2?", "solution": "Adding gives 2+2 = 4. So the answer is \\boxed{4}."}
+{"problem": "What is 6 times 7?", "solution": "Multiplying, 6 \\times 7 = 42. \\boxed{42}"}
+{"problem": "What is the value of 3^2?", "solution": "3 squared is 3 \\times 3 = 9. \\boxed{9}"}
+{"problem": "What is one half plus one half?", "solution": "\\frac{1}{2} + \\frac{1}{2} = 1. \\boxed{1}"}

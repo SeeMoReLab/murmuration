@@ -1,0 +1,172 @@
+# PBFT cluster configuration
+# n=4, f=1  →  needs 2f+1 = 3 acks to reach consensus
+#
+# Provider models get retired regularly (llama-3.1-8b-instant, llama-4-scout and
+# kimi-k2 all went in 2026). If every validator votes "llm generate error: model
+# does not exist", check the live list first:
+#   curl -s https://api.groq.com/openai/v1/models -H "Authorization: Bearer $GROQ_API_KEY"
+
+consensus:
+  total_nodes:   4     # n
+  max_faults:    1     # f
+  quorum:        3     # 2f+1  — acks needed (including proposer's self-ack)
+  # A request's two timeouts, per request type: node_sec bounds a proposer's
+  # whole round (every phase shares it; t_retry = node_sec + 1 s, a replica's
+  # instance deadline = node_sec + vote grace + 1 s), client_sec is the client's
+  # timer t before it broadcasts. Sized for the slowest model: from
+  # the n=4 round profiles, per sequential LLM step the p95 of the
+  # slowest of the four profiled models, summed with the graces on the path,
+  # rounded up:
+  #   verification  generate 10.3 + validator generate 10.3 (3.8-flash)            → 25 s
+  #   selection     generate 85.0 + select 26.8 + check 26.8 (3.6-flash) + t_gp    → 140 s
+  #   ranking       generate 28.8 + rank 14.1 (3.8-flash) + t_gp + t_gr            → 45 s
+  timeouts:
+    verification: {node_sec: 25,  client_sec: 27}
+    selection:    {node_sec: 140, client_sec: 142}
+    ranking:      {node_sec: 45,  client_sec: 47}
+  # How long a collection phase waits for stragglers after it has the minimum 2f
+  # responses. The default 250ms is sized for mock latency and is too small for
+  # real models: measured on this cluster, node 3 (groq/compound-mini, ~982ms)
+  # runs ~1.8x slower than its peers (~495-576ms), so it missed EVERY candidate
+  # set — its model never influenced an answer, while still voting.
+  #
+  # A node is shut out whenever its latency exceeds (2f-th fastest + grace), so
+  # node 3 needed >406ms of headroom. Verified on a deterministic latency clone
+  # of this cluster: excluded in 100% of rounds at grace
+  # ≤400ms, 0% at ≥450ms — a clean step, no middle ground.
+  #
+  # Raising it is close to free. Collection returns as soon as every peer
+  # answers, so on a healthy cluster grace 450ms and 3000ms both cost 1483ms.
+  # You only pay when a node is genuinely absent: in Phase 1 (candidate grace),
+  # before the decision. (Measured when the vote grace still preceded the REPLY,
+  # so both were paid: 1986ms at 250ms grace vs 7485ms at 3000ms. The vote grace
+  # now follows the REPLY — paper §3.3 — and only delays the COMMIT.) So set it
+  # a bit above the spread of your slowest model, not arbitrarily high.
+  vote_grace_ms:  1000
+  candidate_grace_ms:  1000
+  ranking_grace_ms:  1000
+
+  # Checkpoint grace t_gc (paper-external): once the epoch leader holds 2f+1
+  # checkpoint reports for a proposer's next interval, it waits this long for
+  # the rest before proposing the epoch (at once if all N are in). Any node's
+  # timer waiting on the leader is t_wait + t_gc. Default 250.
+  checkpoint_grace_ms:  1000
+
+  # t_wait: once a replica holds 2f+1 checkpoint reports for a proposer's next
+  # interval, it waits t_wait + t_gc for an epoch to become stable, then starts
+  # a view change (paper §5.3). Default 2000.
+  epoch_wait_ms: 2000
+
+  # Checkpoint reports: optimistic (default) — message digests per sequence,
+  # evidence only for disputed instances; attempt — one digest per attempt;
+  # pessimistic — every reporter's whole record of every instance.
+  checkpoint_report: optimistic
+
+  # t_proof: how long the epoch leader waits for a disputed instance's
+  # evidence (slot and attempt reports); every replica timer waiting on the
+  # leader includes it in those formats. Default 250.
+  proof_grace_ms: 250
+
+  # RankingProtocol Phase 2 ranks with each node's own LLM instead of the pure
+  # validator (Regime C, "LLM as jury"). Without it every node ranks the same
+  # candidate set with the same pure function, so all rankings are identical and
+  # sum-of-positions can never disagree — Protocol 3 collapses into Protocol 2.
+  # Costs one extra LLM call per node per round; only applies in ranking
+  # mode. The mock-LLM bench configs leave it off (a mock cannot judge).
+  llm_judge: true
+
+# Reputation (paper §3, Eq. 1-2). Each node scores every peer as R = PR + SQ:
+#   PR = clamp(1 + (1−γ)/(1−γ^T)·Σγ^(T−t)p_t − (1−δ)/(1−δ^T)·Σδ^(T−t)x_t, pr_floor, pr_ceiling)
+#   SQ = clamp(1 + (1−λ)/(1−λ^T)·Σλ^(T−t)s_t − (1−μ)/(1−μ^T)·Σμ^(T−t)x_t, sq_floor, sq_ceiling)
+# over its last `memory.window` certified checkpoint epochs (paper §5.2) — reputation
+# moves only when an epoch becomes stable, never on a single COMMIT. The +1 offset and the floors keep both
+# components positive; a newcomer starts at PR = SQ = 1. Reputation is always
+# on: R is each ranking's weight in RankingProtocol's aggregation (the only
+# place it is used); the accept/commit quorum is always a plain 2f+1 count.
+reputation:
+  gamma: 0.9         # PR reward discount (memory length for good behavior)
+  delta: 0.9         # PR penalty discount (memory length for bad behavior)
+  pr_floor: 0.1      # PR never drops below this, however heavily penalized
+  pr_ceiling: 3.0    # anti-centralization cap on PR
+  sq_floor: 0.1      # SQ never drops below this
+  sq_ceiling: 3.0    # anti-centralization cap on SQ
+  # What p_t, s_t and x_t count is weighed by these: one participation, a
+  # round's solution pool, one protocol offense (PR: equivocation, the
+  # aggregation lie), one solution offense (SQ: a wrong answer or selection
+  # f+1 validators refused). Small, because an epoch sums
+  # checkpoint_interval instances (~1.5·I participations per honest node).
+  participation_value: 0.01
+  solution_value: 0.02
+  protocol_penalty_value: 0.1
+  solution_penalty_value: 0.1
+
+# Memory: how many stable epochs a node keeps. T of the reputation series
+# above (one entry per certified epoch), and how long a finished request's
+# info — the proposer's round with its reply, the relay chain, the applied
+# (c, τc) entry, its instance's evidence record — is kept: while the epoch its
+# round ran under is among the last `window` stable epochs, and at least
+# (N+1)·t_retry.
+memory:
+  window: 50         # certified epochs kept in memory
+
+# Deterministic ranker used by every consensus path. "scored" ranks by
+# (agreement count desc, length desc, lex asc) — a dummy judge whose only hard
+# requirement is determinism. Domain rankers: squad | numeric | math | choice |
+# code (see internal/validator).
+# Public-key infrastructure (paper §2). Generate it once with `make pki`
+# (go run ./cmd/pki -config cluster_config/config.yaml): every node's and client's public key
+# goes to <dir>/public, node private keys to <dir>/nodes, client private keys to
+# <dir>/clients. Nodes and clients take every public key from here — a client
+# signs its REQUEST and sends it with no key attached, and nodes look its key
+# up by client_id. cmd/client -id <i> signs as client-<i>.
+pki:
+  dir: keys
+  total_clients: 4
+
+validator:
+  type: "scored"
+
+# llm.mock_llm (per node, below): the node answers with the mock LLM instead
+# of its provider (no API call, no delay). Off here; cmd/bench -mock-llm and
+# cmd/node -mock-llm override it. A mock-LLM node gets no LLM judge (a judge
+# over mock text always falls back to the validator).
+#
+# simulation.reuse_verified (absent: true): in a COMMIT a node skips the
+# signature checks of what it already verified itself — the candidate set,
+# the client request, its own ACCEPTED/RANKED — found by digest of the signed
+# bytes and signature. false checks every signature again.
+simulation:
+  reuse_verified: true
+
+nodes:
+  - id: 0
+    address: "127.0.0.1:50050"
+    llm:
+      provider: "gemini"                  # gemini | openai | deepseek | qwen | groq | openrouter | ollama | vllm | openai_compat; optional base_url, params (see internal/llm)
+      model:    "gemini-2.5-flash"        # gemma-3-4b-it retired from the API (2026); see `?key=…/models`
+      api_key_env: "GEMINI_API_KEY"       # name of the env var holding the key
+      mock_llm: false
+
+  - id: 1
+    address: "127.0.0.1:50051"
+    llm:
+      provider: "groq"
+      model:    "openai/gpt-oss-20b"
+      api_key_env: "GROQ_API_KEY"
+      mock_llm: false
+
+  - id: 2
+    address: "127.0.0.1:50052"
+    llm:
+      provider: "groq"
+      model:    "openai/gpt-oss-120b"   # same family as node 1, 6x the size
+      api_key_env: "GROQ_API_KEY"
+      mock_llm: false
+
+  - id: 3
+    address: "127.0.0.1:50053"
+    llm:
+      provider: "groq"
+      model:    "groq/compound-mini"   # Groq's own system — different family again
+      api_key_env: "GROQ_API_KEY"
+      mock_llm: false
