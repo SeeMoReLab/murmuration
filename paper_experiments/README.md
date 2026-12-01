@@ -120,11 +120,10 @@ go run ./cmd/analyze -in mock_n4.jsonl
 A working setup ends with all 20000 requests committed and every checkpoint epoch stable (about 13 s on a
 10-core laptop).
 
-## 5. Google Cloud: example runs
+## 5. Google Cloud
 
-Complete step 1 first. The run without LLMs also needs the N = 4 test set and its mock responses from step 3 (its
-N = 4 iteration is enough). Each script launches its VMs, which bill until torn down, and asks before launching
-(`YES=1` skips the question).
+Complete step 1 first; the runs without LLMs also need their test sets from step 3. Each script launches its VMs,
+which bill until torn down, and asks before launching (`YES=1` skips the question).
 
 Results land in:
 - `experiments/LLM_run_<TAG>/runs/<run>/` for the LLM runs (`TAG`: `zone`, `region` or `geo`);
@@ -133,35 +132,22 @@ Results land in:
 
 Each run directory holds the per-request JSONL, the epochs file, `<run>.summary.txt` and `<run>.analyze.txt`.
 
-### An LLM run: the baseline (Table 2, Section 7.3)
+### LLM runs
 
-Needs the API keys. Four `n4a-highcpu-4` nodes and one `n4a-highcpu-2` client in `us-east4-c`; the clients send 50
-requests per second, open loop. `N=100` first runs only the first 100 tasks, to check the setup cheaply:
+They need the API keys. The clients send 50 requests per second, open loop.
+
+**The baseline, experiment 1 (Table 2, Section 7.3):** four `n4a-highcpu-4` nodes and one `n4a-highcpu-2` client in
+`us-east4-c`:
 
 ```bash
 export PACING="-pacing burst -burst 1 -burst-gap 20ms -burst-window 0 -quiet" STOP_AFTER=750s
 CONFIG=paper_experiments/configs/llm.n4.yaml scripts/deploy/llm_runs.sh setup
-NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB N=100 scripts/deploy/llm_runs.sh 1   # smoke run: exp1_default_zone_n100
-NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB       scripts/deploy/llm_runs.sh 1   # the run: exp1_default_zone
+NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB scripts/deploy/llm_runs.sh 1
 scripts/deploy/llm_runs.sh teardown
 ```
 
-### A run without LLMs: N = 4 (Table 4, Section 7.9)
-
-No API keys. It launches 4 node VMs and 2 client VMs in `us-central1-b`, runs, and tears them down. `SIZES` is
-`n:interval:epoch lag:checkpoint grace ms:offered req/s`.
-
-```bash
-GCP_ZONE=us-central1-b NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
-DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
-NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_PREFIX=scalability_ RUN_TAG=_exp4centralbm \
-  scripts/deploy/gcp_sizes.sh
-```
-
-### A geo-distributed run: four US regions (Section 7.7)
-
-The baseline's workload with one node, and its client, in each of `us-east4-c`, `us-east1-b`, `us-west1-b` and
-`us-west4-b`:
+**Geo-distributed, four US regions (Section 7.7):** the baseline's workload with one node, and its client, in each
+of `us-east4-c`, `us-east1-b`, `us-west1-b` and `us-west4-b`:
 
 ```bash
 export PACING="-pacing burst -burst 1 -burst-gap 20ms -burst-window 0 -quiet" STOP_AFTER=750s
@@ -170,21 +156,55 @@ PROVIDER=gcpgeo NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB scripts/deploy/llm_runs.sh 5
 PROVIDER=gcpgeo scripts/deploy/llm_runs.sh teardown
 ```
 
-### The other runs
-
-Each is one of the examples above with these changes. `scripts/deploy/llm_runs.sh list` shows every LLM key.
+The other LLM runs are one of these two with the changes below. `scripts/deploy/llm_runs.sh list` shows every key.
 
 | Paper | Like | Change |
 |---|---|---|
-| Tables 2 and 3, Sections 7.4, 7.5, 7.8 | LLM run | keys `2.1` `2.2` `2.3` (Attest / Compete / Deliberate only), `3.1` `3.2` `3.3` (load shares), `6.2e` and `6.3` (attacks) on the same deployment; `6.1s` (non-responsive node) without `NODE_GOGC` / `NODE_GOMEMLIMIT` |
-| Section 7.6, N = 7, 10, 13 | LLM run | `NODES=7 CONFIG=paper_experiments/configs/llm.n7.yaml` at setup and key `4.2` (N = 10: `llm.n10.yaml`, `4.3`; N = 13: `llm.n13.yaml`, `4.4`); one deployment per size |
-| Section 7.7, zones of one region | geo run | `PROVIDER=gcpregion`, plus `NODE_TYPE=n4a-highcpu-2 CONFIG=paper_experiments/configs/llm.n4.region.yaml` at setup and `NODE_GOMEMLIMIT=3GiB` for the run |
-| Table 1 (Section 7.2) | LLM run | one deployment per `bench.*.yaml` config (see "Configs"); keys `2.x.<set>`, e.g. `2.1.gsm8k_platinum_test_1000`; `STOP_AFTER` 750s for Attest, 600s for Compete, 400s for Deliberate; without `NODE_GOGC` / `NODE_GOMEMLIMIT` |
+| Tables 2 and 3, Sections 7.4, 7.5, 7.8 | baseline | keys `2.1` `2.2` `2.3` (Attest / Compete / Deliberate only), `3.1` `3.2` `3.3` (load shares), `6.2e` and `6.3` (attacks) on the same deployment; `6.1s` (non-responsive node) without `NODE_GOGC` / `NODE_GOMEMLIMIT` |
+| Section 7.6, N = 7, 10, 13 | baseline | `NODES=7 CONFIG=paper_experiments/configs/llm.n7.yaml` at setup and key `4.2` (N = 10: `llm.n10.yaml`, `4.3`; N = 13: `llm.n13.yaml`, `4.4`); one deployment per size |
+| Section 7.7, zones of one region | geo | `PROVIDER=gcpregion`, plus `NODE_TYPE=n4a-highcpu-2 CONFIG=paper_experiments/configs/llm.n4.region.yaml` at setup and `NODE_GOMEMLIMIT=3GiB` for the run |
+| Table 1 (Section 7.2) | baseline | one deployment per `bench.*.yaml` config (see "Configs"); keys `2.x.<set>`, e.g. `2.1.gsm8k_platinum_test_1000`; `STOP_AFTER` 750s for Attest, 600s for Compete, 400s for Deliberate; without `NODE_GOGC` / `NODE_GOMEMLIMIT` |
 | Table 3, single agent | — | `scripts/deploy/gcp_solo.sh setup`, then `SET=exp2.1_verification MODELS=all scripts/deploy/gcp_solo.sh run`, then `scripts/deploy/gcp_solo.sh teardown` |
-| Table 4, N = 7, 10, 13 | run without LLMs | `SIZES="7:1000:7:250:3600 10:750:9:250:2600 13:500:13:250:2050"` |
-| Table 4, zones of one region | run without LLMs | `scripts/deploy/gcpregion_sizes.sh` with `CLIENT_MACHINES=4 ZONES="us-central1-a us-central1-b us-central1-c us-central1-f" RUN_TAG=_exp5regionbm`, no `GCP_ZONE` or `RUN_PREFIX` |
-| Table 4, four US regions | run without LLMs | `scripts/deploy/gcpgeo_sizes.sh` with `CLIENT_MACHINES=4 ZONES="us-east4-c us-east1-c us-west1-b us-west4-b" RUN_TAG=_exp5usllmbm`, no `GCP_ZONE` or `RUN_PREFIX` |
-| Table 5 | run without LLMs | `SIZES="4:1000:7:500:3500" FORMATS="optimistic pessimistic" RUN_PREFIX=formats_ RUN_TAG=_centralbm` |
+
+### Runs without LLMs (Tables 4 and 5, Section 7.9)
+
+No API keys. Each command launches its VMs, runs, and tears them down.
+
+**One zone, N = 4:** 4 node VMs and 2 client VMs in `us-central1-b`:
+
+```bash
+GCP_ZONE=us-central1-b NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
+DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
+NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_PREFIX=scalability_ RUN_TAG=_exp4centralbm \
+  scripts/deploy/gcp_sizes.sh
+```
+
+**Geo-distributed, four US regions, N = 4:** one node VM and one client VM in each of `us-east4-c`, `us-east1-c`,
+`us-west1-b` and `us-west4-b`:
+
+```bash
+NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
+DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
+NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_TAG=_exp5usllmbm \
+CLIENT_MACHINES=4 ZONES="us-east4-c us-east1-c us-west1-b us-west4-b" \
+  scripts/deploy/gcpgeo_sizes.sh
+```
+
+Each `SIZES` entry is one run, `n:interval:epoch lag:checkpoint grace ms:offered req/s`, so `4:1000:7:500:5200` is:
+- `4`: the cluster size, N = 4 node VMs;
+- `1000`: the checkpoint interval (`consensus.checkpoint_interval`), the instances of one proposer each checkpoint
+  epoch covers;
+- `7`: the epoch lag (`consensus.epoch_lag`), how many stable epochs apart nodes may be and still answer each other;
+- `500`: the checkpoint grace in ms (`consensus.checkpoint_grace_ms`), how long the epoch leader waits for more
+  checkpoint reports after it has 2f+1;
+- `5200`: the offered load in requests per second, open loop, sent as a burst of rate / 50 every 20 ms.
+
+The script writes these settings into the config it deploys, built from `cluster_config/config.n<N>.yaml`. To run
+another size, change the entry: N, and the interval and rate that suit it. Each size needs its own test set from
+step 3 (`n<N>_exp1.jsonl` and `n<N>_exp1.mock.jsonl`). Several entries in one `SIZES`, separated by spaces, run one
+after another, each on its own VMs. `scripts/deploy/gcpregion_sizes.sh` runs across the zones of one region the same
+way (`ZONES="us-central1-a us-central1-b us-central1-c us-central1-f"`), and `FORMATS="optimistic pessimistic"`
+runs both checkpoint report formats (Table 5).
 
 ## Configs
 
@@ -201,7 +221,7 @@ paper's VMs; `scripts/deploy/gen_config.sh` replaces them with the new VMs' and 
 | `llm.n7.yaml`, `llm.n10.yaml`, `llm.n13.yaml` | keys 4.2, 4.3, 4.4 |
 | `bench.verification.yaml`, `bench.selection.yaml`, `bench.ranking.mt_bench_101.yaml`, `bench.ranking.soda_eval.yaml` | Table 1 |
 | `solo.n4.yaml` | Table 3, as a record: `gcp_solo.sh` uses `cluster_config/config.llm.n4.yaml`, which has the same models and model settings (a single-agent run has no timeouts or checkpoints) |
-| `mock.n4.yaml`, `mock.n4.pessimistic.yaml`, `mock.n7.yaml`, `mock.n10.yaml`, `mock.n13.yaml` | Tables 4 and 5: what `gcp*_sizes.sh` builds from `cluster_config/config.n<N>.yaml` and the `SIZES` and `FORMAT` values in section 5 |
+| `mock.n4.yaml`, `mock.n4.pessimistic.yaml`, `mock.n7.yaml`, `mock.n10.yaml`, `mock.n13.yaml` | Tables 4 and 5: what `gcp*_sizes.sh` built from `cluster_config/config.n<N>.yaml` with each run's `SIZES` and `FORMAT` settings; each holds that run's interval, epoch lag, checkpoint grace and report format |
 | `byz_node3_solution_exact.yaml`, `byz_node3_protocol.yaml` | the attacks of keys 6.2e and 6.3 |
 
 `cluster_config/config.llm.n<N>.yaml` are the current LLM configs for new runs. They have the paper's timeouts
