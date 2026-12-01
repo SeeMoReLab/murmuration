@@ -9,7 +9,12 @@ A consensus layer in which every node pairs a consensus process with an LLM agen
 ## Requirements
 - Go 1.22 or later
 - `protoc` with `protoc-gen-go` and `protoc-gen-go-grpc`, only to regenerate `internal/pb` (`make proto`)
-- API keys for the LLMs a config names, e.g. `OPENAI_API_KEY` and `DEEPSEEK_API_KEY` for `cluster_config/config.llm.*.yaml`, or `GEMINI_API_KEY` and `GROQ_API_KEY` for `cluster_config/config.yaml`. The Go binaries don't read `.env`; export the keys first (`set -a; source .env; set +a`). The mock LLM (`-mock-llm`) needs no key.
+- API keys for the LLMs a config names (each node's `api_key_env`; a node whose key is unset fails to start):
+  - `cluster_config/config.yaml`: `GEMINI_API_KEY` and `GROQ_API_KEY`
+  - `cluster_config/config.llm.n4.yaml`: `OPENAI_API_KEY` and `DEEPSEEK_API_KEY`
+  - the larger LLM configs put at most two nodes on one key, so they add `OPENAI_API_KEY_2` and `DEEPSEEK_API_KEY_2` (N = 7), `OPENAI_API_KEY_3` and `DEEPSEEK_API_KEY_3` (N = 10) and `OPENAI_API_KEY_4` (N = 13)
+
+  For the LLM configs, `cp sample_env .env` and replace each placeholder with your key. The Go binaries don't read `.env`; export the keys first (`set -a; source .env; set +a`). The mock LLM (`-mock-llm`) needs no key.
 
 ## Cluster configs (`cluster_config/`)
 | File | Use |

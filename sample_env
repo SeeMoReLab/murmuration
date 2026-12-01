@@ -1,0 +1,14 @@
+# Template for .env. Copy it and put your own keys in:
+# Each config puts at most two nodes on one key. N = 4 needs only the first key of each provider;
+# N = 7 adds the 2 keys, N = 10 the 3 keys, N = 13 OPENAI_API_KEY_4.
+
+# GPT-6 Luna (even node ids)
+export OPENAI_API_KEY=sample_OPENAI_key_1
+export OPENAI_API_KEY_2=sample_OPENAI_key_2
+export OPENAI_API_KEY_3=sample_OPENAI_key_3
+export OPENAI_API_KEY_4=sample_OPENAI_key_4
+
+# DeepSeek V4.1 Flash (odd node ids)
+export DEEPSEEK_API_KEY=sample_DEEPSEEK_key_1
+export DEEPSEEK_API_KEY_2=sample_DEEPSEEK_key_2
+export DEEPSEEK_API_KEY_3=sample_DEEPSEEK_key_3

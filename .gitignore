@@ -5,6 +5,7 @@ keys/
 .env
 /node
 .llmcache/
+.DS_Store
 
 
 # Experiments: generated test sets (scripts/exp_datasets.sh) and run logs (cmd/bench -out, scripts/exp_*.sh).
