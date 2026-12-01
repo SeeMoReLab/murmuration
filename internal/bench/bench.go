@@ -8,8 +8,8 @@
 //     honest nodes have to reach the same ranking or BFT safety breaks.
 //   - Score() runs AFTER, has the gold, and can be anything (EM, F1, pass@1).
 //
-// Loaders share loadJSONL; prompt builders and metrics shared across suites live
-// in mc.go, closedbook.go, and codecommon.go.
+// Loaders share loadJSONL; the code suites share their prompt builder and
+// pass@1 scorer in codecommon.go, and every suite's metric helpers live in metrics.go.
 package bench
 
 import (

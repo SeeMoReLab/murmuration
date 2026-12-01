@@ -1,0 +1,16 @@
+analyze: 1000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (1000 rounds)
+  consensus_success     : 1000/1000  (100.0%)
+  answer_correct (mean) : 88.1%  [over 1000 committed, gold-known]
+  single-model, same set: mean 88.1%  best 88.1%  [1 honest node(s), committed rounds only]
+  single-model, all     : mean 88.1%  best 88.1%  [all 1000 gold-known rounds]
+  consensus coverage    : 1000/1000  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=0.881  R=1.000  F1=0.937
+    confusion            : TP=881 FP=119 FN=0 TN=0
+  latency (mean)        : total 1080ms  =  propose 0ms + phase1 0ms + phase2 0ms + protocol 0ms + 1080ms other
+  llm calls (critical)  : generate 1080ms  (no judge)
+  throughput            : 46.22 rounds/s over 21.6s, first send → last reply   (protocol 0.0% of latency; non-inference 0.0%)
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 1080ms  p50 970ms  p95 1956ms  max 6675ms  [1000]
+

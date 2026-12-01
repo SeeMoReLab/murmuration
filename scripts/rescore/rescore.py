@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rescore the committed Attest (verification) answers of LLM runs offline, as the paper counts them.
 
-  python3 -I scripts/rescore/rescore.py [--misses] [--sets DIR]... [PATH ...]
+  python3 -I scripts/rescore/rescore.py [--misses] [--wrong-list FILE] [--sets DIR]... [PATH ...]
 
 The protocol accepts an Attest answer only if the validators' matcher does; the paper also counts an answer as
 correct when it is equivalent to the gold in another form ("four teams" for "four", 9/5 for 1.8, LaTeX
@@ -22,7 +22,10 @@ goes through `go run ./scripts/rescore` (main.go). Per run, the share of committ
 and the same per benchmark.
 
 --misses lists every answer still wrong after the extended rules, once per (task, answer), for review.
+--wrong-list FILE writes a CSV of every committed Attest answer that strict scoring counts wrong, one row per run
+and task: the answer, its gold, the final verdict and the rule or review that reached it.
 """
+import csv
 import argparse
 import glob
 import json
@@ -71,11 +74,44 @@ HAND = {
     "squad-008906": (["g3p", "glyceraldehyde3phosphate"],
                      "defensible: G3P is the Calvin cycle's sugar output; the gold is the fixation step's immediate "
                      "product ('The result is unstable six-carbon molecules')"),
+    # the single-benchmark runs (Table 1), reviewed by hand
+    "squad-003565": (["dioxygeno"], "the same answer in other words"),
+    "squad-004481": (["combandcarry"], "the same answer in other words"),
+    "squad-007353": (["competitionamongstemployers"], "the same answer in other words"),
+    "squad-008382": (["queuing"], "the same answer in other words"),
+    "squad-008880": (["totakeshelterbehindeachotherorspreadout"], "the same answer in other words"),
+    "squad-003298": (["charlesrichard"], "right where the gold is wrong"),
+    "squad-004836": (["virtualcallsystem"], "right where the gold is wrong"),
+    "squad-009284": (["waalandpannerdenskanaal"], "right where the gold is wrong"),
+    "squad-003528": (["calciumcarbonate"], "a fair reading of the question"),
+    "squad-007448": (["theownersofthiscapitalhavingmorewealth"], "a fair reading of the question"),
+    "squad-008859": (["atpenergybeingwastedandco2beingreleased"], "a fair reading of the question"),
+    "squad-009892": (["almostbringingthecompanyintobankruptcy"], "a fair reading of the question"),
+    "math-002161": (["leftfrac345right"], "the gold in another form"),
+    "math-001765": (["boxed270004500picubiccentimeters"], "the gold in another form, with its unit"),
+    "math-003192": (["7left7360000000right"], "the gold 7, followed by the number it counts the digits of"),
+    "math-004680": (["dreflectionaboutthelineyx"], "the gold choice (D), with its text"),
+    "math-004188": (["202x"], "the gold in another order"),
+    "math-002895": (["df05"], "the gold choice D, with its text"),
+    "math-002951": (["f1xdfrac11x5x2"], "the gold, as f^{-1}(x) = …"),
+    "math-003526": (["saturday"], "the gold without its \\mbox wrapper"),
 }
-# Reviewed and left wrong: math-001450 '2' (the minimum is f(2) = 1); squad-002553 'a new element' (echoes the
-# question; the element is violence); squad-002065 'teaching and also to non-teaching posts' (posts, not who: new
-# entrants); gsm8k_platinum-000536 '318' (Alex needs a seat too: 319); gsm8k_platinum-000929 '139' (compounds the 5%;
-# the problem adds 5% of the original price each year: 138).
+# sample_id → why an answer the review left wrong is wrong (any answer of that task no rule or review accepts)
+REVIEWED_WRONG = {
+    "math-001450": "the minimum is f(2) = 1",
+    "math-003040": "the answer is -4",
+    "squad-002553": "echoes the question; the element is violence",
+    "squad-002065": "posts, not who: new entrants",
+    "squad-001053": "not the passage's answer",
+    "squad-008429": "not the passage's answer",
+    "squad-009356": "not the passage's answer",
+    "squad-010505": "not the passage's answer",
+    "gsm8k_platinum-000536": "Alex needs a seat too: 319",
+    "gsm8k_platinum-000929": "compounds the 5%; the problem adds 5% of the original price each year: 138",
+    "gsm8k_platinum-000258": "a model error",
+    "gsm8k_platinum-000947": "a model error",
+    "gsm8k_platinum-000978": "a model error",
+}
 
 
 def strip_latex(s):
@@ -211,6 +247,15 @@ def run_files(paths):
                     yield os.path.abspath(os.path.join(d, f))
 
 
+def question_of(prompt):
+    """The task's question from its prompt: squad's 'Question:' line (without the passage), or the 'Problem:'."""
+    m = re.search(r"\n\nQuestion: (.*?)(\n\n|$)", prompt, re.S)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"\n\nProblem: (.*)", prompt, re.S)
+    return (m.group(1) if m else prompt).strip()
+
+
 def collect(paths, set_dirs):
     out, cache = [], {}
     for f in run_files(paths):
@@ -239,9 +284,25 @@ def collect(paths, set_dirs):
             t = tasks.get(r.get("task_id"))
             if t is None or t["type"] != "verification" or not r.get("success"):
                 continue
-            out.append({"run": label, "sid": t["sample_id"], "bench": t["source_benchmark"],
+            out.append({"run": label, "task": r.get("task_id"), "q": question_of(t.get("prompt", "")),
+                        "sid": t["sample_id"], "bench": t["source_benchmark"],
                         "dataset": t["dataset"], "a": r.get("answer") or "", "golds": t["gold"]})
     return out
+
+
+PAPER_PLACES = [  # run name fragment → where the paper reports the run
+    ("solo_", "Table 2: single agent"), ("exp2.1_gsm8k", "Table 1"), ("exp2.1_squad", "Table 1"),
+    ("exp2.1_math", "Table 1"), ("exp1_", "Figure 2: baseline (7.3)"),
+    ("exp2.1_verification", "Figure 2, Table 2: Attest only (7.4)"), ("exp3.", "Figure 2: load share (7.5)"),
+    ("exp4.", "Figure 2: network size (7.6)"), ("exp5_geo", "Figure 2: four US regions (7.7)"),
+    ("exp5_region", "Figure 2: zones of one region (7.7)"), ("exp6.1", "Figure 2: non-responsive node (7.8)"),
+    ("exp6.2", "Figure 2: solution attacks (7.8)"), ("exp6.3", "Figure 2: protocol attacks (7.8)"),
+]
+
+
+def paper_place(run):
+    name = run.split("/")[-1]
+    return next((p for frag, p in PAPER_PLACES if frag in name), "")
 
 
 def main():
@@ -250,6 +311,8 @@ def main():
                     "(default: experiments/LLM_run_*/ and experiments/LLM_solo*/)")
     ap.add_argument("--sets", action="append", default=[], help="another folder holding the runs' test sets")
     ap.add_argument("--misses", action="store_true", help="list every answer still wrong after the extended rules")
+    ap.add_argument("--wrong-list", metavar="FILE", help="write a CSV of every answer strict scoring counts wrong, "
+                    "with its gold, final verdict and how it was reached")
     args = ap.parse_args()
     paths = args.paths or sorted(glob.glob(os.path.join(EXP, "LLM_run_*")) + glob.glob(os.path.join(EXP, "LLM_solo*")))
     its = collect(paths, [os.path.abspath(d) for d in args.sets] + SET_DIRS)
@@ -261,16 +324,30 @@ def main():
     flags = [l.split() for l in p.stdout.split("\n") if l.strip()]
     agg = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0, 0]))  # run → bench → n, strict, non-strict, ext, hand
     misses = {}
+    wrong_rows = []
     for it, (strict, same) in zip(its, flags):
         st = strict == "true"
         ns = st or same == "true"
         ext = ns
+        how = "non-strict: the protocol's matcher (validator.SameAnswer) accepts it as the gold"
         if not ext and it["dataset"] in ("math", "gsm8k"):
-            golds = it["golds"] + GOLD_EXTRA.get(it["sid"], ([], ""))[0]
-            ext = any(math_equal(it["a"], g) for g in golds)
+            ext = any(math_equal(it["a"], g) for g in it["golds"])
+            how = "extended: the gold's value once LaTeX, fraction forms, units and separators are normalized"
+            if not ext and any(math_equal(it["a"], g) for g in GOLD_EXTRA.get(it["sid"], ([], ""))[0]):
+                ext = True
+                how = "extended: an answer the gold leaves out but the problem admits — " + GOLD_EXTRA[it["sid"]][1]
         if not ext and it["dataset"] == "squad":
             ext = any(squad_if_not(it["a"], g) for g in it["golds"])
+            how = "extended: 'if not X' contains the gold X"
         hand = ext or any(h in norm(it["a"]) for h in HAND.get(it["sid"], ([], ""))[0])
+        if not ext and hand:
+            how = "hand review: " + HAND[it["sid"]][1]
+        if not hand:
+            how = "wrong after review: " + REVIEWED_WRONG.get(it["sid"], "no rule or review accepts it")
+        if not st:
+            wrong_rows.append({"run": it["run"], "task_id": it["task"], "sample_id": it["sid"],
+                               "benchmark": it["bench"], "answer": it["a"], "gold": " | ".join(it["golds"]),
+                               "verdict": "correct" if hand else "wrong", "how": how, "question": it["q"]})
         if not ext:
             misses.setdefault((it["sid"], it["a"]), (it["golds"], set()))[1].add(it["run"].split("/")[0])
         for b in (it["bench"], "ALL"):
@@ -286,6 +363,19 @@ def main():
                f"extended {100 * r[3] / r[0]:5.1f}  hand {100 * r[4] / r[0]:5.1f}"
         per = "  ".join(f"{b} {agg[run][b][4]}/{agg[run][b][0]}" for b in sorted(agg[run]) if b != "ALL")
         print(line + "   | hand per benchmark: " + per)
+    if args.wrong_list:
+        for r in wrong_rows:
+            r["paper"] = paper_place(r["run"])
+            for k in ("answer", "gold", "question"):  # one line per row: line breaks become spaces
+                r[k] = re.sub(r"\s*\n\s*", " ", r[k]).strip()
+                if r[k][:1] in "=+-@":  # a leading space keeps spreadsheets from reading "-2,1" as a formula
+                    r[k] = " " + r[k]
+        with open(args.wrong_list, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["paper", "run", "task_id", "sample_id", "benchmark", "answer", "gold",
+                                               "verdict", "how", "question"])
+            w.writeheader()
+            w.writerows(sorted(wrong_rows, key=lambda r: (r["run"], r["task_id"] or 0)))
+        print(f"\nwrote {len(wrong_rows)} strict misses to {args.wrong_list}")
     if args.misses:
         print(f"\n{len(misses)} (task, answer) still wrong after the extended rules:")
         for (sid, a), (golds, runs) in sorted(misses.items()):

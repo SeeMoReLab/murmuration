@@ -1,0 +1,50 @@
+analyze: 1000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (1000 rounds)
+  consensus_success     : 1000/1000  (100.0%)
+  answer_correct (mean) : 92.6%  [over 500 committed, gold-known]
+  single-model, same set: mean 92.6%  best 100.0%  [10 honest node(s), committed rounds only]
+  single-model, all     : mean 92.6%  best 100.0%  [all 500 gold-known rounds]
+  consensus coverage    : 500/500  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=0.926  R=1.000  F1=0.962
+    confusion            : TP=463 FP=37 FN=0 TN=0
+  ranking exclusion     : 239/1000  (23.9%) of rounds lost ≥1 node's ranking
+  candidate_exclusion   : 132/500  (26.4%) of rounds lost ≥1 node's answer  [node 1 9%, node 7 9%, node 5 7%, node 9 4%, node 3 2%, node 4 2%, node 0 1%, node 8 1%, node 6 1%, node 2 0%]
+  latency (mean)        : total 9582ms  =  propose 637ms + phase1 2539ms + phase2 5715ms + protocol 638ms + 53ms other (incl. failover: direct attempt + t_retry waits)
+  llm calls (critical)  : generate 4077ms + judge 5715ms = 9792ms  (judge is 58% of inference)
+  throughput            : 12.32 rounds/s over 81.2s, first send → last reply   (protocol 6.7% of latency; non-inference -2.2%)
+  time split (mean)     : total 9582ms = LLM gen 3458ms (36.1%) + LLM judge 4619ms (48.2%) + protocol 1505ms (15.7%)  [critical path, 1000 requests]
+    protocol            : network 0ms + waits 1450ms + compute 2ms + outside phases 54ms
+    protocol, exact     : 1504.938ms = waits 1450.166ms + compute 2.271ms + outside phases 53.241ms  (LLM gen 3458.456ms, judge 4619.398ms; 1000 requests)
+    outside phases      : failed attempts 39ms + between attempts 12ms + rest 2ms  (mean per request, 1000 requests with an attempt log)
+    failed attempts     : 6 in 3 requests (rejected 4, other 1, timeout 1), mean 6482ms each; 16950ms lost per request with one (failed + between)
+    direct              : LLM 84.7% / protocol 15.3%  (mean total 9547ms, 998)
+    failed over         : LLM 10.2% / protocol 89.8%  (mean total 27260ms, 2)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    propose             :    500     1274     1274        0        0        0          0.030ms  local 100%
+    prepare             :    500     5078     4366        0      710        1          1.238ms  all 85%, grace 14%, own 0%, quorum 1%
+    select              :    250        0        0        0        0        0          0.074ms  local 100%
+    rank                :    250    22861    18477        0     4380        4          3.351ms  all 5%, grace 88%, own 2%, quorum 5%
+    aggregate           :    250        0        0        0        0        0          0.018ms  local 100%
+    accept              :    750      851      850        0        0        1          1.035ms  quorum 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 1881  judge 7315  critical 8.2%  resp [prepare 2655, rank 7294, accept 727]
+    node 1              : gen 2185  judge 22496  critical 11.4%  resp [prepare 3108, rank 11980, accept 874]
+    node 2              : gen 1636  judge 3887  critical 6.0%  resp [prepare 2242, rank 3848, accept 619]
+    node 3              : gen 2258  judge 20037  critical 13.4%  resp [prepare 3289, rank 17989, accept 874]
+    node 4              : gen 1896  judge 11167  critical 9.8%  resp [prepare 2791, rank 10978, accept 701]
+    node 5              : gen 2263  judge 18830  critical 13.4%  resp [prepare 3076, rank 17306, accept 861]
+    node 6              : gen 1792  judge 7200  critical 6.7%  resp [prepare 2610, rank 7186, accept 680]
+    node 7              : gen 2311  judge 19567  critical 13.7%  resp [prepare 3210, rank 17316, accept 851]
+    node 8              : gen 1520  judge 3774  critical 4.8%  resp [prepare 2206, rank 3753, accept 564]
+    node 9              : gen 2068  judge 18865  critical 12.8%  resp [prepare 2767, rank 17130, accept 864]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 9582ms  p50 3059ms  p95 33410ms  max 62913ms  [1000]
+    direct              : mean 9547ms  p50 3050ms  p95 33410ms  max 62913ms  [998]
+    failed over         : mean 27260ms  p50 8890ms  p95 45629ms  max 45629ms  [2]
+  failover (§6)         : 2 / 1000 requests failed over (0.2%)
+    direct              : 998/998  (100.0%) committed
+    failed over         : 2/2  (100.0%) recovered
+    designated 4 → 5   : 1
+    designated 7 → 7   : 1
+

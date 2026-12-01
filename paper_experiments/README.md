@@ -187,6 +187,12 @@ Each `SIZES` entry is one run, `n:interval:epoch lag:checkpoint grace ms:offered
 The burst is a whole number, so the rate moves in steps of 50 req/s: a rate that isn't a multiple of 50 runs at the
 multiple below it (3520 req/s runs at 3500).
 
+**Throughput** in Tables 3 and 4 is the steady throughput, as the paper defines it (Section 7.9): the requests
+completed between the 10% and 90% completions, divided by the time between those two completions, each request
+completing at its send time plus its latency. This leaves out the ramp-up at the start and the drain of the requests
+still in flight at the end. Each run's summary prints it as `steady`, beside `samples/s` on the `wall_time` line,
+which is the whole-run rate (every request over the whole run, a little lower); the paper uses `steady`.
+
 The script writes these settings into the config it deploys, built from `cluster_config/config.n<N>.yaml`. Several
 entries in one `SIZES`, separated by spaces, run one after another, each on its own VMs. The four scalability
 entries are also the scripts' default `SIZES`. Each size needs its own test set from step 3 (`n<N>_exp1.jsonl` and
@@ -235,8 +241,8 @@ NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 \
 ## Configs
 
 `configs/` holds the cluster configuration each paper run used, with the timeouts the paper states (Sections 7.1,
-7.2 and 7.6): Attest 20 s and Compete 60 s at the nodes (Table 1: 40 s and 150 s), and Deliberate 70 s at the client
-(100 s at N = 7, 10 and 13). Each client's timer is 1 s longer than the nodes' timeout. In the Table 1 configs, the
+7.2 and 7.6), given as the client's timeout: Attest 21 s, Compete 61 s and Deliberate 70 s (Table 1: Attest 41 s and
+Compete 151 s; Deliberate 100 s at N = 7, 10 and 13). In the Table 1 configs, the
 timeouts of the types a run never sends differ from the paper's runs. The node addresses in the configs are the
 paper's VMs; `scripts/deploy/gen_config.sh` replaces them with the new VMs' and keeps every other setting.
 
@@ -251,6 +257,6 @@ paper's VMs; `scripts/deploy/gen_config.sh` replaces them with the new VMs' and 
 | `byz_node3_solution_exact.yaml`, `byz_node3_protocol.yaml` | the attacks of keys 6.2e and 6.3 |
 
 `cluster_config/config.llm.n<N>.yaml` are the current LLM configs for new runs. They have the paper's timeouts
-(Deliberate: 69 s at the nodes and 70 s at the client for N = 4, 99 s and 100 s for N = 7, 10 and 13), but other
+(client: Attest 21 s, Compete 61 s, Deliberate 70 s for N = 4 and 100 s for N = 7, 10 and 13), but other
 checkpoint intervals and epoch lags (e.g. interval 100 instead of 80 at N = 4), so use `configs/` to reproduce the
 paper.

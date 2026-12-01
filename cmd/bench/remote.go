@@ -730,6 +730,7 @@ type runSummary struct {
 	total, success, decided, failedOver, failoverOK, refused int
 	stopped                                                  int // cancelled at -stop-after
 	lat                                                      map[string][]int64
+	done                                                     []int64 // committed requests' completions (send + latency), ms
 	metricSum                                                map[string]map[string]float64
 	dsSuccess, dsDecided, catSuccess, catDecided             map[string]int
 	datasets                                                 map[string]bool
@@ -767,6 +768,7 @@ func (s *runSummary) add(j job, rec runlog.Round, answer string) {
 	}
 	if rec.Success {
 		s.success++
+		s.done = append(s.done, rec.SentAtMs+rec.TotalMs)
 		s.dsSuccess[j.ds.Name()]++
 		s.catSuccess[j.category]++
 		var scores map[string]float64
@@ -825,6 +827,7 @@ func (s *runSummary) print(cl *cluster, byzRates map[int32]*node.ByzantineConfig
 	}
 	fmt.Printf("  wall_time         : %.1fs  (%d client drivers, %s, %.2f samples/s)\n",
 		wall.Seconds(), len(metas), pacingLabel, float64(s.total)/wall.Seconds())
+	printSteady(s.done, len(s.lat["all"]))
 	printSigChecks(cl, s.total)
 	printNodeRSS(cl)
 	printNodeGC(cl)

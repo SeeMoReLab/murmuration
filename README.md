@@ -25,7 +25,7 @@ n4 is node 3 (`paper_experiments/configs/byz_node3_*.yaml`).
 |---|---|
 | `config.yaml` | n = 4 on Gemini / Groq: the default `-config` of the binaries, the Makefile and the tests |
 | `config.llm.n{4,7,10,13}.yaml` | GPT-6 Luna and DeepSeek V4.1 Flash nodes, the paper's models (to reproduce the paper, use `paper_experiments/configs/`) |
-| `config.llm_sel150.n4.yaml` | `config.llm.n4.yaml` with the single-benchmark runs' timeouts (Attest 40 s, Compete 150 s) |
+| `config.llm_sel150.n4.yaml` | `config.llm.n4.yaml` with the single-benchmark runs' timeouts (client: Attest 41 s, Compete 151 s) |
 | `config.n{4,7,10,13}.yaml` | mock-LLM clusters for the runs without LLMs |
 
 ## Build and test

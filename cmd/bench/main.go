@@ -516,6 +516,7 @@ func runJobs(jobs []job, cl *cluster, cfg *config.Config, byzMap map[string]stri
 	// decided request, and per case: failures and Byzantine behavior are part
 	// of what is measured, so none is left out.
 	lat := map[string][]int64{}
+	var completedAt []int64 // each committed request's completion: its send time + latency, ms
 	// Per dataset: metric names collide across suites (gsm8k's "em" is not
 	// squad's), so metrics are summed and averaged within one dataset only.
 	metricSum := map[string]map[string]float64{}
@@ -721,6 +722,7 @@ func runJobs(jobs []job, cl *cluster, cfg *config.Config, byzMap map[string]stri
 		default:
 			decided++
 			consensusSuccess++
+			completedAt = append(completedAt, r.sentAt.Milliseconds()+res.TotalMs)
 			dsDecided[j.ds.Name()]++
 			dsSuccess[j.ds.Name()]++
 			catDecided[j.category]++
@@ -822,6 +824,7 @@ func runJobs(jobs []job, cl *cluster, cfg *config.Config, byzMap map[string]stri
 	runStops.cutOff, runStops.unsent = cutOff, unsent
 	fmt.Printf("  wall_time         : %.1fs  (batch=%s, %s, %.2f samples/s)\n",
 		elapsed.Seconds(), batchLabel(batch), pace, float64(total-unsent)/elapsed.Seconds()) // jobs never sent (-stop-after) took no time
+	printSteady(completedAt, len(lat["all"]))
 	if gate != nil {
 		fmt.Printf("  in flight         : at most %d at once (window %d × %d)\n", gate.peakInFlight(), pace.window, pace.burst)
 	}
@@ -881,6 +884,25 @@ func printLatencyCases(lat map[string][]int64, byz bool) {
 				fmt.Printf("    %-15s : %s\n", c, latencyStats(lat[c]))
 			}
 		}
+	}
+}
+
+// printSteady prints the steady throughput: the requests completed between the
+// 10% and 90% completions, over the time between those two completions (each
+// committed request completing at its send time + latency). It leaves out the
+// ramp-up and the drain of the requests still in flight at the end; the paper's
+// tables report it (scripts/steady_throughput.py computes it from a JSONL).
+// done: the committed requests' completions in ms; n: every decided request.
+func printSteady(done []int64, n int) {
+	lo, hi := n/10, n*9/10
+	if lo < 1 || len(done) < hi {
+		return
+	}
+	d := append([]int64(nil), done...)
+	sort.Slice(d, func(i, j int) bool { return d[i] < d[j] })
+	if span := d[hi-1] - d[lo-1]; span > 0 {
+		fmt.Printf("  steady            : %.2f samples/s  (requests completed between the 10%% and 90%% completions, over the time between them)\n",
+			float64(hi-lo)/(float64(span)/1000))
 	}
 }
 

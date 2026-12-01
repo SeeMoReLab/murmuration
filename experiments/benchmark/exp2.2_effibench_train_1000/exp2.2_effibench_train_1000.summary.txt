@@ -1,0 +1,38 @@
+bench
+  testset      = exp2.2_effibench_train_1000.jsonl (1000 tasks)
+    efficiency/effibench         1000
+  types        = selection 1000
+  clients      = client-0→node 0: 250, client-1→node 1: 250, client-2→node 2: 250, client-3→node 3: 250
+  validator    = per task (its dataset's)
+  reputation   = ranking weights R = PR + SQ (γ=0.90 δ=0.90 λ=0.90 μ=0.90 T=50 PR∈[0.10,3.00] SQ∈[0.10,3.00])
+  simulation   = mock LLM: none
+
+merge: 1000 records from 1 client file(s), 4 node dump(s) → exp2.2_effibench_train_1000.jsonl
+
+─── summary ──────────────────────────────────────────
+  consensus_success : 1000 / 1000  (100.0%)
+  failed_over       : 1 / 1000 — direct attempt gave no verified reply, client broadcast; 1 recovered
+  latency           : end-to-end, every decided request counted
+    all             : mean 7557ms  p50 4173ms  p95 25472ms  max 172186ms  [1000]
+    direct          : mean 7392ms  p50 4173ms  p95 25472ms  max 134229ms  [999]
+    failed over     : mean 172186ms  p50 172186ms  p95 172186ms  max 172186ms  [1]
+  wall_time         : 177.0s  (1 client drivers, bursts of 1 every 20ms, 5.65 samples/s)
+  steady            : 34.36 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  signature checks  : 33.3 per request run, 19.6 skipped (37.1% of 52.9)
+                      + 6.7 reply-proof checks per request (clients, relays) = 39.9 run in all
+  node peak RSS (MB):  n0 73  n1 106  n2 71  n3 102
+  node GC (%CPU/cycles):  n0 5.0%/26  n1 4.0%/21  n2 4.5%/26  n3 4.0%/21  [GOGC 100, no GOMEMLIMIT]
+  pass (avg)        : 0.00%  [over 1000 successes]
+
+─── messages (encoded bytes, sender side) ─────────────
+  protocol §4       : 1000 requests, mean 24.5 KB/request (p95 35.5 KB), 17.9 msgs/request, 24.5 MB total
+  by kind           : ACCEPT 9.6 MB, ACCEPTED 0.6 MB, COMMIT 2.4 MB, COMMIT_ACK 0.0 MB, PREPARE 9.9 MB, PREPARED 2.0 MB
+  relay / fetch / client : 0.0 / 0.1 / 6.7 MB
+
+─── checkpoints (per stable epoch) ────────────────────
+  epoch mismatches  : 0 refusals (epoch_lag 6) — verification 0, selection 0, ranking 0
+  epochs            : 12 (interval 80 sequences each)
+  time (ms)         : total mean 64 p95 97 — reports 49, agreement 2; GS_e compute 0 per node on the epoch's path, 0 in the background
+  sizes             : report 13.7 KB, epoch record 0.8 KB (mean); 2.0 MB of §5 messages in all
+  leader's CQ       : 35 replica checks — D(CQ) matched 35 (100.0%), totals ready before E-PRE-PREPARE 35; 0 reports fetched to fill records in
+  slot    reports   : 0 disputed instances, 0 evidence items asked, 0 unbacked rows, 0.0 KB inline evidence

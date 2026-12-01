@@ -1,0 +1,25 @@
+analyze: 1000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (1000 rounds)
+  consensus_success     : 1000/1000  (100.0%)
+  ranking exclusion     : 434/1000  (43.4%) of rounds lost ≥1 node's ranking
+  candidate_exclusion   : 73/1000  (7.3%) of rounds lost ≥1 node's answer  [node 0 6%, node 2 0%, node 1 0%]
+  latency (mean)        : total 11700ms  =  propose 0ms + phase1 2624ms + phase2 9075ms + protocol 0ms + 2ms other
+  llm calls (critical)  : generate 2728ms + judge 9074ms = 11802ms  (judge is 77% of inference)
+  throughput            : 18.06 rounds/s over 55.4s, first send → last reply   (protocol 0.0% of latency; non-inference -0.9%)
+  time split (mean)     : total 11700ms = LLM gen 2258ms (19.3%) + LLM judge 6904ms (59.0%) + protocol 2539ms (21.7%)  [critical path, 1000 requests]
+    protocol            : network 0ms + waits 2535ms + compute 2ms + outside phases 2ms
+    protocol, exact     : 2538.148ms = waits 2535.259ms + compute 1.468ms + outside phases 1.420ms  (LLM gen 2258.597ms, judge 6904.076ms; 1000 requests)
+    outside phases      : failed attempts 0ms + between attempts 0ms + rest 1ms  (mean per request, 1000 requests with an attempt log)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    prepare             :   1000     2624     2258        0      365        1          0.626ms  all 68%, grace 7%, own 25%
+    rank                :   1000     9075     6904        0     2170        1          0.834ms  all 43%, grace 43%, own 13%
+    aggregate           :   1000        0        0        0        0        0          0.007ms  local 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 2018  judge 4319  critical 34.1%  resp [prepare 1998, rank 4152]
+    node 1              : gen 1721  judge 8175  critical 29.0%  resp [prepare 1755, rank 6278]
+    node 2              : gen 1608  judge 2624  critical 12.4%  resp [prepare 1583, rank 2589]
+    node 3              : gen 1547  judge 5611  critical 24.4%  resp [prepare 1542, rank 5291]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 11700ms  p50 11063ms  p95 19973ms  max 44403ms  [1000]
+

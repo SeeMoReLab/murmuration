@@ -1,0 +1,29 @@
+solo (no consensus)
+  agent        = node 3 (deepseek/deepseek-flash, params map[reasoning_effort:low thinking:map[type:enabled]])
+  testset      = datasets/final_LLM_run_datasets/benchmark_mix/exp2.1_verification.jsonl
+  jobs         = 1000
+  pacing       = bursts of 1 every 20ms, batch=unlimited
+  signatures   = client signs each REQUEST, agent checks it and signs its reply (REPLY/solo), client checks the reply
+  timeout      = none (each request waits for its answer; -stop-after still ends the run)
+
+  out          = experiments/LLM_solo/runs/solo_exp2.1_verification_n4_node3.jsonl (per-request JSONL)
+
+
+─── solo summary ─────────────────────────────────────
+  all               : answered 1000 / 1000 (100.0%)  correct 929 / 1000 (92.9%)  [a failed request counts as wrong]
+  latency           : end-to-end, every decided request counted
+    all             : mean 1253ms  p50 1094ms  p95 2030ms  max 9691ms  [1000]
+  time split        : end-to-end client latency = LLM generation + compute (mean / p50 / p95; each part's own percentiles)
+    all             : total 1253.6 / 1094.6 / 2031.0 ms = LLM gen 1253.5 / 1094.5 / 2030.8 ms + compute 0.158 / 0.155 / 0.174 ms  [1000]
+    verification    : total 1253.6 / 1094.6 / 2031.0 ms = LLM gen 1253.5 / 1094.5 / 2030.8 ms + compute 0.158 / 0.155 / 0.174 ms  [1000]
+                      compute = the agent's check of the client's signature, its reply signature, the client's check of it
+  wall_time         : 28.0s  (35.72 requests/s)
+  steady            : 49.46 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  by dataset:
+    gsm8k                  : answered 334 / 334 (100.0%)  correct 334 / 334 (100.0%)
+      em (avg)          : 100.00%  [over 334 successes]
+    math                   : answered 333 / 333 (100.0%)  correct 314 / 333 (94.3%)
+      em (avg)          : 94.29%  [over 333 successes]
+    squad                  : answered 333 / 333 (100.0%)  correct 281 / 333 (84.4%)
+      em (avg)          : 84.38%  [over 333 successes]
+      f1 (avg)          : 93.95%  [over 333 successes]

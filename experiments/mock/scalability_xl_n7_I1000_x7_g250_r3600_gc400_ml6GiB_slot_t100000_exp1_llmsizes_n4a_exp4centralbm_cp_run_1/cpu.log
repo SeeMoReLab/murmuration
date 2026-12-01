@@ -1,0 +1,369 @@
+12:34:57   node0          not running
+12:34:57   node1          not running
+12:34:57   node2          not running
+12:34:57   node3          not running
+12:34:57   node4          not running
+12:34:57   node5          not running
+12:34:57   node6          not running
+12:34:57   client0+2+4+6  not running
+12:34:57   client1+3+5    not running
+12:34:59   node0               103%     308MB     25.7%      672/7942MB
+12:34:59   node1          not running
+12:34:59   node2          not running
+12:34:59   node3          not running
+12:34:59   node4          not running
+12:34:59   node5          not running
+12:34:59   node6          not running
+12:34:59   client0+2+4+6  not running
+12:34:59   client1+3+5    not running
+12:35:02   node0                11%     614MB      5.9%      976/7942MB
+12:35:02   node1              37.6%     655MB     12.4%     1015/7942MB
+12:35:02   node2                35%     618MB     10.5%      976/7942MB
+12:35:02   node3              67.3%     647MB     17.8%     1015/7942MB
+12:35:02   node4                92%     618MB     23.2%      977/7942MB
+12:35:02   node5               105%     649MB     26.1%     1015/7942MB
+12:35:02   node6               105%     648MB     26.5%     1017/7942MB
+12:35:02   client0+2+4+6  not running
+12:35:02   client1+3+5    not running
+12:35:04   node0                 1%     614MB      0.2%      979/7942MB
+12:35:04   node1                 1%     655MB      0.2%     1015/7942MB
+12:35:04   node2                 0%     618MB      0.7%      979/7942MB
+12:35:04   node3                 1%     647MB      0.2%     1017/7942MB
+12:35:04   node4                 0%     618MB      100%      979/7942MB
+12:35:04   node5                 0%     649MB      0.2%     1019/7942MB
+12:35:04   node6                 0%     648MB      0.6%     1018/7942MB
+12:35:04   client0+2+4+6  not running
+12:35:04   client1+3+5    not running
+12:35:07   node0                 0%     614MB      0.2%      980/7942MB
+12:35:07   node1                 0%     655MB      0.2%     1017/7942MB
+12:35:07   node2                 1%     618MB      100%      980/7942MB
+12:35:07   node3                 0%     647MB      0.4%     1022/7942MB
+12:35:07   node4                 0%     618MB      0.6%      979/7942MB
+12:35:07   node5                 1%     649MB      0.2%     1022/7942MB
+12:35:07   node6                 0%     648MB      100%     1019/7942MB
+12:35:07   client0+2+4+6       106%     308MB     26.9%      695/7942MB
+12:35:07   client1+3+5         106%     261MB     26.7%      625/7942MB
+12:35:09   node0                 0%     614MB       12%      980/7942MB
+12:35:09   node1                 1%     655MB      100%     1019/7942MB
+12:35:09   node2                 0%     618MB      0.2%      981/7942MB
+12:35:09   node3                 0%     647MB      100%     1022/7942MB
+12:35:09   node4                 1%     618MB      100%      980/7942MB
+12:35:09   node5                 0%     649MB      100%     1022/7942MB
+12:35:09   node6                 1%     648MB      100%     1019/7942MB
+12:35:09   client0+2+4+6         0%     423MB      100%      806/7942MB
+12:35:09   client1+3+5          11%     402MB      6.3%      769/7942MB
+12:35:12   node0                 0%     614MB      100%      981/7942MB
+12:35:12   node1                 1%     655MB      0.2%     1020/7942MB
+12:35:12   node2                 0%     618MB      0.2%      981/7942MB
+12:35:12   node3                 1%     647MB      0.2%     1019/7942MB
+12:35:12   node4                 1%     618MB      100%      981/7942MB
+12:35:12   node5                 0%     649MB      0.4%     1023/7942MB
+12:35:12   node6                 1%     648MB      0.2%     1020/7942MB
+12:35:12   client0+2+4+6         0%     423MB      100%      807/7942MB
+12:35:12   client1+3+5           0%     402MB      100%      771/7942MB
+12:35:14   node0                 0%     614MB      0.4%      986/7942MB
+12:35:14   node1                 0%     655MB      0.2%     1020/7942MB
+12:35:14   node2                 0%     618MB      0.2%      985/7942MB
+12:35:14   node3                 1%     647MB      100%     1019/7942MB
+12:35:14   node4                 1%     618MB      0.2%      981/7942MB
+12:35:14   node5                 1%     649MB      100%     1029/7942MB
+12:35:14   node6                 0%     648MB      100%     1020/7942MB
+12:35:14   client0+2+4+6         0%     423MB      100%      811/7942MB
+12:35:14   client1+3+5           0%     402MB      100%      772/7942MB
+12:35:17   node0                 1%     614MB      0.2%      986/7942MB
+12:35:17   node1                 0%     655MB      0.2%     1020/7942MB
+12:35:17   node2                 1%     618MB      100%      987/7942MB
+12:35:17   node3                 1%     647MB      100%     1023/7942MB
+12:35:17   node4                 0%     618MB      100%      981/7942MB
+12:35:17   node5                 0%     649MB      0.4%     1028/7942MB
+12:35:17   node6                 1%     648MB      100%     1020/7942MB
+12:35:17   client0+2+4+6         0%     423MB      0.2%      811/7942MB
+12:35:17   client1+3+5           0%     402MB      0.2%      772/7942MB
+12:35:19   node0                 0%     614MB      0.2%      987/7942MB
+12:35:19   node1                 0%     655MB      100%     1020/7942MB
+12:35:19   node2                 0%     618MB      100%      987/7942MB
+12:35:19   node3                 0%     647MB      100%     1022/7942MB
+12:35:19   node4                 0%     618MB      100%      982/7942MB
+12:35:19   node5                 0%     649MB      6.5%     1029/7942MB
+12:35:19   node6                 1%     648MB      0.2%     1020/7942MB
+12:35:19   client0+2+4+6         0%     423MB      0.2%      811/7942MB
+12:35:19   client1+3+5           0%     402MB      100%      774/7942MB
+12:35:22   node0               361%     905MB     89.9%     1273/7942MB
+12:35:22   node1               360%     913MB     90.9%     1273/7942MB
+12:35:22   node2               347%     902MB     86.2%     1269/7942MB
+12:35:22   node3               355%     911MB     89.1%     1281/7942MB
+12:35:22   node4               353%     904MB     88.7%     1268/7942MB
+12:35:22   node5               354%     919MB     88.6%     1295/7942MB
+12:35:22   node6               357%     919MB     89.4%     1286/7942MB
+12:35:22   client0+2+4+6       133%     426MB     33.8%      808/7942MB
+12:35:22   client1+3+5         100%     404MB       22%      773/7942MB
+12:35:24   node0               380%     934MB     93.9%     1309/7942MB
+12:35:24   node1               364%     950MB     90.6%     1310/7942MB
+12:35:24   node2               363%     906MB     89.4%     1271/7942MB
+12:35:24   node3               360%     972MB     89.6%     1338/7942MB
+12:35:24   node4               375%     917MB     92.7%     1280/7942MB
+12:35:24   node5               361%     947MB     89.3%     1327/7942MB
+12:35:24   node6               375%     937MB     93.6%     1312/7942MB
+12:35:24   client0+2+4+6       129%     427MB     31.5%      809/7942MB
+12:35:24   client1+3+5          97%     405MB     21.7%      773/7942MB
+12:35:27   node0               378%    1327MB       95%     1702/7942MB
+12:35:27   node1               383%    1193MB     95.8%     1558/7942MB
+12:35:27   node2               353%    1345MB     89.3%     1714/7942MB
+12:35:27   node3               373%    1218MB     93.7%     1585/7942MB
+12:35:27   node4               371%    1318MB     92.8%     1686/7942MB
+12:35:27   node5               374%    1208MB     93.8%     1587/7942MB
+12:35:27   node6             375.2%    1238MB     94.9%     1612/7942MB
+12:35:27   client0+2+4+6       145%     428MB     34.2%      814/7942MB
+12:35:27   client1+3+5         107%     423MB     23.3%      786/7942MB
+12:35:29   node0               390%    1514MB     97.2%     1886/7942MB
+12:35:29   node1               400%    1580MB      100%     1941/7942MB
+12:35:29   node2               370%    1435MB     92.5%     1809/7942MB
+12:35:29   node3               386%    1610MB     96.9%     1976/7942MB
+12:35:29   node4             376.2%    1525MB     94.8%     1884/7942MB
+12:35:29   node5               393%    1605MB     98.7%     1979/7942MB
+12:35:29   node6               397%    1642MB     99.1%     2013/7942MB
+12:35:29   client0+2+4+6       154%     428MB       38%      815/7942MB
+12:35:29   client1+3+5         115%     425MB     25.2%      790/7942MB
+12:35:32   node0               356%    2118MB       89%     2488/7942MB
+12:35:32   node1               358%    1984MB     89.5%     2356/7942MB
+12:35:32   node2               370%    2055MB     91.4%     2426/7942MB
+12:35:32   node3               350%    1954MB       88%     2318/7942MB
+12:35:32   node4               353%    2096MB       89%     2467/7942MB
+12:35:32   node5               351%    1979MB     88.1%     2357/7942MB
+12:35:32   node6               352%    1939MB     88.7%     2314/7942MB
+12:35:32   client0+2+4+6       125%     458MB     32.5%      843/7942MB
+12:35:32   client1+3+5         102%     430MB     25.5%      794/7942MB
+12:35:34   node0               392%    2229MB     97.2%     2596/7942MB
+12:35:34   node1               399%    2416MB      100%     2788/7942MB
+12:35:34   node2               373%    2056MB     92.9%     2428/7942MB
+12:35:34   node3               398%    2386MB     99.6%     2752/7942MB
+12:35:34   node4               386%    2189MB     95.9%     2546/7942MB
+12:35:34   node5               400%    2433MB      100%     2804/7942MB
+12:35:34   node6               400%    2382MB     99.8%     2752/7942MB
+12:35:34   client0+2+4+6       136%     458MB     36.2%      842/7942MB
+12:35:34   client1+3+5         109%     430MB     26.5%      795/7942MB
+12:35:37   node0             370.3%    2470MB     94.3%     2840/7942MB
+12:35:37   node1               375%    2417MB       95%     2785/7942MB
+12:35:37   node2             348.5%    2659MB       88%     3030/7942MB
+12:35:37   node3               370%    2387MB     93.1%     2751/7942MB
+12:35:37   node4               364%    2537MB     92.3%     2903/7942MB
+12:35:37   node5               365%    2434MB     92.1%     2814/7942MB
+12:35:37   node6               370%    2383MB     93.4%     2757/7942MB
+12:35:37   client0+2+4+6     142.6%     459MB     35.6%      843/7942MB
+12:35:37   client1+3+5         108%     430MB     26.1%      796/7942MB
+12:35:40   node0               395%    3239MB     99.4%     3612/7942MB
+12:35:40   node1               355%    3077MB     88.4%     3449/7942MB
+12:35:40   node2               326%    3058MB     82.2%     3424/7942MB
+12:35:40   node3               351%    3089MB       87%     3462/7942MB
+12:35:40   node4               391%    3225MB     98.3%     3592/7942MB
+12:35:40   node5               339%    3064MB       84%     3441/7942MB
+12:35:40   node6               349%    3042MB     87.1%     3416/7942MB
+12:35:40   client0+2+4+6       123%     459MB     30.1%      842/7942MB
+12:35:40   client1+3+5          87%     434MB     21.6%      796/7942MB
+12:35:43   node0               386%    3240MB       97%     3610/7942MB
+12:35:43   node1               397%    3183MB     99.6%     3555/7942MB
+12:35:43   node2               360%    3058MB     91.3%     3431/7942MB
+12:35:43   node3               377%    3177MB     95.2%     3541/7942MB
+12:35:43   node4               373%    3225MB     93.9%     3588/7942MB
+12:35:43   node5               394%    3232MB     98.7%     3614/7942MB
+12:35:43   node6               376%    3115MB     94.7%     3490/7942MB
+12:35:43   client0+2+4+6     130.7%     461MB     31.3%      848/7942MB
+12:35:43   client1+3+5         107%     434MB     25.3%      796/7942MB
+12:35:45   node0               372%    3317MB     94.3%     3693/7942MB
+12:35:45   node1               375%    3201MB       95%     3572/7942MB
+12:35:45   node2               350%    3681MB     88.5%     4049/7942MB
+12:35:45   node3               365%    3178MB     92.1%     3549/7942MB
+12:35:45   node4               362%    3390MB     91.3%     3761/7942MB
+12:35:45   node5               367%    3234MB       92%     3618/7942MB
+12:35:45   node6               369%    3185MB     92.9%     3558/7942MB
+12:35:45   client0+2+4+6     129.7%     461MB       32%      847/7942MB
+12:35:45   client1+3+5         102%     446MB     23.2%      814/7942MB
+12:35:48   node0               324%    4168MB     80.5%     4548/7942MB
+12:35:48   node1               255%    3995MB     65.6%     4377/7942MB
+12:35:48   node2               297%    4378MB     77.5%     4774/7942MB
+12:35:48   node3             238.6%    3955MB       63%     4334/7942MB
+12:35:48   node4             335.6%    4208MB     84.4%     4592/7942MB
+12:35:48   node5               242%    3925MB     63.4%     4308/7942MB
+12:35:48   node6               250%    3973MB     64.2%     4352/7942MB
+12:35:48   client0+2+4+6        80%       0MB     14.5%     7942/MB
+12:35:48   client1+3+5        86.7%       0MB     14.8%     7942/MB
+12:35:51   node0                 0%    4168MB      100%     4549/7942MB
+12:35:51   node1                 0%    3995MB      100%     4379/7942MB
+12:35:51   node2                 0%    4378MB      100%     4775/7942MB
+12:35:51   node3                 0%    3955MB      0.2%     4336/7942MB
+12:35:51   node4                 1%    4208MB      100%     4592/7942MB
+12:35:51   node5                 1%    3925MB      100%     4311/7942MB
+12:35:51   node6                 1%    3973MB      0.2%     4355/7942MB
+12:35:51   client0+2+4+6  not running
+12:35:51   client1+3+5    not running
+12:35:53   node0                 1%    4168MB      0.2%     4552/7942MB
+12:35:53   node1                 0%    3995MB      100%     4380/7942MB
+12:35:53   node2                 0%    4378MB      0.2%     4776/7942MB
+12:35:53   node3                 0%    3955MB      0.2%     4339/7942MB
+12:35:53   node4                 1%    4208MB      100%     4593/7942MB
+12:35:53   node5                 1%    3925MB      0.2%     4313/7942MB
+12:35:53   node6                 1%    3973MB      0.2%     4357/7942MB
+12:35:53   client0+2+4+6  not running
+12:35:53   client1+3+5    not running
+12:35:56   node0                 1%    4168MB      0.2%     4556/7942MB
+12:35:56   node1                 0%    3995MB      100%     4380/7942MB
+12:35:56   node2                 0%    4378MB      0.4%     4777/7942MB
+12:35:56   node3                 0%    3955MB      0.2%     4339/7942MB
+12:35:56   node4                 1%    4208MB      0.4%     4595/7942MB
+12:35:56   node5                 0%    3925MB      0.4%     4319/7942MB
+12:35:56   node6                 0%    3973MB      0.4%     4366/7942MB
+12:35:56   client0+2+4+6  not running
+12:35:56   client1+3+5    not running
+12:36:00   node0                 0%    4168MB      0.2%     4557/7942MB
+12:36:00   node1                 0%    3995MB      100%     4383/7942MB
+12:36:00   node2                 0%    4378MB      0.2%     4777/7942MB
+12:36:00   node3                 1%    3955MB      0.4%     4341/7942MB
+12:36:00   node4                 0%    4208MB      0.4%     4598/7942MB
+12:36:00   node5                 1%    3925MB      0.2%     4321/7942MB
+12:36:00   node6                 1%    3973MB      0.2%     4366/7942MB
+12:36:00   client0+2+4+6  not running
+12:36:00   client1+3+5    not running
+12:36:03   node0                 0%    4168MB      100%     4559/7942MB
+12:36:03   node1                 0%    3995MB      0.2%     4384/7942MB
+12:36:03   node2                 0%    4378MB      0.2%     4778/7942MB
+12:36:03   node3                 1%    3955MB      0.2%     4341/7942MB
+12:36:03   node4                 0%    4208MB      0.2%     4599/7942MB
+12:36:03   node5                 0%    3925MB      100%     4322/7942MB
+12:36:03   node6                 0%    3973MB      0.2%     4368/7942MB
+12:36:03   client0+2+4+6  not running
+12:36:03   client1+3+5    not running
+12:36:06   node0                 0%    4168MB      100%     4559/7942MB
+12:36:06   node1                 0%    3995MB      0.2%     4384/7942MB
+12:36:06   node2                 0%    4378MB      100%     4779/7942MB
+12:36:06   node3                 1%    3955MB      100%     4341/7942MB
+12:36:06   node4                 0%    4208MB      100%     4600/7942MB
+12:36:06   node5                 0%    3925MB      0.2%     4322/7942MB
+12:36:06   node6                 1%    3973MB      0.2%     4369/7942MB
+12:36:06   client0+2+4+6  not running
+12:36:06   client1+3+5    not running
+12:36:09   node0                 0%    4168MB      100%     4560/7942MB
+12:36:09   node1                 0%    3996MB      100%     4384/7942MB
+12:36:09   node2                 0%    4378MB      100%     4780/7942MB
+12:36:09   node3                 0%    3955MB      0.2%     4346/7942MB
+12:36:09   node4                 0%    4208MB      0.2%     4600/7942MB
+12:36:09   node5                 1%    3925MB      0.2%     4322/7942MB
+12:36:09   node6                 0%    3973MB      0.2%     4370/7942MB
+12:36:09   client0+2+4+6  not running
+12:36:09   client1+3+5    not running
+12:36:12   node0                 0%    4168MB      0.2%     4560/7942MB
+12:36:12   node1                 0%    3996MB      100%     4384/7942MB
+12:36:12   node2                 0%    4378MB      100%     4780/7942MB
+12:36:12   node3                 0%    3955MB      100%     4346/7942MB
+12:36:12   node4                 0%    4208MB      100%     4602/7942MB
+12:36:12   node5                 1%    3925MB      0.2%     4324/7942MB
+12:36:12   node6                 0%    3973MB      0.2%     4370/7942MB
+12:36:12   client0+2+4+6  not running
+12:36:12   client1+3+5    not running
+12:36:14   node0                 0%    4168MB      100%     4560/7942MB
+12:36:14   node1                 0%    3996MB      100%     4386/7942MB
+12:36:14   node2                 0%    4378MB      100%     4780/7942MB
+12:36:14   node3                 1%    3955MB      0.2%     4347/7942MB
+12:36:14   node4                 1%    4208MB      100%     4602/7942MB
+12:36:14   node5                 0%    3925MB      100%     4326/7942MB
+12:36:14   node6                 1%    3973MB      0.4%     4370/7942MB
+12:36:14   client0+2+4+6  not running
+12:36:14   client1+3+5    not running
+12:36:16   node0          not running
+12:36:16   node1          not running
+12:36:16   node2          not running
+12:36:16   node3          not running
+12:36:16   node4          not running
+12:36:16   node5          not running
+12:36:16   node6          not running
+12:36:16   client0+2+4+6  not running
+12:36:16   client1+3+5    not running
+12:36:18   node0          not running
+12:36:18   node1          not running
+12:36:18   node2          not running
+12:36:18   node3          not running
+12:36:18   node4          not running
+12:36:18   node5          not running
+12:36:18   node6          not running
+12:36:18   client0+2+4+6  not running
+12:36:18   client1+3+5    not running
+12:36:21   node0          not running
+12:36:21   node1          not running
+12:36:21   node2          not running
+12:36:21   node3          not running
+12:36:21   node4          not running
+12:36:21   node5          not running
+12:36:21   node6          not running
+12:36:21   client0+2+4+6  not running
+12:36:21   client1+3+5    not running
+12:36:23   node0          not running
+12:36:23   node1          not running
+12:36:23   node2          not running
+12:36:23   node3          not running
+12:36:23   node4          not running
+12:36:23   node5          not running
+12:36:23   node6          not running
+12:36:23   client0+2+4+6  not running
+12:36:23   client1+3+5    not running
+12:36:25   node0          not running
+12:36:25   node1          not running
+12:36:25   node2          not running
+12:36:25   node3          not running
+12:36:25   node4          not running
+12:36:25   node5          not running
+12:36:25   node6          not running
+12:36:25   client0+2+4+6  not running
+12:36:25   client1+3+5    not running
+12:36:27   node0          not running
+12:36:27   node1          not running
+12:36:27   node2          not running
+12:36:27   node3          not running
+12:36:27   node4          not running
+12:36:27   node5          not running
+12:36:27   node6          not running
+12:36:27   client0+2+4+6  not running
+12:36:27   client1+3+5    not running
+12:36:29   node0          not running
+12:36:29   node1          not running
+12:36:29   node2          not running
+12:36:29   node3          not running
+12:36:29   node4          not running
+12:36:29   node5          not running
+12:36:29   node6          not running
+12:36:29   client0+2+4+6  not running
+12:36:29   client1+3+5    not running
+12:36:30   node0          not running
+12:36:30   node1          not running
+12:36:30   node2          not running
+12:36:30   node3          not running
+12:36:30   node4          not running
+12:36:30   node5          not running
+12:36:30   node6          not running
+12:36:30   client0+2+4+6  not running
+12:36:30   client1+3+5    not running
+12:36:32   node0          not running
+12:36:32   node1          not running
+12:36:32   node2          not running
+12:36:32   node3          not running
+12:36:32   node4          not running
+12:36:32   node5          not running
+12:36:32   node6          not running
+12:36:32   client0+2+4+6  not running
+12:36:32   client1+3+5    not running
+12:36:33   node0          not running
+12:36:33   node1          not running
+12:36:33   node2          not running
+12:36:33   node3          not running
+12:36:33   node4          not running
+12:36:33   node5          not running
+12:36:33   node6          not running
+12:36:33   client0+2+4+6  not running
+12:36:33   client1+3+5    not running
+12:36:34   node0          not running
+12:36:34   node1          not running
+12:36:34   node2          not running
+12:36:34   node3          not running
+12:36:34   node4          not running
+12:36:34   node5          not running
+12:36:34   node6          not running
+12:36:34   client0+2+4+6  not running
+12:36:34   client1+3+5    not running

@@ -1,0 +1,39 @@
+analyze: 756 rounds across 1 file(s), grouped by "none"
+
+── all ──  (756 rounds)
+  consensus_success     : 756/756  (100.0%)
+  answer_correct (mean) : 0.0%  [over 756 committed, gold-known]
+  single-model, same set: mean 0.0%  best 0.0%  [4 honest node(s), committed rounds only]
+  single-model, all     : mean 0.0%  best 0.0%  [all 756 gold-known rounds]
+  consensus coverage    : 756/756  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=0.000  R=0.000  F1=0.000
+    confusion            : TP=0 FP=756 FN=0 TN=0
+  candidate_exclusion   : 290/756  (38.4%) of rounds lost ≥1 node's answer  [node 1 21%, node 3 11%, node 0 4%, node 2 2%]
+  latency (mean)        : total 6040ms  =  propose 0ms + phase1 5840ms + phase2 0ms + protocol 0ms + 200ms other (incl. failover: direct attempt + t_retry waits)
+  llm calls (critical)  : generate 7966ms  (no judge)
+  throughput            : 4.45 rounds/s over 169.8s, first send → last reply   (protocol 0.0% of latency; non-inference -31.9%)
+  time split (mean)     : total 6040ms = LLM gen 5360ms (88.7%) + LLM judge 0ms (0.0%) + protocol 680ms (11.3%)  [critical path, 756 requests]
+    protocol            : network 0ms + waits 476ms + compute 4ms + outside phases 200ms
+    protocol, exact     : 680.024ms = waits 476.248ms + compute 4.263ms + outside phases 199.512ms  (LLM gen 5360.691ms, judge 0.000ms; 756 requests)
+    outside phases      : failed attempts 198ms + between attempts 0ms + rest 1ms  (mean per request, 756 requests with an attempt log)
+    failed attempts     : 1 in 1 requests (below floor 1), mean 150001ms each; 150003ms lost per request with one (failed + between)
+    direct              : LLM 91.9% / protocol 8.1%  (mean total 5832ms, 755)
+    failed over         : LLM 4.0% / protocol 96.0%  (mean total 163584ms, 1)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    prepare             :    756     5840     5360        0      476        3          3.425ms  all 85%, grace 10%, own 3%, quorum 3%
+    select              :    756        0        0        0        0        0          0.055ms  local 100%
+    accept              :    756        0        0        0        0        0          0.783ms  quorum 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 2962  judge 0  critical 23.3%  resp [prepare 2933, accept 0]
+    node 1              : gen 3822  judge 0  critical 32.3%  resp [prepare 3642, accept 0]
+    node 2              : gen 2563  judge 0  critical 16.3%  resp [prepare 2578, accept 0]
+    node 3              : gen 4410  judge 0  critical 28.1%  resp [prepare 4373, accept 0]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 6040ms  p50 2641ms  p95 20763ms  max 163584ms  [756]
+    direct              : mean 5832ms  p50 2641ms  p95 20415ms  max 100040ms  [755]
+    failed over         : mean 163584ms  p50 163584ms  p95 163584ms  max 163584ms  [1]
+  failover (§6)         : 1 / 756 requests failed over (0.1%)
+    direct              : 755/755  (100.0%) committed
+    failed over         : 1/1  (100.0%) recovered
+    designated 0 → 0   : 1
+

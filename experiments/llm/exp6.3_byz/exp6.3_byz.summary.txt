@@ -1,0 +1,77 @@
+bench
+  testset      = exp1_default.jsonl (1000 tasks)
+    deterministic/gsm8k          167
+    deterministic/math           167
+    deterministic/squad          166
+    efficiency/bigobench         63
+    efficiency/coffe             63
+    efficiency/effibench         62
+    efficiency/mercury           62
+    open_ended/mtbench           125
+    open_ended/soda              125
+  types        = ranking 250, selection 250, verification 500
+  clients      = client-0→node 0: 250, client-1→node 1: 250, client-2→node 2: 250, client-3→node 3: 250
+  validator    = per task (its dataset's)
+  reputation   = ranking weights R = PR + SQ (γ=0.90 δ=0.90 λ=0.90 μ=0.90 T=50 PR∈[0.10,3.00] SQ∈[0.10,3.00])
+  simulation   = mock LLM: none
+  byz rates    = seed 67
+    node 3       misbehaves in verification 8.8%, selection 11.1%, ranking 12.9% of rounds it proposes (verification, selection, ranking only) with protocol_all attacks
+      exact schedule: verification 11 of 125 (equivocate 6, in_dark 5); selection 7 of 63 (equivocate 3, in_dark 2, withhold 2); ranking 8 of 62 (equivocate 3, wrong_weights 5)
+
+merge: 1000 records from 1 client file(s), 4 node dump(s) → exp6.3_byz.jsonl
+
+─── summary ──────────────────────────────────────────
+  consensus_success : 1000 / 1000  (100.0%)
+  failed_over       : 7 / 1000 — direct attempt gave no verified reply, client broadcast; 7 recovered
+  latency           : end-to-end, every decided request counted
+    all             : mean 5302ms  p50 2371ms  p95 15788ms  max 93076ms  [1000]
+    direct          : mean 5097ms  p50 2360ms  p95 14493ms  max 42189ms  [993]
+    failed over     : mean 34294ms  p50 23742ms  p95 93076ms  max 93076ms  [7]
+    attacked        : mean 10484ms  p50 3964ms  p95 32124ms  max 36236ms  [26]
+    clean           : mean 5163ms  p50 2352ms  p95 14622ms  max 93076ms  [974]
+  client_refused    : 5 — a direct reply claimed success but failed the client's proof check
+  wall_time         : 101.7s  (1 client drivers, bursts of 1 every 20ms, 9.83 samples/s)
+  steady            : 39.66 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  signature checks  : 28.1 per request run, 18.6 skipped (39.9% of 46.7)
+                      + 5.8 reply-proof checks per request (clients, relays) = 33.9 run in all
+  node peak RSS (MB):  n0 106  n1 153  n2 106  n3 145
+  node GC (%CPU/cycles):  n0 1.8%/6  n1 1.4%/5  n2 1.6%/6  n3 1.4%/5  [GOGC 400, GOMEMLIMIT 6144 MB]
+  byzantine (rate-driven):
+    node 3  eligible 250  misbehaved 26 (10.4%, configured verification 8.8%, selection 11.1%, ranking 12.9%)  equivocate 12  in_dark 7  withhold 2  wrong_weights 5
+  by category:
+    deterministic          : 500 / 500  (100.0%)
+    efficiency             : 250 / 250  (100.0%)
+    open_ended             : 250 / 250  (100.0%)
+  by dataset:
+    bigobench              : 63 / 63  (100.0%)
+      pass (avg)        : 0.00%  [over 63 successes]
+    coffe                  : 63 / 63  (100.0%)
+      pass (avg)        : 0.00%  [over 63 successes]
+    effibench              : 62 / 62  (100.0%)
+      pass (avg)        : 0.00%  [over 62 successes]
+    gsm8k                  : 167 / 167  (100.0%)
+      em (avg)          : 100.00%  [over 167 successes]
+    math                   : 167 / 167  (100.0%)
+      em (avg)          : 91.62%  [over 167 successes]
+    mercury                : 62 / 62  (100.0%)
+      pass (avg)        : 0.00%  [over 62 successes]
+    mtbench                : 125 / 125  (100.0%)
+      len_chars (avg)   : 416.632  [over 125 successes]
+    soda                   : 125 / 125  (100.0%)
+      len_chars (avg)   : 98.840  [over 125 successes]
+    squad                  : 166 / 166  (100.0%)
+      em (avg)          : 83.13%  [over 166 successes]
+      f1 (avg)          : 93.36%  [over 166 successes]
+
+─── messages (encoded bytes, sender side) ─────────────
+  protocol §4       : 1000 requests, mean 11.0 KB/request (p95 26.5 KB), 14.9 msgs/request, 11.0 MB total
+  by kind           : ACCEPT 3.4 MB, ACCEPTED 0.4 MB, COMMIT 2.2 MB, COMMIT_ACK 0.0 MB, PREPARE 2.5 MB, PREPARED 0.7 MB, RANK 1.5 MB, RANKED 0.3 MB, REJECT 0.0 MB
+  relay / fetch / client : 0.1 / 0.5 / 3.1 MB
+
+─── checkpoints (per stable epoch) ────────────────────
+  epoch mismatches  : 0 refusals (epoch_lag 8) — verification 0, selection 0, ranking 0
+  epochs            : 12 (interval 80 sequences each)
+  time (ms)         : total mean 72 p95 134 — reports 44, agreement 3; GS_e compute 1 per node on the epoch's path, 0 in the background
+  sizes             : report 19.7 KB, epoch record 12.7 KB (mean); 3.5 MB of §5 messages in all
+  leader's CQ       : 36 replica checks — D(CQ) matched 27 (75.0%), totals ready before E-PRE-PREPARE 27; 0 reports fetched to fill records in
+  slot    reports   : 17 disputed instances, 9 evidence items asked, 0 unbacked rows, 139.8 KB inline evidence

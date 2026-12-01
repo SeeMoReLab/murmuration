@@ -1,0 +1,29 @@
+solo (no consensus)
+  agent        = node 0 (openai/gpt-6-luna)
+  testset      = datasets/final_LLM_run_datasets/benchmark_mix/exp2.1_verification.jsonl
+  jobs         = 1000
+  pacing       = bursts of 1 every 20ms, batch=unlimited
+  signatures   = client signs each REQUEST, agent checks it and signs its reply (REPLY/solo), client checks the reply
+  timeout      = none (each request waits for its answer; -stop-after still ends the run)
+
+  out          = experiments/LLM_solo/runs/solo_exp2.1_verification_n4_node0.jsonl (per-request JSONL)
+
+
+─── solo summary ─────────────────────────────────────
+  all               : answered 1000 / 1000 (100.0%)  correct 890 / 1000 (89.0%)  [a failed request counts as wrong]
+  latency           : end-to-end, every decided request counted
+    all             : mean 1219ms  p50 1074ms  p95 2173ms  max 5519ms  [1000]
+  time split        : end-to-end client latency = LLM generation + compute (mean / p50 / p95; each part's own percentiles)
+    all             : total 1219.4 / 1074.5 / 2173.5 ms = LLM gen 1219.3 / 1074.4 / 2173.3 ms + compute 0.159 / 0.157 / 0.177 ms  [1000]
+    verification    : total 1219.4 / 1074.5 / 2173.5 ms = LLM gen 1219.3 / 1074.4 / 2173.3 ms + compute 0.159 / 0.157 / 0.177 ms  [1000]
+                      compute = the agent's check of the client's signature, its reply signature, the client's check of it
+  wall_time         : 21.9s  (45.64 requests/s)
+  steady            : 49.44 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  by dataset:
+    gsm8k                  : answered 334 / 334 (100.0%)  correct 333 / 334 (99.7%)
+      em (avg)          : 99.70%  [over 334 successes]
+    math                   : answered 333 / 333 (100.0%)  correct 305 / 333 (91.6%)
+      em (avg)          : 91.59%  [over 333 successes]
+    squad                  : answered 333 / 333 (100.0%)  correct 252 / 333 (75.7%)
+      em (avg)          : 75.68%  [over 333 successes]
+      f1 (avg)          : 90.18%  [over 333 successes]

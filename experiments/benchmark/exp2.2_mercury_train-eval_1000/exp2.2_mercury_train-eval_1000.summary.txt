@@ -1,0 +1,35 @@
+bench
+  testset      = exp2.2_mercury_train-eval_1000.jsonl (1000 tasks)
+    efficiency/mercury           1000
+  types        = selection 1000
+  clients      = client-0→node 0: 250, client-1→node 1: 250, client-2→node 2: 250, client-3→node 3: 250
+  validator    = per task (its dataset's)
+  reputation   = ranking weights R = PR + SQ (γ=0.90 δ=0.90 λ=0.90 μ=0.90 T=50 PR∈[0.10,3.00] SQ∈[0.10,3.00])
+  simulation   = mock LLM: none
+
+merge: 1000 records from 1 client file(s), 4 node dump(s) → exp2.2_mercury_train-eval_1000.jsonl
+
+─── summary ──────────────────────────────────────────
+  consensus_success : 1000 / 1000  (100.0%)
+  latency           : end-to-end, every decided request counted
+    all             : mean 4942ms  p50 3218ms  p95 12702ms  max 77340ms  [1000]
+  wall_time         : 83.8s  (1 client drivers, bursts of 1 every 20ms, 11.93 samples/s)
+  steady            : 45.20 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  signature checks  : 33.4 per request run, 19.9 skipped (37.3% of 53.3)
+                      + 6.7 reply-proof checks per request (clients, relays) = 40.1 run in all
+  node peak RSS (MB):  n0 65  n1 85  n2 64  n3 87
+  node GC (%CPU/cycles):  n0 5.5%/25  n1 4.2%/20  n2 4.9%/25  n3 4.3%/20  [GOGC 100, no GOMEMLIMIT]
+  pass (avg)        : 0.00%  [over 1000 successes]
+
+─── messages (encoded bytes, sender side) ─────────────
+  protocol §4       : 1000 requests, mean 20.1 KB/request (p95 30.7 KB), 17.9 msgs/request, 20.1 MB total
+  by kind           : ACCEPT 9.5 MB, ACCEPTED 0.6 MB, COMMIT 2.4 MB, COMMIT_ACK 0.0 MB, PREPARE 5.6 MB, PREPARED 2.0 MB
+  relay / fetch / client : 0.0 / 0.0 / 5.2 MB
+
+─── checkpoints (per stable epoch) ────────────────────
+  epoch mismatches  : 0 refusals (epoch_lag 6) — verification 0, selection 0, ranking 0
+  epochs            : 12 (interval 80 sequences each)
+  time (ms)         : total mean 57 p95 96 — reports 44, agreement 2; GS_e compute 0 per node on the epoch's path, 0 in the background
+  sizes             : report 13.7 KB, epoch record 0.8 KB (mean); 2.0 MB of §5 messages in all
+  leader's CQ       : 35 replica checks — D(CQ) matched 35 (100.0%), totals ready before E-PRE-PREPARE 35; 0 reports fetched to fill records in
+  slot    reports   : 0 disputed instances, 0 evidence items asked, 0 unbacked rows, 0.0 KB inline evidence

@@ -1,0 +1,36 @@
+analyze: 100000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (100000 rounds)
+  consensus_success     : 100000/100000  (100.0%)
+  answer_correct (mean) : 100.0%  [over 100000 committed, gold-known]
+  single-model, same set: mean 25.0%  best 25.2%  [7 honest node(s), committed rounds only]
+  single-model, all     : mean 25.0%  best 25.2%  [all 100000 gold-known rounds]
+  consensus coverage    : 100000/100000  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=1.000  R=1.000  F1=1.000
+    confusion            : TP=100000 FP=0 FN=0 TN=0
+  candidate_exclusion   : 4/50000  (0.0%) of rounds lost ≥1 node's answer  [node 3 0%, node 6 0%]
+  latency (mean)        : total 69ms  =  propose 0ms + phase1 23ms + phase2 12ms + protocol 17ms + 17ms other
+  llm calls (critical)  : generate 0ms + judge 0ms = 0ms  (judge is 9% of inference)
+  throughput            : 3548.49 rounds/s over 28.2s, first send → last reply   (protocol 23.8% of latency; non-inference 100.0%)
+  time split (mean)     : total 69ms = LLM gen 0ms (0.0%) + LLM judge 0ms (0.0%) + protocol 69ms (100.0%)  [critical path, 100000 requests]
+    protocol            : network 0ms + waits 0ms + compute 52ms + outside phases 17ms
+    protocol, exact     : 69.978ms = waits 0.000ms + compute 53.217ms + outside phases 16.761ms  (LLM gen 0.003ms, judge 0.001ms; 100000 requests)
+    outside phases      : failed attempts 0ms + between attempts 0ms + rest 17ms  (mean per request, 100000 requests with an attempt log)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    propose             :  50000        0        0        0        0        0          0.013ms  local 100%
+    prepare             :  50000       46        0        0        0       46         46.670ms  all 100%
+    select              :  25000        2        0        0        0        2          1.695ms  local 100%
+    rank                :  25000       50        0        0        0       50         50.247ms  all 100%
+    aggregate           :  25000        0        0        0        0        0          0.005ms  local 100%
+    accept              :  75000       22        0        0        0       22         22.518ms  quorum 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 6  judge 6  critical 14.3%  resp [prepare 22, rank 26, accept 23]
+    node 1              : gen 1  judge 0  critical 19.4%  resp [prepare 31, rank 34, accept 31]
+    node 2              : gen 38  judge 0  critical 12.4%  resp [prepare 20, rank 24, accept 20]
+    node 3              : gen 4  judge 0  critical 12.6%  resp [prepare 19, rank 23, accept 20]
+    node 4              : gen 0  judge 0  critical 12.7%  resp [prepare 21, rank 25, accept 22]
+    node 5              : gen 14  judge 0  critical 13.8%  resp [prepare 23, rank 27, accept 24]
+    node 6              : gen 0  judge 0  critical 14.9%  resp [prepare 22, rank 26, accept 23]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 69ms  p50 36ms  p95 240ms  max 1080ms  [100000]
+

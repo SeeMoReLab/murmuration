@@ -1,0 +1,29 @@
+analyze: 1000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (1000 rounds)
+  consensus_success     : 1000/1000  (100.0%)
+  answer_correct (mean) : 90.5%  [over 1000 committed, gold-known]
+  single-model, same set: mean 90.5%  best 94.0%  [4 honest node(s), committed rounds only]
+  single-model, all     : mean 90.5%  best 94.0%  [all 1000 gold-known rounds]
+  consensus coverage    : 1000/1000  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=0.905  R=1.000  F1=0.950
+    confusion            : TP=905 FP=95 FN=0 TN=0
+  latency (mean)        : total 2221ms  =  propose 1089ms + phase1 0ms + phase2 0ms + protocol 1127ms + 5ms other
+  llm calls (critical)  : generate 1495ms  (no judge)
+  throughput            : 38.72 rounds/s over 25.8s, first send → last reply   (protocol 50.7% of latency; non-inference 32.7%)
+  time split (mean)     : total 2221ms = LLM gen 2215ms (99.7%) + LLM judge 0ms (0.0%) + protocol 6ms (0.3%)  [critical path, 1000 requests]
+    protocol            : network 0ms + waits 0ms + compute 1ms + outside phases 5ms
+    protocol, exact     : 5.655ms = waits 0.000ms + compute 0.786ms + outside phases 4.869ms  (LLM gen 2215.972ms, judge 0.000ms; 1000 requests)
+    outside phases      : failed attempts 4ms + between attempts 0ms + rest 1ms  (mean per request, 1000 requests with an attempt log)
+    failed attempts     : 2 in 2 requests (rejected 2), mean 2022ms each; 2023ms lost per request with one (failed + between)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    propose             :   1000     1089     1089        0        0        0          0.030ms  local 100%
+    accept              :   1000     1127     1126        0        0        1          0.757ms  quorum 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 1019  judge 0  critical 25.9%  resp [accept 1004]
+    node 1              : gen 1254  judge 0  critical 25.4%  resp [accept 1285]
+    node 2              : gen 889  judge 0  critical 20.2%  resp [accept 862]
+    node 3              : gen 1193  judge 0  critical 28.5%  resp [accept 1216]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 2221ms  p50 1999ms  p95 3769ms  max 11420ms  [1000]
+

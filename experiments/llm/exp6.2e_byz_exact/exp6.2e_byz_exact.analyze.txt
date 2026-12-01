@@ -1,0 +1,53 @@
+analyze: 1000 rounds across 1 file(s), grouped by "none"
+
+── all ──  (1000 rounds)
+  consensus_success     : 1000/1000  (100.0%)
+  answer_correct (mean) : 91.8%  [over 500 committed, gold-known]
+  single-model, same set: mean 91.2%  best 93.6%  [3 honest node(s), 1 byzantine excluded, committed rounds only]
+  single-model, all     : mean 91.2%  best 93.6%  [all 500 gold-known rounds]
+  consensus coverage    : 500/500  (100.0%) of gold-known rounds committed an answer
+  consensus-classifier  : P=0.918  R=1.000  F1=0.957
+    confusion            : TP=459 FP=41 FN=0 TN=0
+  ranking exclusion     : 115/1000  (11.5%) of rounds lost ≥1 node's ranking
+  candidate_exclusion   : 27/500  (5.4%) of rounds lost ≥1 node's answer  [node 1 4%, node 3 1%, node 0 0%]
+  latency (mean)        : total 5366ms  =  propose 507ms + phase1 1978ms + phase2 2209ms + protocol 516ms + 156ms other (incl. failover: direct attempt + t_retry waits)
+  llm calls (critical)  : generate 2749ms + judge 2209ms = 4959ms  (judge is 45% of inference)
+  throughput            : 9.65 rounds/s over 103.6s, first send → last reply   (protocol 9.6% of latency; non-inference 7.6%)
+  time split (mean)     : total 5366ms = LLM gen 2863ms (53.4%) + LLM judge 1634ms (30.5%) + protocol 869ms (16.2%)  [critical path, 1000 requests]
+    protocol            : network 0ms + waits 710ms + compute 3ms + outside phases 156ms
+    protocol, exact     : 868.489ms = waits 710.082ms + compute 3.188ms + outside phases 155.219ms  (LLM gen 2864.054ms, judge 1634.190ms; 1000 requests)
+    outside phases      : failed attempts 154ms + between attempts 0ms + rest 1ms  (mean per request, 1000 requests with an attempt log)
+    failed attempts     : 28 in 27 requests (rejected 27, timeout 1), mean 5509ms each; 5714ms lost per request with one (failed + between)
+    direct              : LLM 84.8% / protocol 15.2%  (mean total 5277ms, 999)
+    failed over         : LLM 29.4% / protocol 70.6%  (mean total 94918ms, 1)
+    attacked            : LLM 46.5% / protocol 53.5%  (mean total 6519ms, 25)
+    clean               : LLM 94.4% / protocol 5.6%  (mean total 3332ms, 163)
+  phases (mean ms)      :        n     wall      llm      net     wait  compute  compute (exact)  ended by
+    propose             :    500     1014     1014        0        0        0          0.027ms  local 100%
+    prepare             :    500     3957     3682        0      270        5          4.682ms  all 71%, grace 5%, own 23%
+    select              :    250        0        0        0        0        0          0.060ms  local 100%
+    rank                :    250     8837     6536        0     2300        1          0.855ms  all 41%, grace 46%, own 13%
+    aggregate           :    250        0        0        0        0        0          0.009ms  local 100%
+    accept              :    750      688      687        0        0        1          0.803ms  quorum 100%
+  nodes (mean ms)       : gen, judge (each over the requests it ran in, any simulated delay included), share of phases it was critical in, response time per phase as the proposer saw it
+    node 0              : gen 1809  judge 3288  critical 27.1%  resp [prepare 2619, rank 3313, accept 672]
+    node 1              : gen 1960  judge 8294  critical 28.9%  resp [prepare 2773, rank 6349, accept 725]
+    node 2              : gen 1521  judge 2479  critical 16.1%  resp [prepare 2208, rank 2461, accept 559]
+    node 3              : gen 1933  judge 5928  critical 28.0%  resp [prepare 2840, rank 5513, accept 714]
+  latency by case       : end-to-end total_ms, every request counted
+    all                 : mean 5366ms  p50 2436ms  p95 16060ms  max 94918ms  [1000]
+    direct              : mean 5277ms  p50 2436ms  p95 16060ms  max 39539ms  [999]
+    failed over         : mean 94918ms  p50 94918ms  p95 94918ms  max 94918ms  [1]
+    attacked            : mean 6519ms  p50 4789ms  p95 15705ms  max 23158ms  [25]
+    clean               : mean 5337ms  p50 2379ms  p95 16302ms  max 94918ms  [975]
+  failover (§6)         : 1 / 1000 requests failed over (0.1%)
+    direct              : 999/999  (100.0%) committed
+    failed over         : 1/1  (100.0%) recovered
+    designated 1 → 1   : 1
+  byzantine attacks     :
+    node 3             : misbehaved 25/188  (13.3%) of eligible rounds  wrong_answer 15, wrong_selection 10
+      wrong_answer     : 15 — rejected 15
+      wrong_selection  : 10 — rejected 10
+    attacked rounds    : committed 25/25  (100.0%), answer_correct 93.3% [over 15 committed, gold-known]
+    clean rounds       : committed 975/975  (100.0%), answer_correct 91.8% [over 485 committed, gold-known]
+

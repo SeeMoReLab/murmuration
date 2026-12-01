@@ -1,0 +1,78 @@
+bench
+  testset      = n4_exp1.jsonl (100000 tasks)
+    deterministic/gsm8k          16700
+    deterministic/math           16700
+    deterministic/squad          16600
+    efficiency/bigobench         6300
+    efficiency/coffe             6300
+    efficiency/effibench         6200
+    efficiency/mercury           6200
+    open_ended/mtbench           12500
+    open_ended/soda              12500
+  types        = ranking 25000, selection 25000, verification 50000
+  clients      = client-0→node 0: 25000, client-1→node 1: 25000, client-2→node 2: 25000, client-3→node 3: 25000
+  validator    = per task (its dataset's)
+  reputation   = ranking weights R = PR + SQ (γ=0.90 δ=0.90 λ=0.90 μ=0.90 T=50 PR∈[0.10,3.00] SQ∈[0.10,3.00])
+  simulation   = mock LLM: nodes 0,1,2,3
+
+  mock         = n4_exp1.mock.jsonl (scripted answers / selections / rankings; scored against correct_answer)
+
+merge: 100000 records from 2 client file(s), 4 node dump(s) → formats_xl_n4_I1000_x7_g500_r3500_gc400_ml6GiB_full_t100000_exp1_llmsizes_n4a_centralbm_cp_run_1.jsonl
+
+─── summary ──────────────────────────────────────────
+  consensus_success : 100000 / 100000  (100.0%)
+  failed_over       : 4 / 100000 — direct attempt gave no verified reply, client broadcast; 4 recovered
+  latency           : end-to-end, every decided request counted
+    all             : mean 84ms  p50 62ms  p95 233ms  max 26022ms  [100000]
+    direct          : mean 83ms  p50 62ms  p95 233ms  max 664ms  [99996]
+    failed over     : mean 19577ms  p50 26008ms  p95 26022ms  max 26022ms  [4]
+  wall_time         : 53.4s  (2 client drivers, bursts of 70 every 20ms, 1871.15 samples/s)
+  steady            : 3502.17 samples/s  (requests completed between the 10% and 90% completions, over the time between them)
+  signature checks  : 30.3 per request run, 213.1 skipped (87.6% of 243.3)
+                      + 5.5 reply-proof checks per request (clients, relays) = 35.8 run in all
+  node peak RSS (MB):  n0 5815  n1 5450  n2 5558  n3 5843
+  node GC (%CPU/cycles):  n0 2.7%/14  n1 2.9%/15  n2 2.8%/15  n3 2.7%/14  [GOGC 400, GOMEMLIMIT 6144 MB]
+  by category:
+    deterministic          : 50000 / 50000  (100.0%)
+    efficiency             : 25000 / 25000  (100.0%)
+    open_ended             : 25000 / 25000  (100.0%)
+  by dataset:
+    bigobench              : 6300 / 6300  (100.0%)
+      mock_match (avg)  : 1.000  [over 6300 successes]
+    coffe                  : 6300 / 6300  (100.0%)
+      mock_match (avg)  : 1.000  [over 6300 successes]
+    effibench              : 6200 / 6200  (100.0%)
+      mock_match (avg)  : 1.000  [over 6200 successes]
+    gsm8k                  : 16700 / 16700  (100.0%)
+      mock_match (avg)  : 1.000  [over 16700 successes]
+    math                   : 16700 / 16700  (100.0%)
+      mock_match (avg)  : 1.000  [over 16700 successes]
+    mercury                : 6200 / 6200  (100.0%)
+      mock_match (avg)  : 1.000  [over 6200 successes]
+    mtbench                : 12500 / 12500  (100.0%)
+      mock_match (avg)  : 1.000  [over 12500 successes]
+    soda                   : 12500 / 12500  (100.0%)
+      mock_match (avg)  : 1.000  [over 12500 successes]
+    squad                  : 16600 / 16600  (100.0%)
+      mock_match (avg)  : 1.000  [over 16600 successes]
+
+─── mock: reputation after the run ───────────────────
+  stable epoch      : 100 of 100 expected (one per full interval of 1000 instances per proposer)
+  node   PR     SQ verification SQ selection   SQ ranking    
+  0      3.000  3.000          2.273          3.000         
+  1      3.000  3.000          2.291          3.000         
+  2      3.000  3.000          2.222          3.000         
+  3      3.000  3.000          2.219          3.000         
+  certified penalties: 0
+
+─── messages (encoded bytes, sender side) ─────────────
+  protocol §4       : 100000 requests, mean 10.9 KB/request (p95 21.1 KB), 15.0 msgs/request, 1086.0 MB total
+  by kind           : ACCEPT 304.7 MB, ACCEPTED 40.6 MB, COMMIT 233.0 MB, COMMIT_ACK 0.6 MB, PREPARE 251.0 MB, PREPARED 63.3 MB, RANK 155.5 MB, RANKED 37.4 MB
+  relay / fetch / client : 0.0 / 0.6 / 301.5 MB
+
+─── checkpoints (per stable epoch) ────────────────────
+  epoch mismatches  : 0 refusals (epoch_lag 7) — verification 0, selection 0, ranking 0
+  epochs            : 100 (interval 1000 sequences each)
+  time (ms)         : total mean 773 p95 1080 — reports 184, agreement 45; GS_e compute 0 per node on the epoch's path, 236 in the background
+  sizes             : report 5457.9 KB, epoch record 0.8 KB (mean); 6555.6 MB of §5 messages in all
+  leader's CQ       : 287 replica checks — D(CQ) matched 287 (100.0%), totals ready before E-PRE-PREPARE 287; 0 reports fetched to fill records in

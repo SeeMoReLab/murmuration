@@ -354,6 +354,7 @@ type soloSummary struct {
 	refused                int // replies the client refused (agent signature invalid)
 	unsent                 int
 	lat                    map[string][]int64    // latency cases → ms
+	done                   []int64               // answered requests' completions (send + latency), ms
 	split                  map[string]*soloSplit // "all" and each type → the time split
 	metricSum              map[string]map[string]float64
 	dsAnswered             map[string]int
@@ -396,6 +397,7 @@ func (s *soloSummary) add(j job, r soloSent, rec runlog.Round, scores map[string
 	cases := []string{"all", "failed", "clean"}
 	if r.err == nil {
 		cases[1] = "committed"
+		s.done = append(s.done, rec.SentAtMs+rec.TotalMs)
 	}
 	if r.lie {
 		cases[2] = "attacked"
@@ -477,6 +479,7 @@ func (s *soloSummary) print(elapsed time.Duration, id int32, byz bool) {
 	printStops(stopAfter, s.cutOff, s.unsent)
 	sent := s.all.sent
 	fmt.Printf("  wall_time         : %.1fs  (%.2f requests/s)\n", elapsed.Seconds(), float64(sent)/elapsed.Seconds())
+	printSteady(s.done, len(s.lat["all"]))
 	if byz {
 		fmt.Printf("  byzantine node %d  : wrong on purpose in %d of %d eligible requests (%.1f%%)\n",
 			id, s.lies, s.eligible, 100*safeRatio(s.lies, s.eligible))
