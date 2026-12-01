@@ -27,8 +27,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/config"
+	"murmuration/internal/bench"
+	"murmuration/internal/config"
 )
 
 // percentTolerance is how far a split's percentages may sum from 100 — room

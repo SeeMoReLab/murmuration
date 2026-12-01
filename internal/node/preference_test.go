@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/pki"
+	"murmuration/internal/pki"
 )
 
 // TestInitialPreferenceOrderIsLatinSquare pins the paper §4.4 initial

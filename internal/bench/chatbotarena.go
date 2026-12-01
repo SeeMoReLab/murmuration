@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // chatbotArenaDS is Chatbot Arena adapted to the cluster: a pairwise

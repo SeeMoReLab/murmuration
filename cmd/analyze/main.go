@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/runlog"
+	"murmuration/internal/runlog"
 )
 
 func main() {

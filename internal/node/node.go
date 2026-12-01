@@ -37,12 +37,12 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/llm"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/validator"
 )
 
 // Node is both a gRPC server (for clients and peer proposers) and a gRPC client

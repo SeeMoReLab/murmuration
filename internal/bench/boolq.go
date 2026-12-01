@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // boolqDS is the BoolQ yes/no reading-comprehension benchmark. We render it as

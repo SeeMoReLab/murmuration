@@ -15,10 +15,10 @@ import (
 
 	"google.golang.org/grpc"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
 )
 
 // stubConn is a node connection whose Submit and Broadcast answer with a

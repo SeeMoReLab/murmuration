@@ -1,6 +1,6 @@
 package validator
 
-import "bftsimple/internal/numeric"
+import "murmuration/internal/numeric"
 
 // Numeric ranks math-benchmark answers (GSM8K, MATH) by numeric
 // self-consistency: the final number the most candidates agree on wins. It

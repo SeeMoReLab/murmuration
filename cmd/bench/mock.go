@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/testset"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/llm"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/testset"
+	"murmuration/internal/validator"
 )
 
 // mockScript is a cmd/testgen mock-answer file (-mock) matched to a test

@@ -3,9 +3,9 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // A REJECT signs its reason, and with it the protocol: a REJECT/WRONG_ANSWER

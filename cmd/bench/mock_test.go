@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/testset"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/testset"
+	"murmuration/internal/validator"
 )
 
 // mockTask is task id (1-based) for client-c (proposer node c), with its τc.

@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/config"
+	"murmuration/internal/config"
 )
 
 // MockRow scripts one round of a test set: what every node answers, which

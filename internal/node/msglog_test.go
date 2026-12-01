@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // TestRenderMsgDropsSignaturesAndDigestsKeepsES pins what the message log

@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // A selection or ranking candidate — a peer's answer to a PREPARE, or the proposer's own — outlives the attempt

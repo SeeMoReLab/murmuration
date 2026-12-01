@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/choice"
-	"bftsimple/internal/validator"
+	"murmuration/internal/choice"
+	"murmuration/internal/validator"
 )
 
 // hellaswagDS is the HellaSwag commonsense-ending benchmark (4-way MC: pick

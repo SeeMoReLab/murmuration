@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/testset"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/testset"
 )
 
 // byzTestConfig is a 4-node f=1 cluster, enough for the loader's checks.

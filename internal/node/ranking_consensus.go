@@ -7,9 +7,9 @@ import (
 	"sort"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 
 	"google.golang.org/protobuf/proto"
 )

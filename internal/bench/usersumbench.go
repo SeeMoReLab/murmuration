@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/llm"
-	"bftsimple/internal/validator"
+	"murmuration/internal/llm"
+	"murmuration/internal/validator"
 )
 
 // userSumBenchDS is the UserSumBench user-activity-timeline summarisation

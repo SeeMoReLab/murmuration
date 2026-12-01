@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/sandbox"
-	"bftsimple/internal/validator"
+	"murmuration/internal/sandbox"
+	"murmuration/internal/validator"
 )
 
 // buildCodePrompt assembles a Regime-B prompt: instruction + visible spec +

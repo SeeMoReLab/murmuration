@@ -1,4 +1,4 @@
-# n=10 f=3 quorum=7 — mock-LLM cluster of the paper's runs without LLMs (Tables 4 and 5): every node
+# n=10 f=3 quorum=7 — mock-LLM cluster of the paper's runs without LLMs (Tables 3 and 4): every node
 # on the mock LLM. scripts/deploy/gcp*_sizes.sh build it from cluster_config/config.n<N>.yaml
 # and their SIZES / FORMAT settings; the addresses are the paper's VMs.
 consensus:
@@ -8,19 +8,20 @@ consensus:
   total_nodes:   10
   max_faults:    3
   quorum:        7
-  # Per request type: node_sec bounds a proposer's whole round; client_sec is the client's
-  # timer t before it broadcasts.
+  # A request's two timeouts, per request type: node_sec bounds a proposer's whole round (every phase
+  # shares it; t_retry = node_sec + vote grace + 1 s); client_sec is the client's timer t before it
+  # broadcasts (= node_sec + 1 s). The LLM runs' values: Attest 20 s, Compete 60 s, Deliberate 99 s at the nodes.
   timeouts:
-    verification: {node_sec: 25,  client_sec: 27}
-    selection:    {node_sec: 140, client_sec: 142}
-    ranking:      {node_sec: 45,  client_sec: 47}
+    verification: {node_sec: 20, client_sec: 21}
+    selection:    {node_sec: 60, client_sec: 61}
+    ranking:      {node_sec: 99, client_sec: 100}
 
   # Grace periods (paper t_g / t_gp / t_gr, and t_gc): waits past a quorum so
   # slower honest nodes still count.
   vote_grace_ms:  1000        # t_g: after the REPLY, a late ACCEPTED still joins Q'_a
   candidate_grace_ms:  1000   # t_gp: candidate collection, past the 2f floor
   ranking_grace_ms:  1000     # t_gr: ranking collection, past the 2f floor
-  checkpoint_grace_ms: 250
+  checkpoint_grace_ms: 500
   epoch_wait_ms: 20000      # t_wait: a replica's wait for epoch progress before a view change
 
 validator:

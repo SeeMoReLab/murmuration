@@ -6,9 +6,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // rankingCommitRoundAt is proposer 0's ranking round 1 bound to epoch e (the

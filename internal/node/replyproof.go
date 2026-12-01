@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"sync/atomic"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/validator"
 )
 
 // This file is the single home of the REPLY proof — both the payload format

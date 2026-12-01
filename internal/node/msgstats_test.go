@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // A round's messages land on its request, by kind, request and reply each

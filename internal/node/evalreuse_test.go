@@ -6,9 +6,9 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // sameOutcome reports whether two evaluations give the same score inputs.

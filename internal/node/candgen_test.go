@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 func candRequest(typ string) *pb.ClientRequest {

@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // testGS is a small GS whose rows vary by node.

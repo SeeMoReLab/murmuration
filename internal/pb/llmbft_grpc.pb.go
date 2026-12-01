@@ -127,7 +127,7 @@ type PBFTNodeClient interface {
 	// CQ in (internal/node/cqfill.go). Each returned report is checked against
 	// its ref's digest and verified by the asker.
 	GetEpochReports(ctx context.Context, in *GetEpochReportsRequest, opts ...grpc.CallOption) (*EpochReports, error)
-	// Epoch leader → every node (slot reports; internal/node/rows.go): the
+	// Epoch leader → every node (optimistic reports; internal/node/rows.go): the
 	// signed PROOF-REQ naming the proposer messages of disputed instances the
 	// leader lacks. A node answers with the PROOF of those it holds, and
 	// extends its epoch progress timer by t_proof once per view.
@@ -434,7 +434,7 @@ type PBFTNodeServer interface {
 	// CQ in (internal/node/cqfill.go). Each returned report is checked against
 	// its ref's digest and verified by the asker.
 	GetEpochReports(context.Context, *GetEpochReportsRequest) (*EpochReports, error)
-	// Epoch leader → every node (slot reports; internal/node/rows.go): the
+	// Epoch leader → every node (optimistic reports; internal/node/rows.go): the
 	// signed PROOF-REQ naming the proposer messages of disputed instances the
 	// leader lacks. A node answers with the PROOF of those it holds, and
 	// extends its epoch progress timer by t_proof once per view.

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // fastEpochTimers makes the epoch timers short: t_wait 200 ms, t_gc 100 ms

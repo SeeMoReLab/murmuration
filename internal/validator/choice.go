@@ -1,6 +1,6 @@
 package validator
 
-import "bftsimple/internal/choice"
+import "murmuration/internal/choice"
 
 // Choice ranks multiple-choice answers by majority vote over the option letter
 // each candidate selected. The option count comes from the prompt's "A) … B) …"

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/config"
+	"murmuration/internal/config"
 )
 
 // Client is the interface every LLM provider implements. Only Generate is

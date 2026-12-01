@@ -18,8 +18,8 @@ import (
 	"flag"
 	"log"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pki"
+	"murmuration/internal/config"
+	"murmuration/internal/pki"
 )
 
 func main() {

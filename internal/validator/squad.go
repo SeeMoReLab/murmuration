@@ -3,7 +3,7 @@ package validator
 import (
 	"sort"
 
-	"bftsimple/internal/squad"
+	"murmuration/internal/squad"
 )
 
 // SQuAD adds a hard in-passage filter on top of the Scored order: when the

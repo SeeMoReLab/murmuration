@@ -3,8 +3,8 @@ package bench
 import (
 	"fmt"
 
-	"bftsimple/internal/choice"
-	"bftsimple/internal/validator"
+	"murmuration/internal/choice"
+	"murmuration/internal/validator"
 )
 
 // mmluDS is the MMLU multi-task knowledge benchmark (57 subjects, 4-way MC).

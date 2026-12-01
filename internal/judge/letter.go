@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"bftsimple/internal/llm"
+	"murmuration/internal/llm"
 )
 
 // LetterJudge ranks candidates with a fixed ranking prompt (RANK_INTRO, RANK_INSTRUCTION, REPLY_FORMAT, the task,

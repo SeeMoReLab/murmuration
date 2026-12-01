@@ -5,8 +5,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // This file implements the paper's epoch state (§4, before §4.1):

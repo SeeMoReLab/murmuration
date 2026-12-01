@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/numeric"
+	"murmuration/internal/numeric"
 )
 
 var (

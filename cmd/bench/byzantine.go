@@ -11,8 +11,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
 )
 
 // ─── rate-driven byzantine config (-byzantine-config) ────────────────────────

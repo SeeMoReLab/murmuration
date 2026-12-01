@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/runlog"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/runlog"
 )
 
 // End-of-run telemetry: wait for the checkpoint epochs to settle, merge every

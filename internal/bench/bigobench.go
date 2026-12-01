@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // bigoBenchDS is BigOBench — code generation with a target complexity class.

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/llm"
-	"bftsimple/internal/validator"
+	"murmuration/internal/llm"
+	"murmuration/internal/validator"
 )
 
 // toqbDS is the Task-oriented Queries Benchmark (ToQB): summarise the original

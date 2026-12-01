@@ -3,7 +3,7 @@ package bench
 import (
 	"fmt"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // nqDS is the Natural Questions (open / closed-book) dataset. Format is the

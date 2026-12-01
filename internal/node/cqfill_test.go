@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"

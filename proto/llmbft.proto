@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package pbft;
 
-option go_package = "bftsimple/internal/pb";
+option go_package = "murmuration/internal/pb";
 
 // PBFTNode is the gRPC service exposed by every node.
 service PBFTNode {

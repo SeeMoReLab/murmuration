@@ -30,7 +30,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"bftsimple/internal/crypto"
+	"murmuration/internal/crypto"
 )
 
 // ClientID is the client_id of client i, as it appears in a signed REQUEST.

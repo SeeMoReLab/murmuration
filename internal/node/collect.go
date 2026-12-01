@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // collectFromPeers runs one RPC against every peer the node is willing to talk

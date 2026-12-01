@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"bftsimple/internal/sandbox"
-	"bftsimple/internal/validator"
+	"murmuration/internal/sandbox"
+	"murmuration/internal/validator"
 )
 
 // TestMergedCodeSuitesPassTheirReferences checks the hidden tests the code

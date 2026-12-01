@@ -11,7 +11,7 @@
 #   FORMATS  several formats, run one after another on the same machines, e.g. "optimistic attempt"
 #   SIZES    n:I:lag:grace_ms:rate entries (rate = offered req/s, sent as a burst of rate/50 every
 #            20 ms); consecutive entries of the same n reuse the machines
-#            ("4:1000:4:1000:4400 7:800:6:250:3200 10:650:6:250:2400 13:500:6:250:2000")
+#            ("4:1000:7:500:5200 7:1000:7:500:3600 10:750:9:500:2600 13:500:13:500:2050")
 #   RUNS     runs per size (5)
 #   WINDOW   -burst-window W (0: open loop); W > 0 adds _w<W> to the run names
 #   NODE_GOGC NODE_GOMEMLIMIT  the nodes' Go GC settings (unset: Go's defaults); add _gc<GOGC> / _ml<limit>
@@ -48,7 +48,7 @@ FORMAT=${FORMAT:-attempt}
 read -r -a formats <<<"${FORMATS:-$FORMAT}" # the formats each size runs, in order
 for f in "${formats[@]}"; do [[ $f =~ ^(pessimistic|optimistic|attempt)$ ]] || { echo "FORMATS: $f is not pessimistic, optimistic or attempt" >&2; exit 1; }; done
 ftag=$(IFS=+; echo "${formats[*]}") # the formats in the log name
-SIZES=${SIZES:-"4:1000:4:1000:4400 7:800:6:250:3200 10:650:6:250:2400 13:500:6:250:2000"}
+SIZES=${SIZES:-"4:1000:7:500:5200 7:1000:7:500:3600 10:750:9:500:2600 13:500:13:500:2050"}
 RUNS=${RUNS:-5}
 X_MAX=${X_MAX:-10}
 WINDOW=${WINDOW:-0}

@@ -3,7 +3,7 @@ package llm
 import (
 	"strings"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // The verification validator's LLM input (VERIFY_TEMPLATE): the task and the

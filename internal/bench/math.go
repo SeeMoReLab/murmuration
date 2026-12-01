@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/mathx"
-	"bftsimple/internal/validator"
+	"murmuration/internal/mathx"
+	"murmuration/internal/validator"
 )
 
 // mathDS is the MATH competition-math dataset (Regime A). Each node produces a

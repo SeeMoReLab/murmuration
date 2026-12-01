@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // coffeDS is COFFE — efficient@k by CPU instruction count rather than wall

@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // This file is paper §5.3: replacing an epoch leader that fails to make

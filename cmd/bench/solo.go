@@ -23,14 +23,14 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/runlog"
+	"murmuration/internal/bench"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/llm"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/runlog"
 )
 
 // soloAgent is the one node answering every request.

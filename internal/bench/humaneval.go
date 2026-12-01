@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/sandbox"
-	"bftsimple/internal/validator"
+	"murmuration/internal/sandbox"
+	"murmuration/internal/validator"
 )
 
 // humanEvalDS is the OpenAI HumanEval code-completion benchmark (Regime B —

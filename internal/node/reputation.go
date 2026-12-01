@@ -4,8 +4,8 @@ import (
 	"math"
 	"sync"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // This file implements the paper's reputation scoring (§3, Eq. 1-2).

@@ -3,7 +3,7 @@ package node
 import (
 	"sync"
 
-	"bftsimple/internal/pki"
+	"murmuration/internal/pki"
 )
 
 // Proposer preference mapping (paper §4, §6). Each client is paired with one

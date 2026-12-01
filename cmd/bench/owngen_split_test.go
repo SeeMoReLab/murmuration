@@ -3,9 +3,9 @@ package main
 import (
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/runlog"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/runlog"
 )
 
 // A verification proposer's own answer taken over from an earlier attempt: the propose phase counts only the

@@ -3,8 +3,8 @@ package node
 import (
 	"sync/atomic"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // Sequence numbers. A checkpoint interval of a proposer is only reportable

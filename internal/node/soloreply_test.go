@@ -3,9 +3,9 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
 )
 
 // TestSoloSignatures: the solo baseline's agent takes only a client-signed

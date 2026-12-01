@@ -28,9 +28,9 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/runlog"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/runlog"
 )
 
 // multi is a repeatable string flag.

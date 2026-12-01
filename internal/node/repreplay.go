@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sort"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // Replay of the reputation series from a run's certified epoch totals, under

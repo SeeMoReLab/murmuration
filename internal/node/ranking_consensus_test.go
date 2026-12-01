@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // TestAggregateRankingsIsWeightedByReputation exercises the mechanism B2

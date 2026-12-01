@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // mercuryDS is Mercury — efficiency benchmark that reports a percentile-style

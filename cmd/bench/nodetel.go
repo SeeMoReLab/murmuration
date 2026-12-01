@@ -13,8 +13,8 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
 )
 
 // nodeTel is where the bench reads node telemetry from: the in-process nodes

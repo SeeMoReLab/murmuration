@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // hotpotqaDS is the HotpotQA dataset run in closed-book mode: the provided

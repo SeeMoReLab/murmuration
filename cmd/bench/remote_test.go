@@ -7,9 +7,9 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
 )
 
 // A dump survives its file, and fileTel hands each value out once, as the

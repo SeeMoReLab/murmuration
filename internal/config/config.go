@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // ─── Top-level config ────────────────────────────────────────────────────────

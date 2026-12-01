@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // selectionCommitRound is proposer 0's selection round 1: its PREPARE and

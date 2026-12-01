@@ -3,8 +3,8 @@ package main
 import (
 	"testing"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/validator"
+	"murmuration/internal/bench"
+	"murmuration/internal/validator"
 )
 
 // A test-set run's verification validators match answers with

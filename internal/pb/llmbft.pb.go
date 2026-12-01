@@ -4674,7 +4674,7 @@ const file_proto_llmbft_proto_rawDesc = "" +
 	"\x0fGetEpochReports\x12\x1c.pbft.GetEpochReportsRequest\x1a\x12.pbft.EpochReports\x12+\n" +
 	"\fProofRequest\x12\x0e.pbft.ProofReq\x1a\v.pbft.Proof\x121\n" +
 	"\vGetEvidence\x12\x15.pbft.EvidenceRequest\x1a\v.pbft.Proof\x12E\n" +
-	"\fSetByzantine\x12\x19.pbft.SetByzantineRequest\x1a\x1a.pbft.SetByzantineResponseB\x17Z\x15bftsimple/internal/pbb\x06proto3"
+	"\fSetByzantine\x12\x19.pbft.SetByzantineRequest\x1a\x1a.pbft.SetByzantineResponseB\x19Z\x17murmuration/internal/pbb\x06proto3"
 
 var (
 	file_proto_llmbft_proto_rawDescOnce sync.Once

@@ -7,8 +7,8 @@ import (
 
 	"time"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // The epoch record's CQ by reference. ER_e names its checkpoint quorum by one

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // The leader proposes the oldest operation that has everything its

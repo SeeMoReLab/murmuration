@@ -3,7 +3,7 @@ package validator
 import (
 	"testing"
 
-	"bftsimple/internal/squad"
+	"murmuration/internal/squad"
 )
 
 func TestSQuADRank_InPassageBeatsNotInPassage(t *testing.T) {

@@ -27,8 +27,8 @@ import (
 	"sort"
 	"strings"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/testset"
+	"murmuration/internal/config"
+	"murmuration/internal/testset"
 )
 
 func main() {

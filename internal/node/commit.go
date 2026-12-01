@@ -9,9 +9,9 @@ import (
 	"sort"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // This file implements the paper's COMMIT phase (§3.3–3.6): once the

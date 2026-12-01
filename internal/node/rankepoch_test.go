@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	pb "bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	pb "murmuration/internal/pb"
 )
 
 // epochMovingRanker ranks after moving its node's stable epoch to e — epochs

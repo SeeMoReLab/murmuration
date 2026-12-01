@@ -6,7 +6,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // Message accounting, for telemetry only: the encoded size (proto.Size) of

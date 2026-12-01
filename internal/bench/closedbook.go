@@ -3,7 +3,7 @@ package bench
 import (
 	"strings"
 
-	"bftsimple/internal/squad"
+	"murmuration/internal/squad"
 )
 
 // buildClosedBookPrompt renders a bare question (no passage) for closed-book

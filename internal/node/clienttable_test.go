@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // TestClientTableMonotonic guards against regressing recordClientTimestamp back to

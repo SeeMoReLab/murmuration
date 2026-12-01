@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // In-process round telemetry. The benchmark harness runs the whole cluster in

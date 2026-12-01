@@ -23,7 +23,7 @@ import (
 	"strconv"
 	"strings"
 
-	"bftsimple/internal/llm"
+	"murmuration/internal/llm"
 )
 
 // Judge ranks candidates from a single node's perspective. Structurally

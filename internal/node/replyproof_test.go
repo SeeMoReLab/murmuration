@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // RankingProtocol's weights are R = PR + SQ_ranking of each node's row in

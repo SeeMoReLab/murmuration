@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"bftsimple/internal/pb"
-	"bftsimple/internal/validator"
+	"murmuration/internal/pb"
+	"murmuration/internal/validator"
 )
 
 // Ranker produces an ordering of candidate answers from a single node's

@@ -1,4 +1,4 @@
-module bftsimple
+module murmuration
 
 go 1.22
 

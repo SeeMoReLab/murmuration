@@ -16,12 +16,12 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"bftsimple/internal/client"
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/validator"
+	"murmuration/internal/client"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/validator"
 )
 
 var (

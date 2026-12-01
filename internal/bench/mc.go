@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/choice"
+	"murmuration/internal/choice"
 )
 
 // buildMCPrompt renders a multiple-choice question with A/B/C/… option labels.

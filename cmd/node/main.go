@@ -14,13 +14,13 @@ import (
 
 	"google.golang.org/grpc"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/judge"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/judge"
+	"murmuration/internal/llm"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/validator"
 )
 
 // main wires up and starts one cluster node: loads config, its key pair, its

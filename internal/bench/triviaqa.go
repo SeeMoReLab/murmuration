@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // triviaqaDS is the TriviaQA closed-book dataset. The prompt is the bare

@@ -11,10 +11,10 @@ import (
 	"os"
 	"sort"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pki"
+	"murmuration/internal/bench"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/pki"
 )
 
 // Task is one line of the test set: a rendered prompt, who submits it, and

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // livecodebenchDS is LiveCodeBench (livecodebench/code_generation_lite): contest problems from LeetCode

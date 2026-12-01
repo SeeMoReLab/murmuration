@@ -6,7 +6,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"bftsimple/internal/crypto"
+	"murmuration/internal/crypto"
 )
 
 // Reuse of verified signatures (simulation.reuse_verified, default on).

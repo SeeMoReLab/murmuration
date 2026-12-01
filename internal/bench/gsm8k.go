@@ -3,8 +3,8 @@ package bench
 import (
 	"fmt"
 
-	"bftsimple/internal/numeric"
-	"bftsimple/internal/validator"
+	"murmuration/internal/numeric"
+	"murmuration/internal/validator"
 )
 
 // gsm8kDS is the GSM8K grade-school math dataset (Regime A). Each node produces

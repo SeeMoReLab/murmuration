@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/choice"
-	"bftsimple/internal/validator"
+	"murmuration/internal/choice"
+	"murmuration/internal/validator"
 )
 
 // arcDS is the AI2 ARC-Challenge grade-school science benchmark. The official

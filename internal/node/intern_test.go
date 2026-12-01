@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 
 	"google.golang.org/protobuf/proto"
 )

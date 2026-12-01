@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/llm"
-	"bftsimple/internal/validator"
+	"murmuration/internal/llm"
+	"murmuration/internal/validator"
 )
 
 // sodaDS is the SODA social-dialogue benchmark — given a few turns of context,

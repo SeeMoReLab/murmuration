@@ -21,11 +21,11 @@ import (
 	"sync"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/validator"
 )
 
 // Config is everything one client needs. Conns, PubKeys, Quorum and

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/choice"
-	"bftsimple/internal/validator"
+	"murmuration/internal/choice"
+	"murmuration/internal/validator"
 )
 
 // logiqaDS is the LogiQA logical-reasoning multiple-choice dataset (Regime A).

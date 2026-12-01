@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // gsBytesReference is the original gsBytes, built field by field with MakePayload.

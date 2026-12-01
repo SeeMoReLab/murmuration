@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
 
 	"google.golang.org/protobuf/proto"
 )

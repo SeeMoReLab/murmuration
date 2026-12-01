@@ -7,14 +7,14 @@ import (
 	"log"
 	"strings"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/config"
-	"bftsimple/internal/judge"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/testset"
-	"bftsimple/internal/validator"
+	"murmuration/internal/bench"
+	"murmuration/internal/config"
+	"murmuration/internal/judge"
+	"murmuration/internal/llm"
+	"murmuration/internal/node"
+	"murmuration/internal/pki"
+	"murmuration/internal/testset"
+	"murmuration/internal/validator"
 )
 
 // job is one round the harness submits: which sample, under which request

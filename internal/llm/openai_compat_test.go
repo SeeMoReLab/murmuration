@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
+	"murmuration/internal/config"
 
 	"gopkg.in/yaml.v3"
 )

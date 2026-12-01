@@ -3,8 +3,8 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // TestRecordAckIsAlwaysPlainCount is B2's core regression test: the

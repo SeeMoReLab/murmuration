@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	"bftsimple/internal/config"
+	"murmuration/internal/config"
 )
 
 // ReplayReputation appends each epoch's totals as applyTotals does, so it

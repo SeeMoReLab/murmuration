@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // gatedLLM answers a call only once its gate is open (or fails it with err), counting calls.

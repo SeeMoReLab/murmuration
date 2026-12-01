@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // What a node keeps of a finished request, and for how long (memory.window).

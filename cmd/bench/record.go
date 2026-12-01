@@ -4,12 +4,12 @@ import (
 	"sort"
 	"strconv"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/runlog"
-	"bftsimple/internal/testset"
+	"murmuration/internal/bench"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/runlog"
+	"murmuration/internal/testset"
 )
 
 // buildRecord assembles a runlog.Round from the proposer's in-process telemetry

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/sandbox"
-	"bftsimple/internal/validator"
+	"murmuration/internal/sandbox"
+	"murmuration/internal/validator"
 )
 
 // mbppDS is the MBPP (Mostly Basic Python Problems) benchmark — natural-language

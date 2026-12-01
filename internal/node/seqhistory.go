@@ -12,7 +12,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // Per-sequence history (n<id>_history.jsonl), for experiments only: one JSON

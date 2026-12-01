@@ -1,6 +1,6 @@
 package validator
 
-import "bftsimple/internal/mathx"
+import "murmuration/internal/mathx"
 
 // Math ranks MATH-benchmark answers the same way Numeric does, but over the
 // normalised math key, so \boxed{\frac{1}{2}} and 0.5 cluster together instead

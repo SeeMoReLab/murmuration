@@ -5,10 +5,10 @@ import (
 	"crypto/ed25519"
 	"fmt"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
 )
 
 // This file carries the client's authorization all the way to the validators.

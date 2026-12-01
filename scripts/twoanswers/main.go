@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/llm"
+	"murmuration/internal/validator"
 )
 
 func main() {

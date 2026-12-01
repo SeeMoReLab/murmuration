@@ -1,10 +1,14 @@
-# Murmuration: Byzantine-Robust Consensus for LLM Agents
+# Murmuration: Byzantine-Robust Data Processing with Untrusted LLM Agents
 
 A consensus layer in which every node pairs a consensus process with an LLM agent. Results are committed only with signed, verifiable evidence. There are three protocols, chosen per request by its `type`:
 
 - `verification` (Attest): one verifiable answer, validated by the other nodes.
 - `selection` (Compete): candidates from every node, compared by a deterministic ranking function.
 - `ranking` (Deliberate): candidates from every node, ranked by every node, with the rankings weighted by reputation.
+
+**Node numbering:** the paper numbers nodes from 1 (n1, n2, …); the code, configs and file names number them from 0,
+so the paper's n<sub>i</sub> is node i−1 here, and client-i is paired with node i. For example, the paper's faulty node
+n4 is node 3 (`paper_experiments/configs/byz_node3_*.yaml`).
 
 ## Requirements
 - Go 1.22 or later
@@ -21,7 +25,7 @@ A consensus layer in which every node pairs a consensus process with an LLM agen
 |---|---|
 | `config.yaml` | n = 4 on Gemini / Groq: the default `-config` of the binaries, the Makefile and the tests |
 | `config.llm.n{4,7,10,13}.yaml` | GPT-6 Luna and DeepSeek V4.1 Flash nodes, the paper's models (to reproduce the paper, use `paper_experiments/configs/`) |
-| `config.llm_sel150.n4.yaml` | `config.llm.n4.yaml` with a 150 s selection timeout (the single-benchmark coding runs) |
+| `config.llm_sel150.n4.yaml` | `config.llm.n4.yaml` with the single-benchmark runs' timeouts (Attest 40 s, Compete 150 s) |
 | `config.n{4,7,10,13}.yaml` | mock-LLM clusters for the runs without LLMs |
 
 ## Build and test

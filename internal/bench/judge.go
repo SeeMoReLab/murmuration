@@ -1,8 +1,8 @@
 package bench
 
 import (
-	"bftsimple/internal/judge"
-	"bftsimple/internal/llm"
+	"murmuration/internal/judge"
+	"murmuration/internal/llm"
 )
 
 // Judge is re-exported so the many JudgedDataset implementations below keep a

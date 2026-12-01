@@ -45,7 +45,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // Message-log directions.

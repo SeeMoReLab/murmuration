@@ -3,8 +3,8 @@ package bench
 import (
 	"fmt"
 
-	"bftsimple/internal/squad"
-	"bftsimple/internal/validator"
+	"murmuration/internal/squad"
+	"murmuration/internal/validator"
 )
 
 // squadDS adapts the existing internal/squad helpers to the Dataset interface.

@@ -7,11 +7,11 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/validator"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/validator"
 )
 
 // proofCluster is a 4-node, f=1 cluster on one in-memory PKI with the pure

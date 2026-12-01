@@ -6,8 +6,8 @@ import (
 	"math"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // rateKeys is the number of request keys the rate tests draw over.

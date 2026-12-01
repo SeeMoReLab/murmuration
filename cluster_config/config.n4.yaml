@@ -8,20 +8,13 @@ consensus:
   total_nodes:   4
   max_faults:    1
   quorum:        3
-  # A request's two timeouts, per request type: node_sec bounds a proposer's
-  # whole round (every phase shares it; t_retry = node_sec + 1 s, a replica's
-  # instance deadline = node_sec + vote grace + 1 s), client_sec is the client's
-  # timer t before it broadcasts. Sized for the slowest model: from
-  # the n=4 round profiles, per sequential LLM step the p95 of the
-  # slowest of the four profiled models, summed with the graces on the path,
-  # rounded up:
-  #   verification  generate 10.3 + validator generate 10.3 (3.8-flash)            → 25 s
-  #   selection     generate 85.0 + select 26.8 + check 26.8 (3.6-flash) + t_gp    → 140 s
-  #   ranking       generate 28.8 + rank 14.1 (3.8-flash) + t_gp + t_gr            → 45 s
+  # A request's two timeouts, per request type: node_sec bounds a proposer's whole round (every phase
+  # shares it; t_retry = node_sec + vote grace + 1 s); client_sec is the client's timer t before it
+  # broadcasts (= node_sec + 1 s). The LLM runs' values: Attest 20 s, Compete 60 s, Deliberate 69 s at the nodes.
   timeouts:
-    verification: {node_sec: 25,  client_sec: 27}
-    selection:    {node_sec: 140, client_sec: 142}
-    ranking:      {node_sec: 45,  client_sec: 47}
+    verification: {node_sec: 20, client_sec: 21}
+    selection:    {node_sec: 60, client_sec: 61}
+    ranking:      {node_sec: 69, client_sec: 70}
 
   # Grace periods (paper t_g / t_gp / t_gr, and t_gc): waits past a quorum so
   # slower honest nodes still count; see config.yaml for how to size them.

@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"bftsimple/internal/runlog"
+	"murmuration/internal/runlog"
 )
 
 // TestSplitOutside: a failed-over request — a failed attempt of 25 s, a

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // A verification proposer's own answer generation outlives the attempt that started it. When the attempt's

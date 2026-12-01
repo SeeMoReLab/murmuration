@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"bftsimple/internal/node"
+	"murmuration/internal/node"
 )
 
 func TestParseCrashSpec(t *testing.T) {

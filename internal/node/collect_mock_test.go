@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // simConfig is a 4-node config with node 0 on the mock LLM.

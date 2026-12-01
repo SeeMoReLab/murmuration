@@ -44,16 +44,16 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/client"
-	"bftsimple/internal/config"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/node"
-	"bftsimple/internal/pb"
-	"bftsimple/internal/pki"
-	"bftsimple/internal/runlog"
-	"bftsimple/internal/testset"
-	"bftsimple/internal/validator"
+	"murmuration/internal/bench"
+	"murmuration/internal/client"
+	"murmuration/internal/config"
+	"murmuration/internal/llm"
+	"murmuration/internal/node"
+	"murmuration/internal/pb"
+	"murmuration/internal/pki"
+	"murmuration/internal/runlog"
+	"murmuration/internal/testset"
+	"murmuration/internal/validator"
 )
 
 func main() {

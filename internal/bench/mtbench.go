@@ -3,8 +3,8 @@ package bench
 import (
 	"fmt"
 
-	"bftsimple/internal/llm"
-	"bftsimple/internal/validator"
+	"murmuration/internal/llm"
+	"murmuration/internal/validator"
 )
 
 // mtbenchDS is the MT-Bench instruction-following dataset — the first Regime-C

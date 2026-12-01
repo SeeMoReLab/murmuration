@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/llm"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/llm"
+	"murmuration/internal/pb"
 )
 
 // ByzantineBehavior enumerates the ways a faulty node can misbehave.

@@ -11,8 +11,8 @@ import (
 	"fmt"
 	"os"
 
-	"bftsimple/internal/bench"
-	"bftsimple/internal/validator"
+	"murmuration/internal/bench"
+	"murmuration/internal/validator"
 )
 
 func main() {

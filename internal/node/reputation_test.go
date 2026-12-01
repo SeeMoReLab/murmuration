@@ -5,8 +5,8 @@ import (
 	"reflect"
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // fam is the application family used by tests that only exercise one family.

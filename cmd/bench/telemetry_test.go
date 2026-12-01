@@ -3,8 +3,8 @@ package main
 import (
 	"testing"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/node"
+	"murmuration/internal/config"
+	"murmuration/internal/node"
 )
 
 // An epoch's merged record takes the first report, the leader's quorum and

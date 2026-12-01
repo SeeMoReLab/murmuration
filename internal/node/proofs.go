@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"sort"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/crypto"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/crypto"
+	"murmuration/internal/pb"
 )
 
 // This file turns the evidence of one instance (p, n) — what each of the

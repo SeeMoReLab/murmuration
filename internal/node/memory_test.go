@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"bftsimple/internal/config"
-	"bftsimple/internal/pb"
+	"murmuration/internal/config"
+	"murmuration/internal/pb"
 )
 
 // forgetOutOfMemory drops a finished request's info only once both hold: the

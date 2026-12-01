@@ -8,7 +8,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"bftsimple/internal/pb"
+	"murmuration/internal/pb"
 )
 
 // silentPeer takes every GetInstance and GetRequestCommit and answers none

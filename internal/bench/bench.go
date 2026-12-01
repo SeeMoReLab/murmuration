@@ -16,7 +16,7 @@ import (
 	"fmt"
 	"sort"
 
-	"bftsimple/internal/validator"
+	"murmuration/internal/validator"
 )
 
 // Sample is one benchmark item, already rendered into the prompt that gets

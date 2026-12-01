@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"bftsimple/internal/squad"
+	"murmuration/internal/squad"
 )
 
 // MockClient implements Client without calling any external API.
