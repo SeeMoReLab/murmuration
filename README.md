@@ -19,8 +19,8 @@ A consensus layer in which every node pairs a consensus process with an LLM agen
 ## Cluster configs (`cluster_config/`)
 | File | Use |
 |---|---|
-| `config.yaml` | n = 4 on Gemini / Groq: the default of every binary, the Makefile and the tests |
-| `config.llm.n{4,7,10,13}.yaml` | GPT-6 Luna and DeepSeek V4.1 Flash nodes, as in the paper's LLM runs |
+| `config.yaml` | n = 4 on Gemini / Groq: the default `-config` of the binaries, the Makefile and the tests |
+| `config.llm.n{4,7,10,13}.yaml` | GPT-6 Luna and DeepSeek V4.1 Flash nodes, the paper's models (to reproduce the paper, use `paper_experiments/configs/`) |
 | `config.llm_sel150.n4.yaml` | `config.llm.n4.yaml` with a 150 s selection timeout (the single-benchmark coding runs) |
 | `config.n{4,7,10,13}.yaml` | mock-LLM clusters for the runs without LLMs |
 
@@ -93,4 +93,4 @@ downloads the nine benchmark sources, checks the generated files against `expect
 the test sets to `<work_dir>/llmbft/datasets/final_LLM_run_datasets/`.
 
 ## Paper experiments
-[`paper_experiments/README.md`](paper_experiments/README.md) rebuilds every test set of the paper's evaluation and gives the commands to rerun every experiment on Google Cloud. `paper_experiments/configs/` holds the exact cluster configuration of each paper run.
+[`paper_experiments/README.md`](paper_experiments/README.md) rebuilds every test set of the paper's evaluation and shows how to rerun each experiment on Google Cloud: example commands, and the settings that change for every other run. `paper_experiments/configs/` holds the exact cluster configuration of each paper run.

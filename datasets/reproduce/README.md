@@ -6,8 +6,8 @@ This folder rebuilds, from the public upstream sources:
 - the experiments' test sets drawn from those copies (`final_LLM_run_datasets/benchmark_mix/`, and the
   first version in `benchmark_mix_v1/`).
 
-It then checks each file, byte for byte, against the checksums in `expected.sha256` (`datasets/final_LLM_run_datasets/`
-keeps the sets the paper's runs used). One command does all of it:
+It then checks each file, byte for byte, against the checksums in `expected.sha256`, those of the sets
+the paper's runs used. One command does all of it:
 
 ```bash
 pip install huggingface_hub pyarrow          # the hf CLI, and the parquet reader; also needs curl

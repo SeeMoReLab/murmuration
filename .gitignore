@@ -37,9 +37,6 @@ CLAUDE.md
 /bench
 
 
-# Test sets of the paper: rebuilt by final_experiment/datasets/README.md, not stored
-/final_experiment/datasets/**/*.jsonl
-
 # start.sh writes the per-node launch scripts here
 .launchers/
 
