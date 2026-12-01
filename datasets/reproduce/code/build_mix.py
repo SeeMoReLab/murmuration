@@ -21,13 +21,6 @@ build.py's interleave (each type, and each benchmark within it, spread evenly th
 label_per_benchmark: each client gets each type in its share (build.py's per_type_counts), and within a type
 every benchmark in that share too — dealt over each benchmark's tasks in turn, so client i's tasks of a
 benchmark are spread through the run; τc per client down the file. Writes only into this directory.
-
-  python3 -I …/build_mix.py --v1
-
-writes the first version instead, into ../benchmark_mix_v1 (the sets earlier runs used): the same tasks in the same order, labelled by build.py's label(), which deals each type's
-clients over the type's tasks as a whole. With the benchmarks interleaved, that put each client on one
-selection and one ranking benchmark (4 selection benchmarks and 4 clients, 2 ranking benchmarks: the two
-patterns repeat together).
 """
 import json
 import os
@@ -40,7 +33,7 @@ SETS = os.path.dirname(HERE)
 P95 = os.path.join(SETS, "p95_filtered")
 sys.path.insert(0, SETS)
 import build  # noqa: E402
-from build import SCALING, SPLITS, interleave, label, per_type_counts, shares, spread  # noqa: E402
+from build import SCALING, SPLITS, interleave, per_type_counts, shares, spread  # noqa: E402
 
 SEED = 67  # every draw: random.Random(f"{SEED}/{benchmark}")
 if build.SEED != SEED:
@@ -103,9 +96,7 @@ def label_per_benchmark(tasks, split):
 
 
 def main():
-    v1 = "--v1" in sys.argv[1:]
-    out_dir = os.path.join(SETS, "benchmark_mix_v1") if v1 else HERE
-    deal = (lambda tasks, split: label(tasks, split, SEED)) if v1 else label_per_benchmark
+    out_dir, deal = HERE, label_per_benchmark
     exp2, default = {}, []
     for kind in ("verification", "selection", "ranking"):
         drawn = draws(kind)
@@ -121,7 +112,7 @@ def main():
         sets[name] = deal(interleave(exp2[kind]), SPLITS["exp1_default"])
 
     manifest = {"seed": SEED, "source": "datasets/final_LLM_run_datasets/p95_filtered",
-                "labels": "label (per type; v1)" if v1 else "label_per_benchmark", "sets": {}}
+                "labels": "label_per_benchmark", "sets": {}}
     for name in sorted(sets):
         tasks = sets[name]
         with open(os.path.join(out_dir, name + ".jsonl"), "w", encoding="utf-8") as f:
@@ -136,9 +127,8 @@ def main():
             "source_benchmarks": dict(sorted(Counter(t["source_benchmark"] for t in tasks).items())),
             "clients": dict(sorted(Counter(t["client_id"] for t in tasks).items())),
         }
-        if not v1:
-            manifest["sets"][name + ".jsonl"]["client_benchmarks"] = {
-                c: dict(sorted(per_client[c].items())) for c in sorted(per_client, key=lambda c: int(c.split("-")[1]))}
+        manifest["sets"][name + ".jsonl"]["client_benchmarks"] = {
+            c: dict(sorted(per_client[c].items())) for c in sorted(per_client, key=lambda c: int(c.split("-")[1]))}
         print(f"{name}.jsonl: {len(tasks)} tasks, {manifest['sets'][name + '.jsonl']['source_benchmarks']}")
     with open(os.path.join(out_dir, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1)

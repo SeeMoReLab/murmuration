@@ -93,7 +93,7 @@ func keyOf(prompt string) promptKey {
 // promptRouter is the validator every node gets in a test-set run: it ranks
 // with the validator of the dataset the prompt came from. A node is built
 // with one validator, but a test set mixes datasets — a code task needs Code,
-// a math task Math, an MC task Choice.
+// a math task Math.
 //
 // It stays a pure function of (prompt, candidates), as validator.Rank must:
 // the table is built once from the test set and every node holds the same one,
@@ -109,8 +109,8 @@ type promptRouter struct {
 
 // SameAnswer is a verification validator's accept check in a test-set run:
 // validator.SameAnswer under the dataset the
-// prompt came from — gsm8k / math by number, logiqa by option letter, any
-// other by one answer's words in order within the other's.
+// prompt came from — gsm8k / math by number, any other by one answer's
+// words in order within the other's.
 func (r promptRouter) SameAnswer(prompt, own, proposed string) bool {
 	return validator.SameAnswer(own, proposed, r.dataset[keyOf(prompt)])
 }

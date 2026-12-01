@@ -1,10 +1,10 @@
 #!/bin/bash
-# Step 1: download the upstream sources of the experiment-2 benchmarks, each pinned to one commit.
+# Step 1: download the upstream sources of the paper's nine benchmarks, each pinned to one commit.
 #
 #   ./download.sh <raw_dir>
 #
 # Each commit is what the repository's main branch was on 2026-09-27, when the sources were first downloaded
-# (no source has changed since, except GSM8K-Platinum and WildBench, added on 2026-11-19/20 at these same commits).
+# (no source has changed since; GSM8K-Platinum was added on 2026-11-19 at this same commit).
 # A commit names fixed bytes, so the same command always gets the same files; raw.sha256 checks them.
 # Layout: <raw_dir>/<family>/<benchmark>/<the repository's own paths>, as the first download had it.
 # Needs: hf (pip install huggingface_hub), curl.
@@ -31,9 +31,6 @@ ghget() { # family/benchmark repo commit path…
 }
 
 # Verification (experiment 2.1)
-hfget deterministic/gsm8k openai/gsm8k 740312add88f781978c0658806c59bc2815b9866 \
-  main/test-00000-of-00001.parquet main/train-00000-of-00001.parquet \
-  socratic/test-00000-of-00001.parquet socratic/train-00000-of-00001.parquet
 hfget deterministic/gsm8k_platinum madrylab/gsm8k-platinum e762492455a1cf7967de89f05b6bef72fc713b66 \
   main/test-00000-of-00001.parquet
 MATH_FILES=()
@@ -64,7 +61,5 @@ ghget open_ended/mt_bench_101 mtbench101/mt-bench-101 bc18b3e2c18c99164e11528f1a
   data/subjective/mtbench101.jsonl
 hfget open_ended/soda_eval Johndfm/soda_eval a70c2268e290f04096a0a0f3b1ea0a089cbdbe3b \
   data/test-00000-of-00001.parquet data/val-00000-of-00001.parquet data/train-00000-of-00001.parquet
-hfget open_ended/wildbench allenai/WildBench 26c49eb39d7d5ce2099b0bbafed5a88dcce954ec \
-  v2/test-00000-of-00001.parquet
 
 echo "downloaded into $RAW"

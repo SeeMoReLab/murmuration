@@ -28,13 +28,12 @@ type Validator interface {
 
 // Config selects the validator implementation.
 type Config struct {
-	Type string `yaml:"type"` // one of "" (default)/"scored"/"squad"/"numeric"/"math"/"choice"/"code"
+	Type string `yaml:"type"` // one of "" (default)/"scored"/"squad"/"numeric"/"math"/"code"
 }
 
 // New builds a Validator from config. "scored" is the default general-purpose
 // ranker; the rest are domain rankers that add a hard correctness filter for
-// their answer shape (a span in the passage, a parsed number, an option letter,
-// code that runs). An unknown type is an error rather than a silent fallback —
+// their answer shape (a span in the passage, a parsed number, code that runs). An unknown type is an error rather than a silent fallback —
 // substituting a different ranker would quietly invalidate a benchmark run.
 func New(cfg Config) (Validator, error) {
 	switch strings.ToLower(cfg.Type) {
@@ -46,8 +45,6 @@ func New(cfg Config) (Validator, error) {
 		return Numeric{}, nil
 	case "math":
 		return Math{}, nil
-	case "choice":
-		return Choice{}, nil
 	case "code":
 		return Code{}, nil
 	default:

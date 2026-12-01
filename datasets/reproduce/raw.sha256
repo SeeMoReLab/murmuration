@@ -1,8 +1,4 @@
 # sha256 of every file download.sh fetches, relative to <raw_dir>; for a Hugging Face file it is the repository's own LFS sha256 at that commit.
-ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59  deterministic/gsm8k/main/test-00000-of-00001.parquet
-ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d  deterministic/gsm8k/main/train-00000-of-00001.parquet
-477dba7028204b465491b8f346ec774262ccd77147d942a0881e94cc6da7c99e  deterministic/gsm8k/socratic/test-00000-of-00001.parquet
-54eb5fd2105a9126ac6410541b2e9dbe0199701258957c9af02d9ed675c90378  deterministic/gsm8k/socratic/train-00000-of-00001.parquet
 0c466762794c61ef364b7f72c3cb7e8bf9e5d8feca2c62e1bfce81eae7c7a1ea  deterministic/gsm8k_platinum/main/test-00000-of-00001.parquet
 0e04a850dac9cfc758eac0c80afd2d0cc65e29ea72f916c8ac1045b12af937f5  deterministic/math/algebra/test-00000-of-00001.parquet
 73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f  deterministic/math/algebra/train-00000-of-00001.parquet
@@ -40,4 +36,3 @@ dc36b955c55b55271709e14224a2f2ed73549e122daed228284294df9fe4f322  efficiency/cof
 fb5785d102052b40d926bcc9c3edf2a0d6af45d39dbee139cbc7be3d69d037aa  open_ended/soda_eval/data/test-00000-of-00001.parquet
 ef6c334291fa54d7fcdb6ceb59cb3e9d7d17462c263ddc30a6eafd71af6121f4  open_ended/soda_eval/data/train-00000-of-00001.parquet
 da7d9db0a92381b725fe4e2c9d4fca0bf626f0bc9ddcd44b324ba80516e77219  open_ended/soda_eval/data/val-00000-of-00001.parquet
-e1fbdc5d46deca34e77f92991c23b0476860e26adf2bf28379a3bb3bf00d3ed6  open_ended/wildbench/v2/test-00000-of-00001.parquet

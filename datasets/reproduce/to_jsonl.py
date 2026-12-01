@@ -88,8 +88,6 @@ def write_rows(rel, rows):
 
 
 # verification
-for cfg in ("main", "socratic"):
-    parquet_dir(f"deterministic/gsm8k/{cfg}", f"deterministic/gsm8k/{cfg}")
 parquet_dir("deterministic/gsm8k_platinum/main", "deterministic/gsm8k_platinum/main")
 for subj in ("algebra", "counting_and_probability", "geometry", "intermediate_algebra", "number_theory",
              "prealgebra", "precalculus"):
@@ -106,4 +104,3 @@ parquet_dir("efficiency/mercury/data", "efficiency/mercury")
 # ranking
 copy("open_ended/mt_bench_101/data/subjective/mtbench101.jsonl", "open_ended/mt_bench_101/mtbench101.jsonl")
 parquet_dir("open_ended/soda_eval/data", "open_ended/soda_eval")
-parquet_dir("open_ended/wildbench/v2", "open_ended/wildbench/v2")

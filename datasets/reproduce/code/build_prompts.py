@@ -23,10 +23,8 @@ Row schema (one JSON object per line):
 
 Efficiency prompts follow each benchmark's official template, verified against
 its repo (Mercury prompt_generate, EffiBench prompts/prompt.txt, BigO(Bench)
-complexity_generation, COFFE final_prompt, EvalPlus perf-instruct, EvalPlus
-instruct (HumanEval), PIE
-knn prompt, CodeGolf Bench prompt template, ARC-AGI convention). Each gets the
-same efficiency/brevity + self-check addition (golf: the brevity-only version).
+complexity_generation, COFFE final_prompt). Each gets the same efficiency/brevity
++ self-check addition.
 
 EffiBench's `small_test_cases` (the visible example asserts) are not in the HF
 copy (effibench.jsonl), so they are joined from the official GitHub
@@ -34,13 +32,12 @@ data/dataset.json, kept beside it as effibench/dataset.json.
 
 Usage:
     python3 -I build_prompts.py                 # build every family
-    python3 -I build_prompts.py --only gsm8k,pie  # rebuild these benchmarks, keep the rest
+    python3 -I build_prompts.py --only math,coffe  # rebuild these benchmarks, keep the rest
     python3 -I build_prompts.py --check         # validate the outputs
 """
 
 import argparse
 import ast
-import doctest
 import hashlib
 import json
 import os
@@ -93,23 +90,6 @@ def statements(code):
 
 
 # ---------------------------------------------------------------- deterministic
-
-CLOSED_BOOK = ("Answer the question with the shortest factual answer only "
-               "(a name, date, number or short phrase).\n\nQuestion: {q}\n\nAnswer:")
-
-
-def gsm8k():
-    for rec, pos in records("deterministic/gsm8k.jsonl"):
-        gold = rec["answer"].rsplit("####", 1)[-1].strip().replace(",", "")
-        if "####" not in rec["answer"] or not gold:
-            yield Skip("no #### answer")
-            continue
-        yield {
-            "source": {"benchmark_id": pos, **tags(rec)},
-            "prompt": ("Solve the following math word problem. Respond with only the final answer as a plain "
-                       "number, with no explanation or working.\n\nProblem: " + rec["question"].strip()),
-            "gold_answer": [gold],
-        }
 
 
 def gsm8k_platinum():
@@ -176,83 +156,6 @@ def squad():
         }
 
 
-def logiqa():
-    for rec, pos in records("deterministic/logiqa.jsonl"):
-        opts = rec["options"]
-        if not isinstance(rec.get("answer"), int) or not 0 <= rec["answer"] < len(opts):
-            yield Skip("bad answer index")
-            continue
-        letters = "ABCDEFGH"
-        lines = "\n".join(f"{letters[i]}) {o.strip()}" for i, o in enumerate(opts))
-        yield {
-            "source": {"benchmark_id": pos, **tags(rec)},
-            "prompt": ("Read the passage and answer the multiple-choice question. Respond with the letter of "
-                       f"the correct option only.\n\nPassage:\n{rec['context'].strip()}\n\nQuestion: "
-                       f"{rec['question'].strip()}\n\n{lines}\n\nAnswer:"),
-            "gold_answer": [letters[rec["answer"]]],
-        }
-
-
-def natural_questions():
-    for rec, pos in records("deterministic/natural_questions.jsonl"):
-        gold = list(dict.fromkeys(a.strip() for a in rec["answer"] if a.strip()))
-        if not gold:
-            yield Skip("no answer")
-            continue
-        yield {
-            "source": {"benchmark_id": pos, **tags(rec)},
-            "prompt": CLOSED_BOOK.format(q=rec["question"].strip()),
-            "gold_answer": gold,
-        }
-
-
-def triviaqa():
-    seen = set()
-    for rec, pos in records("deterministic/triviaqa.jsonl"):
-        if rec["question_id"] in seen:
-            yield Skip("repeated question_id")
-            continue
-        seen.add(rec["question_id"])
-        ans = rec["answer"]
-        gold = list(dict.fromkeys(a.strip() for a in [ans.get("value") or ""] + (ans.get("aliases") or [])
-                                  if a and a.strip()))
-        if not gold:
-            yield Skip("no answer")
-            continue
-        yield {
-            "source": {"benchmark_id": rec["question_id"], **tags(rec)},
-            "prompt": CLOSED_BOOK.format(q=rec["question"].strip()),
-            "gold_answer": gold,
-        }
-
-
-def hotpotqa():
-    seen = set()
-    with open(path("deterministic/hotpotqa.jsonl"), encoding="utf-8") as f:
-        counters = Counter()
-        for line in f:
-            if line.startswith(('{"_subset":"fullwiki"', '{"_subset": "fullwiki"')):
-                continue  # the same questions again, without the distractor setting
-            rec = json.loads(line)
-            key = f"{rec['_subset']}/{rec['_split']}"
-            counters[key] += 1
-            if rec["id"] in seen:
-                yield Skip("repeated id")
-                continue
-            seen.add(rec["id"])
-            ctx = rec["context"]
-            paras = "\n\n".join(f"[{i + 1}] {t}\n{''.join(s).strip()}"
-                                for i, (t, s) in enumerate(zip(ctx["title"], ctx["sentences"])))
-            yield {
-                "source": {"benchmark_id": rec["id"], **tags(rec), "type": rec.get("type"),
-                           "level": rec.get("level")},
-                "prompt": ("Answer the question using the paragraphs below. Respond with the shortest answer "
-                           "only (a name, date, number, short phrase, or yes/no).\n\n"
-                           f"{paras}\n\nQuestion: {rec['question'].strip()}\n\nAnswer:"),
-                "gold_answer": [rec["answer"].strip()],
-            }
-
-
 # ---------------------------------------------------------------- efficiency
 
 EFF_NOTE = (
@@ -263,13 +166,6 @@ EFF_NOTE = (
     "inputs. Before answering, trace your code by hand on the examples given above (if any) and on edge "
     "cases you construct yourself (minimum or empty input, maximum sizes, duplicates, negative numbers), "
     "and fix any failure. Respond with only the code, in a single ```python block."
-)
-
-GOLF_NOTE = (
-    "\n\nGoal: the shortest correct program, counted in UTF-8 bytes of the whole code.\n"
-    "Your code will be judged on hidden test cases that are not shown here. Before answering, trace your "
-    "code by hand on the examples given above (if any) and on edge cases you construct yourself, and fix "
-    "any failure. Respond with only the code, in a single ```python block."
 )
 
 
@@ -410,160 +306,7 @@ def coffe():
         }
 
 
-def evalperf():
-    for rec, pos in records("efficiency/evalperf.jsonl"):
-        yield {
-            "source": {"benchmark_id": rec["task_id"], **tags(rec)},
-            # EvalPlus codegen.py perf-instruct prefix + provider/utility.py wrapping
-            "prompt": ("Please provide an efficient and self-contained Python script that solves the following "
-                       f"problem in a markdown code block:\n```\n{rec['prompt'].strip()}\n```" + EFF_NOTE),
-            "test_cases": {"format": "function_call_perf", "entry_point": rec.get("entry_point"),
-                           "visible": [], "hidden": [{"input": rec["pe_input"], "kind": "pe_input"}]},
-        }
-
-
-def doctest_case(ex):
-    """A >>> example as {input, output}: the closing quotes cut off; ">>> f(x) == y" with no
-    output line split into f(x) and y."""
-    src, want = ex.source.strip(), re.sub(r"\s*(\"\"\"|''')$", "", ex.want.strip())
-    if not want:
-        try:
-            node = ast.parse(src, mode="eval").body
-        except SyntaxError:
-            node = None
-        if isinstance(node, ast.Compare) and len(node.ops) == 1 and isinstance(node.ops[0], ast.Eq):
-            return {"input": ast.get_source_segment(src, node.left),
-                    "output": ast.get_source_segment(src, node.comparators[0])}
-    return {"input": src, "output": want}
-
-
-def humaneval():
-    parser = doctest.DocTestParser()
-    for rec, pos in records("efficiency/humaneval.jsonl"):
-        # the docstring's >>> examples, as the prompt shows them; the other prompts show theirs in prose
-        shown = [doctest_case(ex) for ex in parser.get_examples(rec["prompt"])]
-        yield {
-            "source": {"benchmark_id": rec["task_id"], **tags(rec)},
-            # EvalPlus codegen.py instruct prefix + provider/utility.py wrapping
-            "prompt": ("Please provide a self-contained Python script that solves the following problem in a "
-                       f"markdown code block:\n```\n{rec['prompt'].strip()}\n```" + EFF_NOTE),
-            "test_cases": {"format": "function_check", "entry_point": rec["entry_point"], "visible": shown,
-                           "hidden": [{"check": rec["test"], "kind": "check"}]},
-        }
-
-
-def pie():
-    for rec, pos in records("efficiency/pie.jsonl"):
-        yield {
-            "source": {"benchmark_id": f"{rec['problem_id']}/{rec['submission_id_v0']}", **tags(rec),
-                       "tests": "not_in_dataset"},
-            # PIE knn prompt "# slower version: ... # optimized version of the same code:"
-            "prompt": ("Rewrite the slower Python program below into a faster version that prints the same "
-                       "output for every input." + EFF_NOTE +
-                       f"\n\n# slower version:\n\n{rec['input']}\n\n# optimized version of the same code:"),
-            "test_cases": {"format": "stdio", "visible": [], "hidden": []},
-        }
-
-
-# CodeGolf Bench prompt template; {{EXAMPLE}} carries the I/O contract (code.golf shows no sample I/O)
-CODEGOLF_TEMPLATE = """You are an expert code golfer, tasked with solving programming challenges using the minimum number of characters or bytes possible while maintaining functionality. Your goal is to provide correct, extremely concise solutions to coding problems.
-
-Here's the code golf challenge you need to solve:
-
-problem_name : {name}
-
-problem_description :
-{description}
-
-programming_language : Python
-
-{io}
-
-Remember these key points:
-- Ensure that the solution will execute within the specified time limit of 5 seconds.
-- Ensure your final code is free of syntax errors.
-
-Provide your solution in the following format:
-Your ultra-concise final code should start with triple backquotes (Python) and end in triple backquotes."""
-
-
-def codegolf():
-    with open(path("efficiency/codegolf_problems/_index.json"), encoding="utf-8") as f:
-        index = json.load(f)
-    for entry in index:
-        with open(path("efficiency/codegolf_problems", entry["file"]), encoding="utf-8") as f:
-            rec = json.load(f)
-        takes = rec.get("takes_input") in (True, "True", "true")
-        io = ("Input: the program receives its inputs as command-line arguments; read them from sys.argv[1:]. "
-              "Output: print the result to standard output." if takes else
-              "Input: none. Output: print the result to standard output.")
-        yield {
-            "source": {"benchmark_id": rec["id"], "category": rec.get("category"),
-                       "experimental": rec.get("experimental") in (True, "True", "true"), "url": rec.get("url")},
-            "prompt": CODEGOLF_TEMPLATE.format(name=rec["name"], description=rec["problem_statement"].strip(),
-                                               io=io) + GOLF_NOTE,
-            "test_cases": {"format": "argv_stdout" if takes else "stdout", "visible": [],
-                           "hidden": rec.get("test_cases") or []},
-        }
-
-
-def grid(g):
-    """A grid as JSON, one row per line."""
-    return "[" + ",\n ".join(json.dumps(row) for row in g) + "]"
-
-
-def google_code_golf():
-    folder = path("efficiency/google-code-golf-2025")
-    for name in sorted(n for n in os.listdir(folder) if re.fullmatch(r"task\d{3}\.json", n)):
-        with open(os.path.join(folder, name), encoding="utf-8") as f:
-            task = json.load(f)
-        shown = "\n\n".join(f"Example {i + 1}\nInput:\n{grid(ex['input'])}\nOutput:\n{grid(ex['output'])}"
-                            for i, ex in enumerate(task["train"]))
-        tests = "\n\n".join(f"Test input {i + 1}:\n{grid(ex['input'])}" for i, ex in enumerate(task["test"]))
-        # ARC-AGI convention: demonstration pairs + test inputs shown, test outputs hidden
-        prompt = ("You are an expert code golfer. Write a Python 3 function `p(g)` that solves the ARC-AGI task "
-                  "below. The input `g` is a grid given as a list of lists of integers 0-9 (each integer is a "
-                  "color); `p(g)` must return the output grid in the same form. The examples demonstrate the "
-                  f"transformation.\n\n{shown}\n\n{tests}" + GOLF_NOTE)
-        yield {
-            "source": {"benchmark_id": name[:-5]},
-            "prompt": prompt,
-            "test_cases": {"format": "arc_grid", "entry_point": "p", "visible": task["train"],
-                           "hidden": [dict(ex, kind="test") for ex in task["test"]] +
-                                     [dict(ex, kind="arc-gen") for ex in task.get("arc-gen", [])]},
-        }
-
-
 # ---------------------------------------------------------------- open-ended
-
-def turns(v):
-    """A list of turns that may arrive as a JSON-encoded string."""
-    if isinstance(v, str):
-        try:
-            v = json.loads(v)
-        except ValueError:
-            return [v]
-    return [t for t in v or [] if isinstance(t, str)]
-
-
-def chatbot_arena():
-    for rec, pos in records("open_ended/chatbot_arena.jsonl"):
-        first = (turns(rec.get("prompt")) or [""])[0].strip()
-        if not first:
-            yield Skip("empty first turn")
-            continue
-        yield {"source": {"benchmark_id": str(rec["id"]), **tags(rec)}, "prompt": first}
-
-
-def mt_bench():
-    seen = set()
-    for rec, pos in records("open_ended/mt_bench.jsonl"):
-        if rec["question_id"] in seen:
-            yield Skip("repeated question_id")
-            continue
-        seen.add(rec["question_id"])
-        yield {"source": {"benchmark_id": str(rec["question_id"])},
-               "prompt": rec["conversation_a"][0]["content"].strip()}
 
 
 def mt_bench_101():
@@ -582,25 +325,6 @@ def mt_bench_101():
         yield {"source": {"benchmark_id": str(rec["id"]), "subset": rec.get("task")}, "prompt": prompt}
 
 
-def wildbench():
-    for rec, pos in records("open_ended/wildbench.jsonl"):
-        convo = rec.get("conversation_input") or []
-        if not convo or convo[-1].get("role") != "user" or not (convo[-1].get("content") or "").strip():
-            yield Skip("no final user turn")
-            continue
-        last = convo[-1]["content"].strip()
-        if len(convo) == 1:
-            prompt = last
-        else:
-            said = {"user": "User", "assistant": "Assistant"}
-            history = "\n\n".join(f"{said[t['role']]}: {t['content'].strip()}" for t in convo[:-1])
-            prompt = ("The following is a conversation between a user and an assistant.\n\n"
-                      f"{history}\n\nUser: {last}\n\nRespond as the assistant to the last user turn.")
-        yield {"source": {"benchmark_id": rec["session_id"], **tags(rec), "primary_tag": rec.get("primary_tag"),
-                          "turns": len(convo)},
-               "prompt": prompt}
-
-
 def soda_eval():
     for rec, pos in records("open_ended/soda_eval.jsonl"):
         history = (rec.get("dialog_history") or "").strip()
@@ -616,23 +340,12 @@ def soda_eval():
         }
 
 
-def toqb():
-    for rec, pos in records("open_ended/toqb.jsonl"):
-        yield {"source": {"benchmark_id": f"{rec.get('_subset')}/{rec['id']}", **tags(rec)},
-               "prompt": f"Domain: {rec['domain']}\n\n{rec['query'].strip()}"}
-
-
 # ---------------------------------------------------------------- driver
 
 TRANSFORMS = {
-    "deterministic": [("gsm8k", gsm8k), ("math", math_), ("squad", squad), ("logiqa", logiqa),
-                      ("natural_questions", natural_questions), ("triviaqa", triviaqa), ("hotpotqa", hotpotqa),
-                      ("gsm8k_platinum", gsm8k_platinum)],
-    "efficiency": [("mercury", mercury), ("effibench", effibench), ("bigobench", bigobench), ("coffe", coffe),
-                   ("evalperf", evalperf), ("humaneval", humaneval), ("pie", pie), ("codegolf", codegolf),
-                   ("google_code_golf", google_code_golf)],
-    "open_ended": [("chatbot_arena", chatbot_arena), ("mt_bench", mt_bench), ("mt_bench_101", mt_bench_101),
-                   ("soda_eval", soda_eval), ("toqb", toqb), ("wildbench", wildbench)],
+    "deterministic": [("math", math_), ("squad", squad), ("gsm8k_platinum", gsm8k_platinum)],
+    "efficiency": [("mercury", mercury), ("effibench", effibench), ("bigobench", bigobench), ("coffe", coffe)],
+    "open_ended": [("mt_bench_101", mt_bench_101), ("soda_eval", soda_eval)],
 }
 
 
@@ -688,22 +401,8 @@ def norm(s):
 def expected_strings(bench, tc):
     """Strings a hidden case would reveal if they appeared in the prompt."""
     for case in tc.get("hidden", []):
-        if bench == "google_code_golf":
-            if case.get("kind") == "test":
-                yield grid(case["output"])
-            continue
         if bench == "effibench":
             yield case
-            continue
-        if bench == "evalperf":
-            yield case["input"]
-            continue
-        if bench == "humaneval":
-            # the expected value of each `assert candidate(...) == expected`
-            for node in ast.walk(ast.parse(case["check"])):
-                if (isinstance(node, ast.Assert) and isinstance(node.test, ast.Compare)
-                        and isinstance(node.test.ops[0], ast.Eq)):
-                    yield ast.get_source_segment(case["check"], node.test.comparators[0])
             continue
         out = case.get("output", case.get("expected"))
         if isinstance(out, list) and len(out) == 1:
@@ -729,7 +428,7 @@ def check():
             ok = False
             continue
         ids, counts = set(), Counter()
-        overlap, overlap_shown, leaks, hidden_n = Counter(), Counter(), Counter(), Counter()
+        overlap, overlap_shown, hidden_n = Counter(), Counter(), Counter()
         with open(out_path, encoding="utf-8") as f:
             for lineno, line in enumerate(f, 1):
                 r = json.loads(line)
@@ -760,8 +459,6 @@ def check():
                         continue  # short outputs ("3", "YES") match anywhere; not evidence of a leak
                     if s in shown:
                         overlap_shown[bench] += 1  # the paper shows this case itself
-                    elif bench in ("google_code_golf", "evalperf"):
-                        leaks[bench] += 1
                     else:
                         overlap[bench] += 1
         print(f"{family}/{OUT_NAME}: {sum(counts.values())} rows")
@@ -769,10 +466,8 @@ def check():
             line = f"  {bench}: {counts[bench]}"
             if family == "efficiency":
                 line += (f", hidden cases {hidden_n[bench]}, in prompt: {overlap_shown[bench]} also visible, "
-                         f"{overlap[bench]} statement examples, {leaks[bench]} leaks")
+                         f"{overlap[bench]} statement examples")
             print(line)
-            if leaks[bench]:
-                ok = False
     print("OK" if ok else "FAILED")
     return ok
 

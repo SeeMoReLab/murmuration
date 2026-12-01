@@ -48,7 +48,7 @@ func fixture(name string) string {
 	return filepath.Join("..", "bench", "testdata", name)
 }
 
-// fixtureSpec draws from the suite fixtures: gsm8k (4), math, mbpp (4), mtbench (3).
+// fixtureSpec draws from the suite fixtures: gsm8k (4), math, effibench (3), mtbench (3).
 func fixtureSpec() *Spec {
 	return &Spec{
 		TotalTasks: 10,
@@ -60,7 +60,7 @@ func fixtureSpec() *Spec {
 				"math":  {Percent: 50, Path: fixture("math_mini.jsonl")},
 			}},
 			"efficiency": {Percent: 30, Type: "selection", Datasets: map[string]DatasetSpec{
-				"mbpp": {Percent: 100, Path: fixture("mbpp_mini.jsonl")},
+				"effibench": {Percent: 100, Path: fixture("effibench_mini.jsonl")},
 			}},
 			"open_ended": {Percent: 30, Type: "ranking", Datasets: map[string]DatasetSpec{
 				"mtbench": {Percent: 100, Path: fixture("mtbench_mini.jsonl")},
@@ -115,7 +115,7 @@ func TestGenerateHonorsEverySplit(t *testing.T) {
 			t.Errorf("category %s: %d tasks, want %d", k, byCat[k], want)
 		}
 	}
-	for k, want := range map[string]int{"gsm8k": 2, "math": 2, "mbpp": 3, "mtbench": 3} {
+	for k, want := range map[string]int{"gsm8k": 2, "math": 2, "effibench": 3, "mtbench": 3} {
 		if byDS[k] != want {
 			t.Errorf("dataset %s: %d tasks, want %d", k, byDS[k], want)
 		}
@@ -187,7 +187,7 @@ func TestGenerateIsDeterministic(t *testing.T) {
 
 func TestGenerateRefusesTooFewSamples(t *testing.T) {
 	s := fixtureSpec()
-	s.TotalTasks = 40 // mbpp's 30% = 12 > its 4 fixture samples
+	s.TotalTasks = 40 // effibench's 30% = 12 > its 3 fixture samples
 	if _, err := Generate(s, []int32{0, 1, 2, 3}); err == nil || !strings.Contains(err.Error(), "needs") {
 		t.Fatalf("want a too-few-samples error, got %v", err)
 	}
@@ -209,7 +209,7 @@ func TestValidateRejects(t *testing.T) {
 		"categories sum":   func(s *Spec) { c := s.Categories["open_ended"]; c.Percent = 20; s.Categories["open_ended"] = c },
 		"datasets sum":     func(s *Spec) { s.Categories["deterministic"].Datasets["math"] = DatasetSpec{Percent: 40, Path: "x"} },
 		"unknown dataset":  func(s *Spec) { s.Categories["efficiency"].Datasets["nosuch"] = DatasetSpec{Path: "x"} },
-		"missing path":     func(s *Spec) { s.Categories["efficiency"].Datasets["mbpp"] = DatasetSpec{Percent: 100} },
+		"missing path":     func(s *Spec) { s.Categories["efficiency"].Datasets["effibench"] = DatasetSpec{Percent: 100} },
 		"bad type":         func(s *Spec) { c := s.Categories["efficiency"]; c.Type = "fast"; s.Categories["efficiency"] = c },
 		"dataset in two": func(s *Spec) {
 			s.Categories["open_ended"].Datasets["mtbench"] = DatasetSpec{Percent: 50, Path: "x"}

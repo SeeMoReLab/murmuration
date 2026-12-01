@@ -6,7 +6,7 @@ plain mode reads are no longer in the repository; paper_experiments/run_results/
 
   python3 -I datasets/final_LLM_run_datasets/p95_filtered/build_p95.py
 
-For each of the 12 runs: p95 of total_ms over every request (linear interpolation between ranks, the report's
+For each of the 9 runs: p95 of total_ms over every request (linear interpolation between ranks, the report's
 p95); a task is kept iff its total_ms <= p95. The kept rows are copied from the test set byte for byte, in file
 order, so task_id and each client's timestamp (τc) keep their values and have gaps (cmd/bench only requires each
 client's τc to increase). Output <test set name minus its count>_p95_<kept>.jsonl here, and manifest.json: per
@@ -35,9 +35,6 @@ REPORT_RUNS = [
     ("exp2.2_coffe_all_756", "LLM_run_bench_code_sel150"),
     ("exp2.2_effibench_train_1000", "LLM_run_bench_code_sel150"),
     ("exp2.2_mercury_train-eval_1000", "LLM_run_bench_code_sel150"),
-    ("exp2.2_mercury_easy_train-eval_534", "LLM_run_bench_code_sel150"),
-    ("exp2.2_mercury_medium_train-eval_1000", "LLM_run_bench_code_sel150"),
-    ("exp2.2_mercury_hard_train-eval_306", "LLM_run_bench_code_sel150"),
     ("exp2.3_soda_eval_test_1000", "LLM_run_bench_1000_v2"),
     ("exp2.3_mt_bench_101_all_1000", "LLM_run_bench_1000_fast"),
 ]

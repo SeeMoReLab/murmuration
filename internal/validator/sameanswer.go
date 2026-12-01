@@ -16,21 +16,16 @@ import (
 // The dataset groups.
 var (
 	numericSets = map[string]bool{"gsm8k": true, "math": true}
-	choiceSets  = map[string]bool{"logiqa": true}
 )
 
 // SameAnswer reports whether a and b are the same answer for dataset:
 //   - gsm8k / math: the same number (lenient: 15.00 = 15, \frac{1}{2} = 1/2), else the same lenient text;
-//   - logiqa: the same option letter;
 //   - else: one answer's words in order within the other's ("four" / "four teams"), never a number
 //     inside another ("4" / "12–4"), and never when only one of them is negated
 //     ("Rivera" / "the passage does not mention Rivera").
 func SameAnswer(a, b, dataset string) bool {
 	if numericSets[dataset] {
 		return MatchNumber(a, b)
-	}
-	if choiceSets[dataset] {
-		return MatchChoice(a, b)
 	}
 	return MatchText(a, b)
 }
@@ -44,14 +39,6 @@ func MatchNumber(a, b string) bool {
 		return math.Abs(nx-ny) <= 1e-6*math.Max(1, math.Abs(ny))
 	}
 	return x != "" && x == y
-}
-
-// MatchChoice is same_answer on logiqa: the same option letter, else the text rule.
-func MatchChoice(a, b string) bool {
-	if la, lb := optionLetter(a), optionLetter(b); la != "" && lb != "" {
-		return la == lb
-	}
-	return MatchText(a, b)
 }
 
 // MatchText is same_answer on every other dataset.
@@ -92,7 +79,6 @@ var (
 	leadingVar = regexp.MustCompile(`^\s*[a-zA-Z]\s*(?:=|\\in)\s*`)
 	numberRe   = regexp.MustCompile(`^(-?\d+(?:\.\d+)?)(?:/(\d+(?:\.\d+)?))?$`)
 	wordRe     = regexp.MustCompile(`\d+(?:[./–-]\d+)*|[\p{L}\p{N}]+`)
-	optionRe   = regexp.MustCompile(`^\s*\(?([A-Ea-e])`)
 )
 
 // dropThousandsCommas removes a comma with a digit before it and three digits
@@ -199,19 +185,4 @@ func isAlpha(r []rune) bool {
 		}
 	}
 	return len(r) > 0
-}
-
-// optionLetter is the option letter an answer starts with ("C", "(C)", "C) …"),
-// "" if none: the letter must be followed by ")", ".", ":", a space or the end.
-func optionLetter(text string) string {
-	t := CleanAnswer(text)
-	m := optionRe.FindStringSubmatchIndex(t)
-	if m == nil {
-		return ""
-	}
-	rest := []rune(t[m[1]:])
-	if len(rest) > 0 && !strings.ContainsRune(").:", rest[0]) && !unicode.IsSpace(rest[0]) {
-		return ""
-	}
-	return strings.ToUpper(t[m[2]:m[3]])
 }

@@ -1,5 +1,0 @@
-{"instruction": "Write a single haiku about autumn leaves.", "dataset": "helpful_base"}
-{"instruction": "Explain in two sentences why the sky appears blue during the day.", "dataset": "helpful_base"}
-{"instruction": "Give me three concise tips for writing a clear technical email.", "dataset": "self-instruct"}
-{"instruction": "Summarise the plot of 'The Tortoise and the Hare' in one sentence.", "dataset": "helpful_base"}
-{"instruction": "List two pros and two cons of working from home.", "dataset": "vicuna"}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Merge each dataset's subset/split files into one JSONL per dataset.
 
-    datasets/{benchmark,unused}_datasets/<category>/<name>/<subset>/<split>.jsonl  ->  …/<category>/<name>.jsonl
+    datasets/benchmark_datasets/<category>/<name>/<subset>/<split>.jsonl  ->  …/<category>/<name>.jsonl
 
 Records are copied byte-for-byte; only a provenance prefix is spliced in after
 the opening brace: {"_subset": ..., "_split": ..., <original fields>}. The
@@ -11,13 +11,8 @@ cmd/bench -n reads from the top of the file.
 
 The manifest is explicit rather than globbed so that ordering and exclusions
 are deliberate. Excluded on purpose:
-  hotpotqa/fullwiki/test, triviaqa/test    no gold answers
-  evalperf/demo                            its 2 tasks are already in test
   bigobench/complexity_labels_light,
   bigobench/problem_and_human_solutions_list   labels / source pool, not tasks
-  pie/knn_prompts/*                        C++, same 982 problems three times
-  pie/sample/codex_greedy_outputs          model outputs, not tasks
-  pie/problem_list                         metadata
 
 Usage: python3 scripts/merge_datasets.py [datasets_dir]
 """
@@ -28,25 +23,8 @@ import sys
 
 # (source path relative to the dataset dir, subset or None, split or None)
 MANIFEST = {
-    "unused_datasets/deterministic/gsm8k": [
-        ("main/test.jsonl", "main", "test"),
-        ("socratic/test.jsonl", "socratic", "test"),
-        ("main/train.jsonl", "main", "train"),
-        ("socratic/train.jsonl", "socratic", "train"),
-    ],
     "benchmark_datasets/deterministic/gsm8k_platinum": [
         ("main/test.jsonl", "main", "test"),
-    ],
-    "unused_datasets/deterministic/hotpotqa": [
-        ("distractor/validation.jsonl", "distractor", "validation"),
-        ("fullwiki/validation.jsonl", "fullwiki", "validation"),
-        ("distractor/train.jsonl", "distractor", "train"),
-        ("fullwiki/train.jsonl", "fullwiki", "train"),
-    ],
-    "unused_datasets/deterministic/logiqa": [
-        (f"{lang}/{split}.jsonl", lang, split)
-        for split in ("test", "validation", "train")
-        for lang in ("en", "zh")
     ],
     "benchmark_datasets/deterministic/math": [
         (f"{subject}/{split}.jsonl", subject, split)
@@ -61,15 +39,7 @@ MANIFEST = {
             "precalculus",
         )
     ],
-    "unused_datasets/deterministic/natural_questions": [
-        ("validation.jsonl", None, "validation"),
-        ("train.jsonl", None, "train"),
-    ],
     "benchmark_datasets/deterministic/squad": [
-        ("validation.jsonl", None, "validation"),
-        ("train.jsonl", None, "train"),
-    ],
-    "unused_datasets/deterministic/triviaqa": [
         ("validation.jsonl", None, "validation"),
         ("train.jsonl", None, "train"),
     ],
@@ -84,22 +54,9 @@ MANIFEST = {
     "benchmark_datasets/efficiency/effibench": [
         ("train.jsonl", None, "train"),
     ],
-    "unused_datasets/efficiency/evalperf": [
-        ("test.jsonl", None, "test"),
-    ],
     "benchmark_datasets/efficiency/mercury": [
         ("eval.jsonl", None, "eval"),
         ("train.jsonl", None, "train"),
-    ],
-    "unused_datasets/efficiency/pie": [
-        ("sample/py_reference.jsonl", "py_reference", None),
-    ],
-    "unused_datasets/open_ended/chatbot_arena": [
-        ("train.jsonl", None, "train"),
-    ],
-    "unused_datasets/open_ended/mt_bench": [
-        ("human.jsonl", "human", None),
-        ("gpt4_pair.jsonl", "gpt4_pair", None),
     ],
     "benchmark_datasets/open_ended/mt_bench_101": [
         ("mtbench101.jsonl", None, None),
@@ -108,15 +65,6 @@ MANIFEST = {
         ("test.jsonl", None, "test"),
         ("val.jsonl", None, "val"),
         ("train.jsonl", None, "train"),
-    ],
-    "unused_datasets/open_ended/wildbench": [
-        ("v2/test.jsonl", "v2", "test"),
-    ],
-    "unused_datasets/open_ended/toqb": [
-        ("food.jsonl", "food", None),
-        ("taxi_s.jsonl", "taxi_s", None),
-        ("taxi_m.jsonl", "taxi_m", None),
-        ("taxi_sm.jsonl", "taxi_sm", None),
     ],
 }
 

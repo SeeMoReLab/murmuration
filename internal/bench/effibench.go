@@ -9,8 +9,8 @@ import (
 )
 
 // effiBenchDS is EffiBench — LeetCode-style problems graded primarily on
-// execution time. The schema is similar to EvalPerf's but framed around a
-// problem description rather than a function signature.
+// execution time, framed around a problem description rather than a
+// function signature.
 //
 // JSONL format:
 //

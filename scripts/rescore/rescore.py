@@ -1,23 +1,34 @@
 #!/usr/bin/env python3
-"""Rescore the committed verification answers of LLM runs offline (the protocol's matcher is not changed).
+"""Rescore the committed Attest (verification) answers of LLM runs offline, as the paper counts them.
 
-  python3 -I scripts/rescore/rescore.py [--misses]
+  python3 -I scripts/rescore/rescore.py [--misses] [--sets DIR]... [PATH ...]
 
-Reads experiments/<folder>/runs/<run>/<run>.jsonl for each folder in FOLDERS, with the test sets under
-datasets/final_LLM_run_datasets/<FOLDERS[folder]>/ (SET_OF maps a run's name prefix to its set), and scores each
-answer through `go run ./scripts/rescore`. Per run:
-  strict      the suite's own scorer (bench.IsCorrect)
-  non-strict  strict, or validator.SameAnswer against any gold
+The protocol accepts an Attest answer only if the validators' matcher does; the paper also counts an answer as
+correct when it is equivalent to the gold in another form ("four teams" for "four", 9/5 for 1.8, LaTeX
+wrappers). This script applies those rules to the runs' records, without changing the protocol's matcher.
+
+PATH: a run folder, a run directory, or a run's JSONL; default every run under experiments/LLM_run_*/ and
+experiments/LLM_solo*/ (where scripts/deploy/llm_runs.sh and gcp_solo.sh put them). A run's test set is read from
+what the run recorded: <run>/RUN ("-testset <file>", written by scripts/deploy/run.sh) or <run>.meta
+("test_set:", written by scripts/solo_run.sh), and looked up in paper_experiments/datasets/llm/ (benchmark_mix,
+single_benchmark, p95_filtered) and every --sets DIR. Runs on the mock LLM are skipped. Needs Go: each answer
+goes through `go run ./scripts/rescore` (main.go). Per run, the share of committed Attest answers that are:
+  strict      correct by the suite's own scorer (bench.IsCorrect)
+  non-strict  strict, or validator.SameAnswer against any gold (what the protocol's matcher accepts)
   extended    non-strict, or: MATH/GSM8K — LaTeX wrappers and \\frac forms normalized, mixed numbers, units and
               thousands separators dropped, comma lists compared as sets, GOLD_EXTRA answers; squad — "if not X"
               read as X (the gold's words, in order, within the answer's)
   hand        extended, or a hand-reviewed acceptance (HAND)
+and the same per benchmark.
 
---misses lists every answer still wrong after the extended rules, once per (task, answer).
+--misses lists every answer still wrong after the extended rules, once per (task, answer), for review.
 """
+import argparse
+import glob
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from collections import defaultdict
@@ -25,15 +36,9 @@ from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXP = os.path.join(ROOT, "experiments")
-SETS = os.path.join(ROOT, "datasets", "final_LLM_run_datasets")
-# run folder → the test-set folder its runs used
-FOLDERS = {"LLM_run_mix_zone": "benchmark_mix_v1", "LLM_run_mix_zone_v2": "benchmark_mix_v1",
-           "LLM_run_bal_zone": "benchmark_mix", "LLM_run_bal_faults": "benchmark_mix",
-           "LLM_run_bal8_zone": "benchmark_mix", "LLM_run_bal8_faults": "benchmark_mix"}
-SET_OF = {"exp1": "exp1_default", "exp2.1": "exp2.1_verification", "exp2.2": "exp2.2_selection",
-          "exp2.3": "exp2.3_ranking", "exp3.1": "exp3.1_load_40-20-20-20", "exp3.2": "exp3.2_load_70-10-10-10",
-          "exp3.3": "exp3.3_load_100-0-0-0", "exp5": "exp1_default", "exp6.1": "exp1_default",
-          "exp6.2": "exp1_default", "exp6.3": "exp1_default"}
+# where paper_experiments/README.md (step 1) puts the LLM test sets
+SET_DIRS = [os.path.join(ROOT, "paper_experiments", "datasets", "llm", d)
+            for d in ("benchmark_mix", "single_benchmark", "p95_filtered")]
 # sample_id → (answers the gold leaves out but the problem admits, why)
 GOLD_EXTRA = {
     "math-003248": (["506₇"], "the gold 506_7 written with a Unicode subscript seven"),
@@ -168,31 +173,89 @@ def squad_if_not(a, g):
     return bool(gw) and any(aw[i:i + len(gw)] == gw for i in range(len(aw) - len(gw) + 1))
 
 
-def collect():
-    out = []
-    for folder, setdir in FOLDERS.items():
-        runs = os.path.join(EXP, folder, "runs")
-        if not os.path.isdir(runs):
+def recorded_testset(jsonl):
+    """The test set a run recorded, and whether it ran on the mock LLM; (None, _) if it isn't a run's records."""
+    stem = jsonl[:-len(".jsonl")]
+    meta = stem + ".meta"  # solo_run.sh: <name>.jsonl beside <name>.meta
+    if os.path.isfile(meta):
+        kv = dict(l.split(": ", 1) for l in open(meta).read().splitlines() if ": " in l)
+        return kv.get("test_set"), "-mock-llm" in kv.get("bench", "")
+    d = os.path.dirname(jsonl)  # run.sh: <name>/<name>.jsonl beside <name>/RUN
+    run = os.path.join(d, "RUN")
+    if os.path.basename(d) == os.path.basename(stem) and os.path.isfile(run):
+        args = next((l[len("args: "):] for l in open(run).read().splitlines() if l.startswith("args: ")), "")
+        toks = shlex.split(args)
+        ts = next((toks[i + 1] for i, t in enumerate(toks[:-1]) if t == "-testset"), None)
+        return ts, "-mock-llm" in toks or "-mock" in toks
+    return None, False
+
+
+def find_set(name, set_dirs):
+    for c in ([name] if os.path.isabs(name) else [os.path.join(ROOT, name)]) + \
+             [os.path.join(d, os.path.basename(name)) for d in set_dirs]:
+        if os.path.isfile(c):
+            return c
+    return None
+
+
+def run_files(paths):
+    """Every run JSONL under paths (files or folders), skipping the raw per-machine output."""
+    for p in paths:
+        if os.path.isfile(p):
+            yield os.path.abspath(p)
             continue
-        for run in sorted(os.listdir(runs)):
-            f = os.path.join(runs, run, run + ".jsonl")
-            if not os.path.exists(f):
+        for d, sub, files in os.walk(p):
+            sub[:] = sorted(x for x in sub if x != "raw")
+            for f in sorted(files):
+                if f.endswith(".jsonl") and not f.endswith(".epochs.jsonl"):
+                    yield os.path.abspath(os.path.join(d, f))
+
+
+def collect(paths, set_dirs):
+    out, cache = [], {}
+    for f in run_files(paths):
+        ts, mock = recorded_testset(f)
+        if ts is None:
+            continue
+        label = os.path.relpath(f[:-len(".jsonl")], EXP if f.startswith(EXP + os.sep) else os.getcwd())
+        label = label.replace(os.sep + "runs" + os.sep, "/")
+        label = "/".join(dict.fromkeys(label.split(os.sep)))  # <run>/<run> → <run>
+        if mock:
+            print(f"skipped {label}: mock LLM", file=sys.stderr)
+            continue
+        path = find_set(ts, set_dirs)
+        if path is None:
+            print(f"skipped {label}: test set {os.path.basename(ts)} not found in "
+                  f"{', '.join(os.path.relpath(d, ROOT) for d in set_dirs)} (see paper_experiments/README.md, step 1; "
+                  f"or pass --sets DIR)", file=sys.stderr)
+            continue
+        if path not in cache:
+            cache[path] = {t["task_id"]: t for t in map(json.loads, open(path))}
+        tasks = cache[path]
+        for line in open(f):
+            if not line.strip():
                 continue
-            key = run.split("_")[0]
-            if key not in SET_OF:
+            r = json.loads(line)
+            t = tasks.get(r.get("task_id"))
+            if t is None or t["type"] != "verification" or not r.get("success"):
                 continue
-            tasks = {t["task_id"]: t for t in map(json.loads, open(os.path.join(SETS, setdir, SET_OF[key] + ".jsonl")))}
-            for r in map(json.loads, open(f)):
-                t = tasks[r["task_id"]]
-                if t["type"] != "verification" or not r.get("success"):
-                    continue
-                out.append({"run": f"{folder}/{run}", "sid": t["sample_id"], "bench": t["source_benchmark"],
-                            "dataset": t["dataset"], "a": r.get("answer") or "", "golds": t["gold"]})
+            out.append({"run": label, "sid": t["sample_id"], "bench": t["source_benchmark"],
+                        "dataset": t["dataset"], "a": r.get("answer") or "", "golds": t["gold"]})
     return out
 
 
 def main():
-    its = collect()
+    ap = argparse.ArgumentParser(description="Rescore the committed Attest answers of LLM runs offline.")
+    ap.add_argument("paths", nargs="*", help="run folders, run directories or run JSONL files "
+                    "(default: experiments/LLM_run_*/ and experiments/LLM_solo*/)")
+    ap.add_argument("--sets", action="append", default=[], help="another folder holding the runs' test sets")
+    ap.add_argument("--misses", action="store_true", help="list every answer still wrong after the extended rules")
+    args = ap.parse_args()
+    paths = args.paths or sorted(glob.glob(os.path.join(EXP, "LLM_run_*")) + glob.glob(os.path.join(EXP, "LLM_solo*")))
+    its = collect(paths, [os.path.abspath(d) for d in args.sets] + SET_DIRS)
+    if not its:
+        sys.exit("no committed Attest answers found" + ("" if args.paths else
+                 " under experiments/LLM_run_*/ or experiments/LLM_solo*/ (run the LLM experiments first, or give PATH)"))
     p = subprocess.run(["go", "run", "./scripts/rescore"], cwd=ROOT, check=True, capture_output=True, text=True,
                        input="".join(json.dumps(i, ensure_ascii=False) + "\n" for i in its))
     flags = [l.split() for l in p.stdout.split("\n") if l.strip()]
@@ -223,7 +286,7 @@ def main():
                f"extended {100 * r[3] / r[0]:5.1f}  hand {100 * r[4] / r[0]:5.1f}"
         per = "  ".join(f"{b} {agg[run][b][4]}/{agg[run][b][0]}" for b in sorted(agg[run]) if b != "ALL")
         print(line + "   | hand per benchmark: " + per)
-    if "--misses" in sys.argv:
+    if args.misses:
         print(f"\n{len(misses)} (task, answer) still wrong after the extended rules:")
         for (sid, a), (golds, runs) in sorted(misses.items()):
             mark = " [HAND]" if any(h in norm(a) for h in HAND.get(sid, ([], ""))[0]) else ""

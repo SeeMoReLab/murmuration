@@ -18,8 +18,8 @@ import (
 
 // firstJSONKey reports how a JSON file starts: its first delimiter ('[' or
 // '{') and, for an object, its first key. Loaders whose legacy format is one
-// JSON document (SQuAD's {"version", "data"}, TriviaQA's {"Data", …},
-// HotpotQA's [...]) use it to tell that from JSONL without reading the file.
+// JSON document (SQuAD's {"version", "data"}) use it to tell that from JSONL
+// without reading the file.
 func firstJSONKey(path string) (delim byte, key string, err error) {
 	f, err := os.Open(path)
 	if err != nil {

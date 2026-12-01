@@ -11,7 +11,7 @@ import (
 // Line buffer: start at 1MB and allow growth to 64MB. bufio's 64KB default
 // fails on long reasoning traces and code samples as a truncated-JSON parse
 // error, which names nothing useful. The max used to be 16MB (1 << 24);
-// the merged EvalPerf file has lines up to ~34MB (its stress
+// a merged code-benchmark file had lines up to ~34MB (stress
 // inputs), and a line over the max fails as "token too long", which names
 // nothing useful either. The buffer only grows to the longest line read.
 const (

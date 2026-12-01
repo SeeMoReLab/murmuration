@@ -63,7 +63,7 @@ type DatasetSpec struct {
 	Percent float64  `yaml:"percent"` // percent of the CATEGORY's tasks, not of all tasks
 	Path    string   `yaml:"path"`    // the dataset file the suite's loader reads
 	Splits  []string `yaml:"splits"`  // draw only samples tagged with one of these _split values; empty = any
-	Subsets []string `yaml:"subsets"` // likewise for _subset (e.g. logiqa's en/zh); empty = any
+	Subsets []string `yaml:"subsets"` // likewise for _subset (e.g. math's algebra); empty = any
 }
 
 // MockSpec scripts the mock answers: who wins, how much the rankers disagree,
@@ -85,11 +85,11 @@ type SizeRange struct {
 // DefaultAnswerBytes is the answer size per request type when a category sets
 // none: the smallest and largest answer (size_bytes) measured over every
 // dataset of that type in early profiling runs (4 Gemini models × 3 questions
-// per dataset).
+// per dataset; some of those datasets have since been removed).
 var DefaultAnswerBytes = map[config.ConsensusMode]SizeRange{
-	config.ModeVerification: {Min: 1, Max: 11602},  // gsm8k math squad logiqa natural_questions triviaqa hotpotqa
-	config.ModeSelection:    {Min: 47, Max: 14163}, // bigobench coffe effibench evalperf mercury pie
-	config.ModeRanking:      {Min: 26, Max: 6259},  // chatbot_arena mt_bench mt_bench_101 soda_eval toqb
+	config.ModeVerification: {Min: 1, Max: 11602},
+	config.ModeSelection:    {Min: 47, Max: 14163},
+	config.ModeRanking:      {Min: 26, Max: 6259},
 }
 
 // MockOutputPath is the mock-answer file's default path: the test set's,

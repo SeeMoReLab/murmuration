@@ -1,5 +1,0 @@
-{"Data": [
-  {"QuestionId": "tc_1", "Question": "Who is credited with designing the Eiffel Tower?", "Answer": {"Value": "Gustave Eiffel", "Aliases": ["Gustave Eiffel", "Alexandre Gustave Eiffel", "Eiffel"]}},
-  {"QuestionId": "tc_2", "Question": "What is the capital of France?", "Answer": {"Value": "Paris", "Aliases": ["Paris", "Paris, France"]}},
-  {"QuestionId": "tc_3", "Question": "What is the chemical symbol for gold?", "Answer": {"Value": "Au", "Aliases": ["Au"]}}
-]}

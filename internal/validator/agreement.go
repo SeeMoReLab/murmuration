@@ -3,10 +3,11 @@ package validator
 import "sort"
 
 // This file holds the two ranking primitives every domain validator is built
-// from. They existed as four near-identical copies (Numeric, Math, Choice, and
-// the token clustering shared by Scored and SQuAD), which is four places for the
-// tiebreak order to drift — and a divergent tiebreak between honest nodes is a
-// BFT safety break, not a cosmetic difference.
+// from. They existed as four near-identical copies (Numeric, Math, a
+// since-removed multiple-choice ranker, and the token clustering shared by
+// Scored and SQuAD), which is four places for the tiebreak order to drift — and
+// a divergent tiebreak between honest nodes is a BFT safety break, not a
+// cosmetic difference.
 
 // rankByKeyAgreement ranks candidates by self-consistency over an extracted
 // answer key: whichever key the most candidates agree on wins.

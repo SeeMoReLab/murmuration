@@ -35,7 +35,7 @@ The test set files (`*.jsonl` under `datasets/`) aren't stored; steps 1 and 3 re
 ## 1. LLM test sets
 
 Download the nine benchmarks at pinned commits, rebuild every test set, and check each against its recorded
-checksum (about 410 MB, about 4 minutes, written only inside the folder you give):
+checksum (about 500 MB, about 4 minutes, written only inside the folder you give):
 
 ```bash
 python3 -I datasets/reproduce/reproduce.py /path/to/empty/work_dir
@@ -70,8 +70,7 @@ done
 | `benchmark_mix/` | the mixed workloads drawn from the p95 sets (seed 67) | Figure 2 and Table 2 |
 
 Each task row is self-contained: the final prompt, the gold answer, the dataset, the request type, the client
-and its timestamp. A run reads nothing else from the datasets. `datasets/reproduce/README.md` lists the pinned
-sources and every build step (the Python scripts in `datasets/reproduce/code/`).
+and its timestamp. A run reads nothing else from the datasets.
 
 ## 2. Check the p95 cut (optional)
 
@@ -198,7 +197,6 @@ entries are also the scripts' default `SIZES`. Each size needs its own test set 
 ```bash
 GCP_ZONE=us-central1-b NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic RUNS=1 \
 SIZES="4:1000:7:500:5200 7:1000:7:500:3600 10:750:9:500:2600 13:500:13:500:2050" \
-DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
 NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_PREFIX=scalability_ RUN_TAG=_exp4centralbm \
   scripts/deploy/gcp_sizes.sh
 ```
@@ -210,7 +208,6 @@ For one size only, give only its entry, e.g. `SIZES="7:1000:7:500:3600"`.
 
 ```bash
 NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
-DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
 NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 \
 ZONES="us-central1-a us-central1-b us-central1-c us-central1-f" \
   scripts/deploy/gcpregion_sizes.sh
@@ -221,7 +218,6 @@ ZONES="us-central1-a us-central1-b us-central1-c us-central1-f" \
 
 ```bash
 NODE_TYPE=n4a-highcpu-4 FORMAT=optimistic SIZES="4:1000:7:500:5200" RUNS=1 \
-DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
 NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 RUN_TAG=_exp5usllmbm \
 CLIENT_MACHINES=4 ZONES="us-east4-c us-east1-c us-west1-b us-west4-b" \
   scripts/deploy/gcpgeo_sizes.sh
@@ -232,7 +228,6 @@ CLIENT_MACHINES=4 ZONES="us-east4-c us-east1-c us-west1-b us-west4-b" \
 
 ```bash
 GCP_ZONE=us-central1-b NODE_TYPE=n4a-highcpu-4 FORMATS="optimistic pessimistic" SIZES="4:1000:7:500:3500" RUNS=1 \
-DATASET=$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes MIX=exp1 \
 NODE_GOGC=400 NODE_GOMEMLIMIT=6GiB MONITOR=1 \
   scripts/deploy/gcp_sizes.sh
 ```

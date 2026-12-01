@@ -18,10 +18,9 @@
 #   GC_SETTINGS  GC settings to alternate per run number, entries "default" or <GOGC>[:<GOMEMLIMIT>],
 #            e.g. "default 400:6GiB"
 #   X_MAX    the highest epoch lag a mismatch may step up to (10; 2·lag < memory.window)
-#   DATASET  mock test-set directory with n<n>_<MIX>.{jsonl,mock.jsonl}
-#            (experiments/datasets/tasks10000_seed67_ans100-1000; generate it first with
-#            scripts/exp_datasets.sh); another adds _t<tasks>, a *_llmsizes one _llmsizes
-#   MIX      test-set mix (mixed); any other adds _<MIX> to the run names
+#   DATASET  mock test-set directory with n<n>_exp1.{jsonl,mock.jsonl}
+#            (paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes; generate it first with
+#            paper_experiments/README.md step 3); adds _t<tasks>, and a *_llmsizes one _llmsizes
 #   WAIT     seconds between one size's teardown and the next launch (120)
 #   NODE_TYPE CLIENT_TYPE  machine types (c4a-highcpu-4; CLIENT_TYPE defaults to NODE_TYPE)
 #   ZONES CLIENT_ZONES SPOT …  gcpregion/launch.sh's settings (gcpregion/gcpregion.env)
@@ -30,7 +29,7 @@
 #   MONITOR  1: record every host's CPU and memory each second (monitor.sh) into <run>/cpu.log
 #   RUN_PREFIX  put in front of the run names (unset: nothing)
 #   RUN_TAG  appended to the run names before _cp_run_<k> (unset: nothing)
-# Runs: experiments/runs/gcpregion/[<RUN_PREFIX>]xl_n<n>_I<I>_x<lag>[_g<grace>]_r<rate>[_w<W>][_gc<GOGC>][_ml<limit>]_<FORMAT>[_t<tasks>][_<MIX>][_llmsizes][_<node family>][_cl<client type>][<RUN_TAG>]_cp_run_<k>
+# Runs: experiments/runs/gcpregion/[<RUN_PREFIX>]xl_n<n>_I<I>_x<lag>[_g<grace>]_r<rate>[_w<W>][_gc<GOGC>][_ml<limit>]_<FORMAT>_t<tasks>_exp1[_llmsizes][_<node family>][_cl<client type>][<RUN_TAG>]_cp_run_<k>
 # (_g<grace> only when the grace is not 1000).
 # Log: experiments/runs/gcpregion/gcpregion_sizes_<FORMAT>[+<FORMAT>…]_<date>.log
 set -uo pipefail # no -e: one failed run must not end the sweep
@@ -66,11 +65,10 @@ set_gc() { # set_gc <GC_SETTINGS entry> — the nodes' GC settings (run.sh passe
   gctag="${NODE_GOGC:+_gc$NODE_GOGC}${NODE_GOMEMLIMIT:+_ml$NODE_GOMEMLIMIT}"
 }
 WAIT=${WAIT:-120}
-DS=${DATASET:-$PWD/experiments/datasets/tasks10000_seed67_ans100-1000}
-ttag="" # _t<tasks> unless the 10k test sets of the earlier runs
-case $(basename "$DS") in tasks10000_*) ;; tasks*) ttag=_t$(basename "$DS" | sed -E 's/^tasks([0-9]+).*/\1/') ;; esac
-MIX=${MIX:-mixed}
-xtag=""; [[ $MIX != mixed ]] && xtag=_$MIX # the mix in the run names, unless the earlier runs' mixed
+DS=${DATASET:-$PWD/paper_experiments/datasets/mock/tasks100000_seed67_exp1_llmsizes}
+ttag="" # _t<tasks>, from the test-set directory's name
+case $(basename "$DS") in tasks*) ttag=_t$(basename "$DS" | sed -E 's/^tasks([0-9]+).*/\1/') ;; esac
+xtag=_exp1 # the test sets' mix in the run names
 case $(basename "$DS") in *llmsizes*) xtag=${xtag}_llmsizes ;; esac # measured answer sizes, not a range
 LOG=$PWD/experiments/runs/gcpregion/gcpregion_sizes_${ftag}_$(date +%Y%m%d-%H%M).log
 mkdir -p "$(dirname "$LOG")"
@@ -125,7 +123,7 @@ for ((ei = 0; ei < ${#entries[@]}; ei++)); do
       say "n=$n: launch failed — skipping this size"; teardown; continue
     fi
     if ! CHECKPOINT_GRACE_MS=$g CHECKPOINT_INTERVAL=$I EPOCH_LAG=$x CHECKPOINT_REPORT=$FORMAT scripts/deploy/gen_config.sh \
-       || ! scripts/deploy/deploy.sh "$DS/n${n}_${MIX}.jsonl" "$DS/n${n}_${MIX}.mock.jsonl"; then
+       || ! scripts/deploy/deploy.sh "$DS/n${n}_exp1.jsonl" "$DS/n${n}_exp1.mock.jsonl"; then
       say "n=$n: config or deploy failed — skipping this size"; teardown; continue
     fi
   fi
@@ -154,7 +152,7 @@ for ((ei = 0; ei < ${#entries[@]}; ei++)); do
         INTERVAL=1 ROLES="node client" LOG="$cpulog" scripts/deploy/monitor.sh >/dev/null 2>&1 &
         mon=$!
       fi
-      scripts/deploy/run_watched.sh "$run" -testset "n${n}_${MIX}.jsonl" -mock "n${n}_${MIX}.mock.jsonl" -mock-llm all \
+      scripts/deploy/run_watched.sh "$run" -testset "n${n}_exp1.jsonl" -mock "n${n}_exp1.mock.jsonl" -mock-llm all \
         -logdir '' -quiet -node-log=false -historydir out/history -pacing burst -burst "$burst" -burst-gap 20ms ${window[@]+"${window[@]}"}
       rc=$?
       if [[ -n $mon ]]; then

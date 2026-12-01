@@ -180,8 +180,7 @@ func truncateForLog(s string, n int) string {
 // TestMergedFilesLoad loads every suite's merged file under BENCH_DATASETS and
 // checks what a test set relies on: samples exist, every one has an id and a
 // prompt, ids are unique, and no prompt repeats (a repeat would be drawn as
-// two "different" tasks). The two suites whose upstream data can't yield
-// hidden tests must refuse their file with an explanation instead.
+// two "different" tasks).
 //
 //	BENCH_DATASETS=$PWD/datasets go test ./internal/bench -run MergedFiles -v
 func TestMergedFilesLoad(t *testing.T) {
@@ -190,21 +189,11 @@ func TestMergedFilesLoad(t *testing.T) {
 		t.Skip("BENCH_DATASETS not set")
 	}
 	files := map[string]string{
-		"gsm8k": "unused_datasets/deterministic/gsm8k.jsonl", "math": "benchmark_datasets/deterministic/math.jsonl",
-		"squad": "benchmark_datasets/deterministic/squad.jsonl", "logiqa": "unused_datasets/deterministic/logiqa.jsonl",
-		"hotpotqa": "unused_datasets/deterministic/hotpotqa.jsonl", "nq": "unused_datasets/deterministic/natural_questions.jsonl",
-		"triviaqa": "unused_datasets/deterministic/triviaqa.jsonl",
-		"mercury":  "benchmark_datasets/efficiency/mercury.jsonl", "effibench": "benchmark_datasets/efficiency/effibench.jsonl",
+		"math":    "benchmark_datasets/deterministic/math.jsonl",
+		"squad":   "benchmark_datasets/deterministic/squad.jsonl",
+		"mercury": "benchmark_datasets/efficiency/mercury.jsonl", "effibench": "benchmark_datasets/efficiency/effibench.jsonl",
 		"bigobench": "benchmark_datasets/efficiency/bigobench.jsonl", "coffe": "benchmark_datasets/efficiency/coffe.jsonl",
-		"chatbotarena": "unused_datasets/open_ended/chatbot_arena.jsonl", "mtbench": "unused_datasets/open_ended/mt_bench.jsonl",
-		"soda": "benchmark_datasets/open_ended/soda_eval.jsonl", "toqb": "unused_datasets/open_ended/toqb.jsonl",
-	}
-	refused := map[string]string{"evalperf": "unused_datasets/efficiency/evalperf.jsonl", "pie": "unused_datasets/efficiency/pie.jsonl"}
-	for name, rel := range refused {
-		ds, _ := Get(name)
-		if _, err := ds.Load(filepath.Join(root, rel), 0); err == nil || !strings.Contains(err.Error(), "upstream") {
-			t.Errorf("%s: want an explained refusal of the upstream file, got %v", name, err)
-		}
+		"soda": "benchmark_datasets/open_ended/soda_eval.jsonl",
 	}
 	for _, name := range Names() {
 		rel, ok := files[name]

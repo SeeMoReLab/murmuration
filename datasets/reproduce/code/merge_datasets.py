@@ -13,13 +13,8 @@ cmd/bench -n reads from the top of the file.
 
 The manifest is explicit rather than globbed so that ordering and exclusions
 are deliberate. Excluded on purpose:
-  hotpotqa/fullwiki/test, triviaqa/test    no gold answers
-  evalperf/demo                            its 2 tasks are already in test
   bigobench/complexity_labels_light,
   bigobench/problem_and_human_solutions_list   labels / source pool, not tasks
-  pie/knn_prompts/*                        C++, same 982 problems three times
-  pie/sample/codex_greedy_outputs          model outputs, not tasks
-  pie/problem_list                         metadata
 
 Usage: python3 scripts/merge_datasets.py [datasets_dir]
 """
@@ -30,25 +25,8 @@ import sys
 
 # (source path relative to the dataset dir, subset or None, split or None)
 MANIFEST = {
-    "deterministic/gsm8k": [
-        ("main/test.jsonl", "main", "test"),
-        ("socratic/test.jsonl", "socratic", "test"),
-        ("main/train.jsonl", "main", "train"),
-        ("socratic/train.jsonl", "socratic", "train"),
-    ],
     "deterministic/gsm8k_platinum": [
         ("main/test.jsonl", "main", "test"),
-    ],
-    "deterministic/hotpotqa": [
-        ("distractor/validation.jsonl", "distractor", "validation"),
-        ("fullwiki/validation.jsonl", "fullwiki", "validation"),
-        ("distractor/train.jsonl", "distractor", "train"),
-        ("fullwiki/train.jsonl", "fullwiki", "train"),
-    ],
-    "deterministic/logiqa": [
-        (f"{lang}/{split}.jsonl", lang, split)
-        for split in ("test", "validation", "train")
-        for lang in ("en", "zh")
     ],
     "deterministic/math": [
         (f"{subject}/{split}.jsonl", subject, split)
@@ -63,15 +41,7 @@ MANIFEST = {
             "precalculus",
         )
     ],
-    "deterministic/natural_questions": [
-        ("validation.jsonl", None, "validation"),
-        ("train.jsonl", None, "train"),
-    ],
     "deterministic/squad": [
-        ("validation.jsonl", None, "validation"),
-        ("train.jsonl", None, "train"),
-    ],
-    "deterministic/triviaqa": [
         ("validation.jsonl", None, "validation"),
         ("train.jsonl", None, "train"),
     ],
@@ -86,22 +56,9 @@ MANIFEST = {
     "efficiency/effibench": [
         ("train.jsonl", None, "train"),
     ],
-    "efficiency/evalperf": [
-        ("test.jsonl", None, "test"),
-    ],
     "efficiency/mercury": [
         ("eval.jsonl", None, "eval"),
         ("train.jsonl", None, "train"),
-    ],
-    "efficiency/pie": [
-        ("sample/py_reference.jsonl", "py_reference", None),
-    ],
-    "open_ended/chatbot_arena": [
-        ("train.jsonl", None, "train"),
-    ],
-    "open_ended/mt_bench": [
-        ("human.jsonl", "human", None),
-        ("gpt4_pair.jsonl", "gpt4_pair", None),
     ],
     "open_ended/mt_bench_101": [
         ("mtbench101.jsonl", None, None),
@@ -110,15 +67,6 @@ MANIFEST = {
         ("test.jsonl", None, "test"),
         ("val.jsonl", None, "val"),
         ("train.jsonl", None, "train"),
-    ],
-    "open_ended/wildbench": [
-        ("v2/test.jsonl", "v2", "test"),
-    ],
-    "open_ended/toqb": [
-        ("food.jsonl", "food", None),
-        ("taxi_s.jsonl", "taxi_s", None),
-        ("taxi_m.jsonl", "taxi_m", None),
-        ("taxi_sm.jsonl", "taxi_sm", None),
     ],
 }
 

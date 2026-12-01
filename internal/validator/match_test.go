@@ -46,7 +46,7 @@ func (fixedMatcher) Rank(_ string, c []string) []int  { return make([]int, len(c
 func (m fixedMatcher) SameAnswer(_, _, _ string) bool { return bool(m) }
 
 // Same uses a validator's own Matcher when it has one, the text rule otherwise
-// — a per-task ranker (Numeric, Choice, …) has none.
+// — a per-task ranker (Numeric, Math, …) has none.
 func TestSameUsesMatcher(t *testing.T) {
 	if Same(fixedMatcher(false), "", "x", "x") || !Same(fixedMatcher(true), "", "x", "y") {
 		t.Error("Same ignored the validator's Matcher")

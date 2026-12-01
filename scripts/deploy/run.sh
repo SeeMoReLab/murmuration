@@ -6,7 +6,7 @@
 #
 # Usage: scripts/deploy/run.sh <run-name> [bench args...]
 #   bench args: cmd/bench flags for every role, files by the basenames deploy.sh shipped, e.g.
-#     -testset n4_mixed.jsonl -mock n4_mixed.mock.jsonl -mock-llm all \
+#     -testset n4_exp1.jsonl -mock n4_exp1.mock.jsonl -mock-llm all \
 #     -pacing burst -burst 13 -burst-gap 100ms -quiet -node-log=false
 #   Don't pass -out, -role, -id, -clients, -start-at, -dump-dir: run.sh sets them.
 #   -crash <ids> leaves those nodes unstarted.
